@@ -1,0 +1,1034 @@
+{
+  "meta": {
+    "stage": "live",
+    "id": "status-z",
+    "label": "STATUS-Z",
+    "fed": "STATUS-Z/STATUS-Z",
+    "fedAt": "2026-12-04T03:43:31.158Z",
+    "files": 16,
+    "symbols": 28,
+    "loc": 1259
+  },
+  "nodes": [
+    {
+      "id": "status-z:core",
+      "kind": "processor",
+      "label": "SLEIGH",
+      "source": "sleigh",
+      "weight": 1
+    },
+    {
+      "id": "status-z:file:audit_layout.py",
+      "kind": "file",
+      "label": "audit_layout.py",
+      "source": "python",
+      "weight": 0.841
+    },
+    {
+      "id": "status-z:import:__future__",
+      "kind": "import",
+      "label": "__future__",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:import:pathlib",
+      "kind": "import",
+      "label": "pathlib",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:import:re",
+      "kind": "import",
+      "label": "re",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:import:sys",
+      "kind": "import",
+      "label": "sys",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:sym:audit_layout.py:frame_from_viewbox",
+      "kind": "function",
+      "label": "frame_from_viewbox",
+      "source": "python",
+      "weight": 0.62
+    },
+    {
+      "id": "status-z:import:columns",
+      "kind": "import",
+      "label": "columns",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:sym:audit_layout.py:attrs",
+      "kind": "function",
+      "label": "attrs",
+      "source": "python",
+      "weight": 0.62
+    },
+    {
+      "id": "status-z:sym:audit_layout.py:px",
+      "kind": "function",
+      "label": "px",
+      "source": "python",
+      "weight": 0.62
+    },
+    {
+      "id": "status-z:sym:audit_layout.py:run_width",
+      "kind": "function",
+      "label": "run_width",
+      "source": "python",
+      "weight": 0.62
+    },
+    {
+      "id": "status-z:sym:audit_layout.py:inherited_sizes",
+      "kind": "function",
+      "label": "inherited_sizes",
+      "source": "python",
+      "weight": 0.62
+    },
+    {
+      "id": "status-z:sym:audit_layout.py:main",
+      "kind": "function",
+      "label": "main",
+      "source": "python",
+      "weight": 0.62
+    },
+    {
+      "id": "status-z:sym:audit_layout.py:in_eye_band",
+      "kind": "function",
+      "label": "in_eye_band",
+      "source": "python",
+      "weight": 0.62
+    },
+    {
+      "id": "status-z:sym:audit_layout.py:x_overlaps",
+      "kind": "function",
+      "label": "x_overlaps",
+      "source": "python",
+      "weight": 0.62
+    },
+    {
+      "id": "status-z:lang:python",
+      "kind": "module",
+      "label": "python",
+      "source": "python",
+      "weight": 0.55
+    },
+    {
+      "id": "status-z:file:audit_smil.py",
+      "kind": "file",
+      "label": "audit_smil.py",
+      "source": "python",
+      "weight": 0.441
+    },
+    {
+      "id": "status-z:sym:audit_smil.py:nums",
+      "kind": "function",
+      "label": "nums",
+      "source": "python",
+      "weight": 0.42
+    },
+    {
+      "id": "status-z:import:xml_etree_ElementTree",
+      "kind": "import",
+      "label": "xml.etree.ElementTree",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:file:columns.py",
+      "kind": "file",
+      "label": "columns.py",
+      "source": "python",
+      "weight": 0.12
+    },
+    {
+      "id": "status-z:sym:columns.py:column_origins",
+      "kind": "function",
+      "label": "column_origins",
+      "source": "python",
+      "weight": 0.26
+    },
+    {
+      "id": "status-z:file:ink_text.py",
+      "kind": "file",
+      "label": "ink_text.py",
+      "source": "python",
+      "weight": 0.277
+    },
+    {
+      "id": "status-z:file:inventory.py",
+      "kind": "file",
+      "label": "inventory.py",
+      "source": "python",
+      "weight": 0.482
+    },
+    {
+      "id": "status-z:import:collections",
+      "kind": "import",
+      "label": "collections",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:file:layers.py",
+      "kind": "file",
+      "label": "layers.py",
+      "source": "python",
+      "weight": 0.259
+    },
+    {
+      "id": "status-z:file:light_table.py",
+      "kind": "file",
+      "label": "light_table.py",
+      "source": "python",
+      "weight": 0.12
+    },
+    {
+      "id": "status-z:file:make_light.py",
+      "kind": "file",
+      "label": "make_light.py",
+      "source": "python",
+      "weight": 0.173
+    },
+    {
+      "id": "status-z:import:light_table",
+      "kind": "import",
+      "label": "light_table",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:sym:make_light.py:counts",
+      "kind": "function",
+      "label": "counts",
+      "source": "python",
+      "weight": 0.286
+    },
+    {
+      "id": "status-z:file:parity.py",
+      "kind": "file",
+      "label": "parity.py",
+      "source": "python",
+      "weight": 0.286
+    },
+    {
+      "id": "status-z:file:README.md",
+      "kind": "file",
+      "label": "README.md",
+      "source": "markdown",
+      "weight": 0.12
+    },
+    {
+      "id": "status-z:file:verify_37.py",
+      "kind": "file",
+      "label": "verify_37.py",
+      "source": "python",
+      "weight": 0.559
+    },
+    {
+      "id": "status-z:import:asyncio",
+      "kind": "import",
+      "label": "asyncio",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:import:PIL",
+      "kind": "import",
+      "label": "PIL",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:import:playwright_async_api",
+      "kind": "import",
+      "label": "playwright.async_api",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:sym:verify_37.py:rendered",
+      "kind": "function",
+      "label": "rendered",
+      "source": "python",
+      "weight": 0.48
+    },
+    {
+      "id": "status-z:sym:verify_37.py:tr",
+      "kind": "symbol",
+      "label": "tr",
+      "source": "python",
+      "weight": 0.48
+    },
+    {
+      "id": "status-z:file:verify_all.py",
+      "kind": "file",
+      "label": "verify_all.py",
+      "source": "python",
+      "weight": 0.436
+    },
+    {
+      "id": "status-z:import:math",
+      "kind": "import",
+      "label": "math",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:file:verify_burst.py",
+      "kind": "file",
+      "label": "verify_burst.py",
+      "source": "python",
+      "weight": 0.464
+    },
+    {
+      "id": "status-z:import:io",
+      "kind": "import",
+      "label": "io",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "status-z:sym:verify_burst.py:bright_pct",
+      "kind": "function",
+      "label": "bright_pct",
+      "source": "python",
+      "weight": 0.432
+    },
+    {
+      "id": "status-z:sym:verify_burst.py:main",
+      "kind": "function",
+      "label": "main",
+      "source": "python",
+      "weight": 0.432
+    },
+    {
+      "id": "status-z:file:verify_occlusion.py",
+      "kind": "file",
+      "label": "verify_occlusion.py",
+      "source": "python",
+      "weight": 0.459
+    },
+    {
+      "id": "status-z:sym:verify_occlusion.py:sample",
+      "kind": "function",
+      "label": "sample",
+      "source": "python",
+      "weight": 0.43
+    },
+    {
+      "id": "status-z:sym:verify_occlusion.py:grab",
+      "kind": "function",
+      "label": "grab",
+      "source": "python",
+      "weight": 0.43
+    },
+    {
+      "id": "status-z:sym:verify_occlusion.py:main",
+      "kind": "function",
+      "label": "main",
+      "source": "python",
+      "weight": 0.43
+    },
+    {
+      "id": "status-z:file:verify_scan_top.py",
+      "kind": "file",
+      "label": "verify_scan_top.py",
+      "source": "python",
+      "weight": 0.427
+    },
+    {
+      "id": "status-z:sym:verify_scan_top.py:main",
+      "kind": "function",
+      "label": "main",
+      "source": "python",
+      "weight": 0.414
+    },
+    {
+      "id": "status-z:sym:verify_scan_top.py:out",
+      "kind": "symbol",
+      "label": "out",
+      "source": "python",
+      "weight": 0.414
+    },
+    {
+      "id": "status-z:sym:verify_scan_top.py:tag",
+      "kind": "symbol",
+      "label": "tag",
+      "source": "python",
+      "weight": 0.414
+    },
+    {
+      "id": "status-z:sym:verify_scan_top.py:txt",
+      "kind": "symbol",
+      "label": "txt",
+      "source": "python",
+      "weight": 0.414
+    },
+    {
+      "id": "status-z:sym:verify_scan_top.py:kids",
+      "kind": "symbol",
+      "label": "kids",
+      "source": "python",
+      "weight": 0.414
+    },
+    {
+      "id": "status-z:sym:verify_scan_top.py:idxOf",
+      "kind": "symbol",
+      "label": "idxOf",
+      "source": "python",
+      "weight": 0.414
+    },
+    {
+      "id": "status-z:sym:verify_scan_top.py:scan",
+      "kind": "symbol",
+      "label": "scan",
+      "source": "python",
+      "weight": 0.414
+    },
+    {
+      "id": "status-z:sym:verify_scan_top.py:text",
+      "kind": "symbol",
+      "label": "text",
+      "source": "python",
+      "weight": 0.414
+    },
+    {
+      "id": "status-z:sym:verify_scan_top.py:tri",
+      "kind": "symbol",
+      "label": "tri",
+      "source": "python",
+      "weight": 0.414
+    },
+    {
+      "id": "status-z:file:verify_variants.py",
+      "kind": "file",
+      "label": "verify_variants.py",
+      "source": "python",
+      "weight": 0.382
+    },
+    {
+      "id": "status-z:sym:verify_variants.py:mags_at",
+      "kind": "function",
+      "label": "mags_at",
+      "source": "python",
+      "weight": 0.391
+    }
+  ],
+  "edges": [
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:import:sys",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:sym:audit_layout.py:frame_from_viewbox",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:import:columns",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:sym:audit_layout.py:attrs",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:sym:audit_layout.py:px",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:sym:audit_layout.py:run_width",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:sym:audit_layout.py:inherited_sizes",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:sym:audit_layout.py:main",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:sym:audit_layout.py:in_eye_band",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:sym:audit_layout.py:x_overlaps",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:audit_layout.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_layout.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:audit_smil.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:audit_smil.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:audit_smil.py",
+      "to": "status-z:import:sys",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:audit_smil.py",
+      "to": "status-z:sym:audit_smil.py:nums",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_smil.py",
+      "to": "status-z:import:xml_etree_ElementTree",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:audit_smil.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:audit_smil.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:columns.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:columns.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:columns.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:columns.py",
+      "to": "status-z:sym:columns.py:column_origins",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:columns.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:columns.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:ink_text.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:ink_text.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:ink_text.py",
+      "to": "status-z:import:columns",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:ink_text.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:ink_text.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:ink_text.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:inventory.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:inventory.py",
+      "to": "status-z:import:collections",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:inventory.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:inventory.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:inventory.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:inventory.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:layers.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:layers.py",
+      "to": "status-z:import:collections",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:layers.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:layers.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:layers.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:layers.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:light_table.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:light_table.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:make_light.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:make_light.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:make_light.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:make_light.py",
+      "to": "status-z:import:light_table",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:make_light.py",
+      "to": "status-z:sym:make_light.py:counts",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:make_light.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:make_light.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:parity.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:parity.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:parity.py",
+      "to": "status-z:import:columns",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:parity.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:parity.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:parity.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:README.md",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:verify_37.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_37.py",
+      "to": "status-z:import:asyncio",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_37.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_37.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_37.py",
+      "to": "status-z:import:PIL",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_37.py",
+      "to": "status-z:import:playwright_async_api",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_37.py",
+      "to": "status-z:sym:verify_37.py:rendered",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_37.py",
+      "to": "status-z:sym:verify_37.py:tr",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:verify_37.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_37.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:verify_all.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_all.py",
+      "to": "status-z:import:math",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_all.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_all.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:verify_all.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_all.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:verify_burst.py",
+      "to": "status-z:import:asyncio",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_burst.py",
+      "to": "status-z:import:io",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_burst.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_burst.py",
+      "to": "status-z:import:sys",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_burst.py",
+      "to": "status-z:import:PIL",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_burst.py",
+      "to": "status-z:import:playwright_async_api",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_burst.py",
+      "to": "status-z:sym:verify_burst.py:bright_pct",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_burst.py",
+      "to": "status-z:sym:verify_burst.py:main",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:verify_burst.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_burst.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:import:asyncio",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:import:io",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:import:sys",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:import:PIL",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:import:playwright_async_api",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:sym:verify_occlusion.py:sample",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:sym:verify_occlusion.py:grab",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:sym:verify_occlusion.py:main",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:verify_occlusion.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_occlusion.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:import:asyncio",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:import:PIL",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:import:playwright_async_api",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:sym:verify_scan_top.py:main",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:sym:verify_scan_top.py:out",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:sym:verify_scan_top.py:tag",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:sym:verify_scan_top.py:txt",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:sym:verify_scan_top.py:kids",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:sym:verify_scan_top.py:idxOf",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:sym:verify_scan_top.py:scan",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:sym:verify_scan_top.py:text",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:sym:verify_scan_top.py:tri",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:verify_scan_top.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_scan_top.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    },
+    {
+      "from": "status-z:file:verify_variants.py",
+      "to": "status-z:import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_variants.py",
+      "to": "status-z:import:pathlib",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_variants.py",
+      "to": "status-z:import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "status-z:file:verify_variants.py",
+      "to": "status-z:sym:verify_variants.py:mags_at",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:lang:python",
+      "to": "status-z:file:verify_variants.py",
+      "kind": "contains"
+    },
+    {
+      "from": "status-z:file:verify_variants.py",
+      "to": "status-z:core",
+      "kind": "translates"
+    }
+  ]
+}

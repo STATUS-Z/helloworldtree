@@ -178,12 +178,25 @@ const EDGE_COLOR: Record<EdgeKind, string> = {
 export interface VesselRenderer {
   readonly scene: Scene;
   readonly engine: Engine;
-  /** Replace the displayed structure. */
+  /** Replace the displayed structure instantly. */
   setVessel(vessel: Vessel): void;
+  /**
+   * Observable shape-shift: collapse the current vessel toward the core, then expand the next
+   * vessel out to its shell layout. Resolves when the morph finishes.
+   */
+  morphTo(vessel: Vessel, durationMs?: number): Promise<void>;
   /** Frame the whole structure. */
   reset(): void;
   update(t: number): void;
   dispose(): void;
+}
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function easeOutCubic(t: number): number {
+  return 1 - Math.pow(1 - t, 3);
 }
 
 export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer {
@@ -243,6 +256,17 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
   let positions = new Map<string, Vector3>();
   let current: Vessel | null = null;
   let live = false;
+  let morphing = false;
+  let morphGen = 0;
+
+  type MeshMeta = {
+    node: VesselNode;
+    weight: number;
+    baseScale: number;
+    from?: Vector3;
+    to?: Vector3;
+    role?: "out" | "in" | "stay";
+  };
 
   function disposeCurrent(): void {
     for (const m of nodeMeshes) m.dispose();
@@ -251,56 +275,173 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
     edgeMesh = null;
   }
 
+  function buildEdges(vessel: Vessel, pos: Map<string, Vector3>): void {
+    edgeMesh?.dispose();
+    edgeMesh = null;
+    const lines: Vector3[][] = [];
+    const colors: Color4[][] = [];
+    for (const e of vessel.edges) {
+      const a = pos.get(e.from);
+      const b = pos.get(e.to);
+      if (!a || !b) continue;
+      lines.push([a, b]);
+      const c = Color3.FromHexString(EDGE_COLOR[e.kind] ?? "#4a2a5e");
+      const c4 = new Color4(c.r, c.g, c.b, 0.75);
+      colors.push([c4, c4]);
+    }
+    if (lines.length > 0) {
+      edgeMesh = MeshBuilder.CreateLineSystem("edges", { lines, colors, updatable: false }, scene);
+      edgeMesh.isPickable = false;
+    }
+  }
+
+  function spawnNode(n: VesselNode, at: Vector3, vesselLive: boolean): Mesh {
+    const w = Math.max(0, Math.min(1, n.weight ?? 0));
+    const base =
+      n.kind === "file" ? 0.9 : n.kind === "instruction" ? 0.62 : n.kind === "processor" ? 1.15 : 0.5;
+    const diameter = base * (vesselLive ? 0.85 + w * 0.55 : 1);
+    const mesh = MeshBuilder.CreateSphere(`n-${n.id}`, { diameter, segments: 10 }, scene);
+    mesh.position.copyFrom(at);
+    mesh.metadata = { node: n, weight: w, baseScale: 1 } satisfies MeshMeta;
+    const mat = nodeMaterial.clone(`nm-${n.id}`);
+    mat.emissiveColor = Color3.FromHexString(KIND_COLOR[n.kind] ?? "#ffffff");
+    mesh.material = mat;
+    glow.addIncludedOnlyMesh(mesh);
+    return mesh;
+  }
+
+  function fitCamera(pos: Map<string, Vector3>): void {
+    let maxR = 8;
+    for (const p of pos.values()) {
+      maxR = Math.max(maxR, p.length());
+    }
+    camera.radius = Math.min(90, Math.max(18, maxR * 2.4));
+  }
+
   function setVessel(vessel: Vessel): void {
+    morphGen += 1;
+    morphing = false;
     disposeCurrent();
     current = vessel;
     positions = layout(vessel);
     live = vessel.nodes.some((n) => (n.weight ?? 0) > 0);
 
-    /* nodes */
     for (const n of vessel.nodes) {
       const p = positions.get(n.id);
       if (!p) continue;
-
-      const w = Math.max(0, Math.min(1, n.weight ?? 0));
-      // File nodes are the landmarks. Live weight scales diameter so flow is pre-attentive.
-      const base = n.kind === "file" ? 0.9 : n.kind === "instruction" ? 0.62 : n.kind === "processor" ? 1.15 : 0.5;
-      const diameter = base * (live ? 0.85 + w * 0.55 : 1);
-
-      const mesh = MeshBuilder.CreateSphere(`n-${n.id}`, { diameter, segments: 10 }, scene);
-      mesh.position.copyFrom(p);
-      mesh.metadata = { node: n, weight: w, baseScale: 1 };
-
-      const mat = nodeMaterial.clone(`nm-${n.id}`);
-      mat.emissiveColor = Color3.FromHexString(KIND_COLOR[n.kind] ?? "#ffffff");
-      mesh.material = mat;
-
-      glow.addIncludedOnlyMesh(mesh);
-      nodeMeshes.push(mesh);
+      nodeMeshes.push(spawnNode(n, p, live));
     }
-
-    /* edges, as one line system rather than one mesh each */
-    const lines: Vector3[][] = [];
-    const colors: Color4[][] = [];
-
-    for (const e of vessel.edges) {
-      const a = positions.get(e.from);
-      const b = positions.get(e.to);
-      if (!a || !b) continue;
-      lines.push([a, b]);
-      // LineSystem colours are Color4, not Color3 — the alpha is part of the vertex colour.
-      const c = Color3.FromHexString(EDGE_COLOR[e.kind] ?? "#4a2a5e");
-      const c4 = new Color4(c.r, c.g, c.b, 0.75);
-      colors.push([c4, c4]);
-    }
-
-    if (lines.length > 0) {
-      edgeMesh = MeshBuilder.CreateLineSystem("edges", { lines, colors, updatable: false }, scene);
-      edgeMesh.isPickable = false;
-    }
+    buildEdges(vessel, positions);
+    fitCamera(positions);
 
     document.documentElement.dataset.nodes = String(vessel.nodes.length);
     document.documentElement.dataset.edges = String(vessel.edges.length);
+  }
+
+  function morphTo(vessel: Vessel, durationMs = 3200): Promise<void> {
+    const gen = ++morphGen;
+    const fromVessel = current;
+    const fromPos = new Map(positions);
+    const toPos = layout(vessel);
+    const nextLive = vessel.nodes.some((n) => (n.weight ?? 0) > 0);
+    // Drop edges during the morph — they would strobe; rebuild at the end.
+    edgeMesh?.dispose();
+    edgeMesh = null;
+    morphing = true;
+
+    const outgoing = [...nodeMeshes];
+    for (const m of outgoing) {
+      const meta = m.metadata as MeshMeta;
+      meta.role = "out";
+      meta.from = m.position.clone();
+      meta.to = meta.from.clone().scaleInPlace(0.08);
+    }
+
+    const incoming: Mesh[] = [];
+    for (const n of vessel.nodes) {
+      const target = toPos.get(n.id);
+      if (!target) continue;
+      const start = target.clone().scaleInPlace(0.05);
+      const mesh = spawnNode(n, start, nextLive);
+      mesh.scaling.setAll(0.05);
+      const meta = mesh.metadata as MeshMeta;
+      meta.role = "in";
+      meta.from = start.clone();
+      meta.to = target.clone();
+      incoming.push(mesh);
+    }
+
+    nodeMeshes = [...outgoing, ...incoming];
+    const startRadius = camera.radius;
+    let endRadius = 18;
+    for (const p of toPos.values()) endRadius = Math.max(endRadius, p.length() * 2.4);
+    endRadius = Math.min(90, endRadius);
+
+    const started = performance.now();
+
+    return new Promise((resolve) => {
+      const tick = (): void => {
+        if (gen !== morphGen) {
+          resolve();
+          return;
+        }
+        const u = Math.min(1, (performance.now() - started) / durationMs);
+        // Collapse finishes early; expansion dominates the second half so the new shape is readable.
+        const collapse = easeInOutCubic(Math.min(1, u / 0.42));
+        const expand = easeOutCubic(Math.max(0, (u - 0.28) / 0.72));
+
+        for (const m of outgoing) {
+          const meta = m.metadata as MeshMeta;
+          if (!meta.from || !meta.to) continue;
+          Vector3.LerpToRef(meta.from, meta.to, collapse, m.position);
+          m.scaling.setAll(Math.max(0.02, 1 - collapse));
+          m.visibility = Math.max(0, 1 - collapse);
+        }
+
+        for (const m of incoming) {
+          const meta = m.metadata as MeshMeta;
+          if (!meta.from || !meta.to) continue;
+          Vector3.LerpToRef(meta.from, meta.to, expand, m.position);
+          m.scaling.setAll(0.05 + expand * 0.95);
+          m.visibility = Math.min(1, 0.2 + expand);
+        }
+
+        camera.radius = startRadius + (endRadius - startRadius) * easeInOutCubic(u);
+        glow.intensity = 0.55 + Math.sin(u * Math.PI) * 0.55;
+
+        if (u < 1) {
+          requestAnimationFrame(tick);
+          return;
+        }
+
+        if (gen !== morphGen) {
+          resolve();
+          return;
+        }
+
+        for (const m of outgoing) m.dispose();
+        nodeMeshes = incoming;
+        for (const m of nodeMeshes) {
+          const meta = m.metadata as MeshMeta;
+          meta.role = "stay";
+          m.scaling.setAll(1);
+          m.visibility = 1;
+        }
+
+        current = vessel;
+        positions = toPos;
+        live = nextLive;
+        morphing = false;
+        buildEdges(vessel, positions);
+        document.documentElement.dataset.nodes = String(vessel.nodes.length);
+        document.documentElement.dataset.edges = String(vessel.edges.length);
+        resolve();
+      };
+      requestAnimationFrame(tick);
+    });
+
+    void fromVessel;
+    void fromPos;
   }
 
   function reset(): void {
@@ -311,15 +452,15 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
   }
 
   function update(t: number): void {
-    // Skeleton: slow orbital drift only — held, not frozen, and not pretending at throughput.
-    // Live: weight drives pulse amplitude; the processor keeps a steadier beat.
+    if (morphing) return;
+
     for (const m of nodeMeshes) {
       m.rotation.y = t * (live ? 0.08 : 0.04);
-      const meta = m.metadata as { weight?: number; node?: VesselNode } | null;
+      const meta = m.metadata as MeshMeta | null;
       const w = meta?.weight ?? 0;
       if (live && w > 0) {
         const pace = meta?.node?.kind === "processor" ? 1.6 : 0.9 + w;
-        const pulse = 1 + Math.sin(t * pace + w * 6) * (0.04 + w * 0.1);
+        const pulse = 1 + Math.sin(t * pace + w * 6) * (0.06 + w * 0.14);
         m.scaling.setAll(pulse);
       } else {
         m.scaling.setAll(1);
@@ -333,15 +474,15 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
     }
 
     glow.intensity = live ? 0.85 + Math.sin(t * 1.2) * 0.12 : 0.55;
-    void current;
   }
 
   function dispose(): void {
+    morphGen += 1;
     disposeCurrent();
     glow.dispose();
     scene.dispose();
     engine.dispose();
   }
 
-  return { scene, engine, setVessel, reset, update, dispose };
+  return { scene, engine, setVessel, morphTo, reset, update, dispose };
 }

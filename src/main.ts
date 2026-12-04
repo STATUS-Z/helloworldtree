@@ -1,9 +1,9 @@
 /**
  * Hello World Tree — the page entry.
  *
- * Starts as the dead vessel (structure, no flow), then feeds STATUS-Z/helloworldtree into itself and
- * morphs to the live instrument. The live graph is baked at build time into public/vessel.live.json
- * so GitHub Pages can show the progression with no local service.
+ * Starts as the dead vessel, then shape-shifts through self-fed instruments:
+ * helloworldtree → archetypal → STATUS-Z. Morphs collapse/expand over seconds so
+ * the change of shape is readable, not a blink.
  */
 
 import {
@@ -11,33 +11,40 @@ import {
   type NodeKind,
   type Vessel,
   type VesselNode,
+  type VesselRenderer,
 } from "./vessel";
 
 const SERVICE_PORTS = [8930, 8931, 8932, 8933] as const;
+const BASE = import.meta.env.BASE_URL;
 
-const FEED_DELAY_MS = 4200;
-/** public/ file — must use BASE_URL, not import.meta.url (that points at the hashed chunk). */
-const LIVE_URL = `${import.meta.env.BASE_URL}vessel.live.json`;
+interface FeedMeta {
+  readonly stage?: string;
+  readonly id?: string;
+  readonly label?: string;
+  readonly fed?: string;
+  readonly files?: number;
+  readonly symbols?: number;
+  readonly loc?: number;
+}
 
 interface LivePayload {
-  readonly meta?: {
-    readonly stage?: string;
-    readonly fed?: string;
-    readonly files?: number;
-    readonly symbols?: number;
-    readonly loc?: number;
-  };
+  readonly meta?: FeedMeta;
   readonly nodes: readonly VesselNode[];
   readonly edges: Vessel["edges"];
 }
 
-/**
- * The static vessel.
- *
- * Every language in the repository registers itself here. This is what "starting from the languages
- * alone" means concretely: the structure exists before any artifact has been analysed, so the vessel
- * is visible and empty rather than absent.
- */
+interface Manifest {
+  readonly cycle: readonly string[];
+  readonly holdMs: number;
+  readonly morphMs: number;
+  readonly feeds: readonly {
+    readonly id: string;
+    readonly label: string;
+    readonly fed: string;
+    readonly file: string;
+  }[];
+}
+
 function staticVessel(): Vessel {
   const languages = [
     { id: "typescript", label: "TypeScript", ext: ".ts" },
@@ -61,8 +68,9 @@ function staticVessel(): Vessel {
     { id: "sleigh", label: "SLEIGH", ext: ".slaspec" },
   ];
 
-  const nodes: VesselNode[] = [];
-  nodes.push({ id: "core", kind: "processor", label: "SLEIGH", source: "sleigh" });
+  const nodes: VesselNode[] = [
+    { id: "core", kind: "processor", label: "SLEIGH", source: "sleigh" },
+  ];
 
   for (const lang of languages) {
     nodes.push({
@@ -88,47 +96,11 @@ function staticVessel(): Vessel {
   return { nodes, edges };
 }
 
-function setStatus(text: string): void {
+function setStatus(text: string, note?: string): void {
   const status = document.getElementById("status");
   if (status) status.textContent = text;
-  const note = document.getElementById("stage-note");
-  if (!note) return;
-  if (text.includes("live")) {
-    note.textContent = "self-fed instrument";
-  } else if (text.includes("feeding")) {
-    note.textContent = "feeding own repository";
-  } else {
-    note.textContent = "a vessel, not yet filled";
-  }
-}
-
-/** Find the local service, if one is running. */
-async function findService(): Promise<string | null> {
-  for (const port of SERVICE_PORTS) {
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 350);
-      const res = await fetch(`http://127.0.0.1:${port}/status`, {
-        mode: "cors",
-        signal: ctrl.signal,
-      });
-      clearTimeout(timer);
-      if (res.ok) return `http://127.0.0.1:${port}`;
-    } catch {
-      // A refused connection is a normal answer, not an error.
-    }
-  }
-  return null;
-}
-
-async function loadLiveVessel(): Promise<LivePayload | null> {
-  try {
-    const res = await fetch(LIVE_URL, { cache: "no-cache" });
-    if (!res.ok) return null;
-    return (await res.json()) as LivePayload;
-  } catch {
-    return null;
-  }
+  const noteEl = document.getElementById("stage-note");
+  if (noteEl && note) noteEl.textContent = note;
 }
 
 function asVessel(payload: LivePayload): Vessel {
@@ -144,6 +116,88 @@ function asVessel(payload: LivePayload): Vessel {
   };
 }
 
+async function fetchJson<T>(url: string): Promise<T | null> {
+  try {
+    const res = await fetch(url, { cache: "no-cache" });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function findService(): Promise<string | null> {
+  for (const port of SERVICE_PORTS) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 350);
+      const res = await fetch(`http://127.0.0.1:${port}/status`, {
+        mode: "cors",
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      if (res.ok) return `http://127.0.0.1:${port}`;
+    } catch {
+      /* offline is normal */
+    }
+  }
+  return null;
+}
+
+async function sleep(ms: number, signal?: { stopped: boolean }): Promise<void> {
+  const step = 80;
+  let left = ms;
+  while (left > 0) {
+    if (signal?.stopped) return;
+    await new Promise<void>((r) => window.setTimeout(r, Math.min(step, left)));
+    left -= step;
+  }
+}
+
+function statusFor(payload: LivePayload): { text: string; note: string } {
+  const meta = payload.meta;
+  const label = meta?.label ?? meta?.fed ?? meta?.id ?? "feed";
+  const files = meta?.files != null ? `${meta.files} files` : `${payload.nodes.length} nodes`;
+  const loc = meta?.loc != null ? ` · ${meta.loc} loc` : "";
+  return {
+    text: `live · ${label} · ${files} · ${payload.nodes.length} nodes · ${payload.edges.length} edges${loc}`,
+    note: meta?.fed ? `fed ${meta.fed}` : "self-fed instrument",
+  };
+}
+
+async function runCycle(
+  renderer: VesselRenderer,
+  skeleton: Vessel,
+  feeds: LivePayload[],
+  morphMs: number,
+  holdMs: number,
+  signal: { stopped: boolean },
+): Promise<void> {
+  while (!signal.stopped) {
+    renderer.setVessel(skeleton);
+    setStatus(
+      `${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · no flow`,
+      "a vessel, not yet filled",
+    );
+    document.documentElement.dataset.stage = "skeleton";
+    await sleep(holdMs * 0.55, signal);
+    if (signal.stopped) return;
+
+    for (const payload of feeds) {
+      if (signal.stopped) return;
+      const label = payload.meta?.label ?? payload.meta?.id ?? "repository";
+      setStatus(`shape-shifting · → ${label}`, `feeding ${payload.meta?.fed ?? label}`);
+      document.documentElement.dataset.stage = "morph";
+      await renderer.morphTo(asVessel(payload), morphMs);
+      if (signal.stopped) return;
+      const s = statusFor(payload);
+      setStatus(s.text, s.note);
+      document.documentElement.dataset.stage = payload.meta?.id ?? "live";
+      await sleep(holdMs, signal);
+    }
+  }
+}
+
 async function main(): Promise<void> {
   const canvas = document.getElementById("vessel") as HTMLCanvasElement | null;
   if (!canvas) return;
@@ -151,63 +205,76 @@ async function main(): Promise<void> {
   const renderer = createVesselRenderer(canvas);
   const skeleton = staticVessel();
   renderer.setVessel(skeleton);
-  setStatus(`${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · no flow`);
+  setStatus(
+    `${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · no flow`,
+    "a vessel, not yet filled",
+  );
 
   const service = await findService();
   document.documentElement.dataset.service = service ?? "offline";
-  if (service) {
+
+  const manifest =
+    (await fetchJson<Manifest>(`${BASE}vessel.manifest.json`)) ?? {
+      cycle: ["helloworldtree", "archetypal", "status-z"],
+      holdMs: 5200,
+      morphMs: 3200,
+      feeds: [
+        { id: "helloworldtree", label: "Hello World Tree", fed: "STATUS-Z/helloworldtree", file: "vessel.helloworldtree.json" },
+        { id: "archetypal", label: "ARCHETYPAL", fed: "STATUS-Z/archetypal", file: "vessel.archetypal.json" },
+        { id: "status-z", label: "STATUS-Z", fed: "STATUS-Z/STATUS-Z", file: "vessel.status-z.json" },
+      ],
+    };
+
+  const feeds: LivePayload[] = [];
+  for (const id of manifest.cycle) {
+    const entry = manifest.feeds.find((f) => f.id === id);
+    const file = entry?.file ?? `vessel.${id}.json`;
+    const payload = await fetchJson<LivePayload>(`${BASE}${file}`);
+    if (payload?.nodes?.length) feeds.push(payload);
+  }
+
+  // Fallback to the first live alias if the multi-feed set is missing.
+  if (feeds.length === 0) {
+    const live = await fetchJson<LivePayload>(`${BASE}vessel.live.json`);
+    if (live?.nodes?.length) feeds.push(live);
+  }
+
+  if (feeds.length === 0) {
     setStatus(
-      `${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · service live`,
+      `${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · feed missing`,
+      "run npm run feed",
     );
   }
 
-  const livePayload = await loadLiveVessel();
+  let runId = 0;
+  const startCycle = (): void => {
+    const id = ++runId;
+    const signal = { stopped: false };
+    const stop = (): void => {
+      signal.stopped = true;
+    };
+    (startCycle as { stop?: () => void }).stop = stop;
+    void (async () => {
+      if (!feeds.length) return;
+      await runCycle(renderer, skeleton, feeds, manifest.morphMs, manifest.holdMs, signal);
+      void id;
+    })();
+  };
 
-  window.setTimeout(() => {
-    if (!livePayload) {
-      setStatus(`${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · feed missing`);
-      return;
-    }
-
-    setStatus(`feeding · ${livePayload.meta?.fed ?? "own repository"}`);
-
-    window.setTimeout(() => {
-      const live = asVessel(livePayload);
-      renderer.setVessel(live);
-      const meta = livePayload.meta;
-      const loc = meta?.loc != null ? ` · ${meta.loc} loc` : "";
-      const files = meta?.files != null ? `${meta.files} files` : `${live.nodes.length} nodes`;
-      setStatus(
-        `live instrument · ${files} · ${live.nodes.length} nodes · ${live.edges.length} edges${loc}`,
-      );
-      document.documentElement.dataset.stage = "live";
-    }, 900);
-  }, FEED_DELAY_MS);
-
-  // Empty-canvas double-click still reframes. Replay is an explicit control.
   canvas.addEventListener("dblclick", () => renderer.reset());
 
   const replay = document.getElementById("replay");
   replay?.addEventListener("click", (e) => {
     e.preventDefault();
-    if (!livePayload) return;
-    renderer.setVessel(skeleton);
-    setStatus(`${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · no flow`);
-    document.documentElement.dataset.stage = "skeleton";
-    window.setTimeout(() => {
-      setStatus(`feeding · ${livePayload.meta?.fed ?? "own repository"}`);
-      window.setTimeout(() => {
-        const live = asVessel(livePayload);
-        renderer.setVessel(live);
-        setStatus(`live instrument · ${live.nodes.length} nodes · ${live.edges.length} edges`);
-        document.documentElement.dataset.stage = "live";
-      }, 900);
-    }, FEED_DELAY_MS);
+    if (!feeds.length) return;
+    (startCycle as { stop?: () => void }).stop?.();
+    window.setTimeout(() => startCycle(), 40);
   });
+
+  startCycle();
 
   let last = performance.now();
   let elapsed = 0;
-
   renderer.engine.runRenderLoop(() => {
     const now = performance.now();
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -218,9 +285,10 @@ async function main(): Promise<void> {
   });
 
   window.addEventListener("resize", () => renderer.engine.resize());
+  void cyclePromise;
 }
 
 main().catch((err: unknown) => {
   console.error("[vessel] failed:", err);
-  setStatus("renderer unavailable");
+  setStatus("renderer unavailable", "renderer unavailable");
 });

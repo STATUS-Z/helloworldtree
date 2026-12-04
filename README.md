@@ -146,8 +146,9 @@ stage three SLEIGH decode, p-code, hierarchical states
 stage four  live flow, supersense grouping
 ```
 
-`npm run feed` walks this repository into `public/vessel.live.json`. The Pages build starts on the
-skeleton, then swaps in that self-feed so the visualisation shows the vessel becoming an instrument.
+`npm run feed` walks **helloworldtree**, **archetypal**, and **STATUS-Z** into
+`public/vessel.<id>.json`. Pages starts on the skeleton, then morphs through each feed so the
+shape-shift is visible (collapse → expand), not a blink.
 
 ---
 

@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "stage": "live",
+    "id": "archetypal",
+    "label": "ARCHETYPAL",
+    "fed": "STATUS-Z/archetypal",
+    "fedAt": "2026-12-04T03:43:31.145Z",
+    "files": 1,
+    "symbols": 7,
+    "loc": 82
+  },
+  "nodes": [
+    {
+      "id": "archetypal:core",
+      "kind": "processor",
+      "label": "SLEIGH",
+      "source": "sleigh",
+      "weight": 1
+    },
+    {
+      "id": "archetypal:file:README.md",
+      "kind": "file",
+      "label": "README.md",
+      "source": "markdown",
+      "weight": 0.373
+    },
+    {
+      "id": "archetypal:sym:README.md:Archetypal",
+      "kind": "symbol",
+      "label": "Archetypal",
+      "source": "markdown",
+      "weight": 0.386
+    },
+    {
+      "id": "archetypal:sym:README.md:What this is",
+      "kind": "symbol",
+      "label": "What this is",
+      "source": "markdown",
+      "weight": 0.386
+    },
+    {
+      "id": "archetypal:sym:README.md:The claim",
+      "kind": "symbol",
+      "label": "The claim",
+      "source": "markdown",
+      "weight": 0.386
+    },
+    {
+      "id": "archetypal:sym:README.md:Why shape and not topic",
+      "kind": "symbol",
+      "label": "Why shape and not topic",
+      "source": "markdown",
+      "weight": 0.386
+    },
+    {
+      "id": "archetypal:sym:README.md:The two halves",
+      "kind": "symbol",
+      "label": "The two halves",
+      "source": "markdown",
+      "weight": 0.386
+    },
+    {
+      "id": "archetypal:sym:README.md:What is not here",
+      "kind": "symbol",
+      "label": "What is not here",
+      "source": "markdown",
+      "weight": 0.386
+    },
+    {
+      "id": "archetypal:sym:README.md:Relationship to Hello World Tree",
+      "kind": "symbol",
+      "label": "Relationship to Hello World Tree",
+      "source": "markdown",
+      "weight": 0.386
+    }
+  ],
+  "edges": [
+    {
+      "from": "archetypal:file:README.md",
+      "to": "archetypal:sym:README.md:Archetypal",
+      "kind": "contains"
+    },
+    {
+      "from": "archetypal:file:README.md",
+      "to": "archetypal:sym:README.md:What this is",
+      "kind": "contains"
+    },
+    {
+      "from": "archetypal:file:README.md",
+      "to": "archetypal:sym:README.md:The claim",
+      "kind": "contains"
+    },
+    {
+      "from": "archetypal:file:README.md",
+      "to": "archetypal:sym:README.md:Why shape and not topic",
+      "kind": "contains"
+    },
+    {
+      "from": "archetypal:file:README.md",
+      "to": "archetypal:sym:README.md:The two halves",
+      "kind": "contains"
+    },
+    {
+      "from": "archetypal:file:README.md",
+      "to": "archetypal:sym:README.md:What is not here",
+      "kind": "contains"
+    },
+    {
+      "from": "archetypal:file:README.md",
+      "to": "archetypal:sym:README.md:Relationship to Hello World Tree",
+      "kind": "contains"
+    },
+    {
+      "from": "archetypal:file:README.md",
+      "to": "archetypal:core",
+      "kind": "translates"
+    }
+  ]
+}
