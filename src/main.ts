@@ -174,15 +174,16 @@ async function runCycle(
       "a vessel, not yet filled",
     );
     document.documentElement.dataset.stage = "skeleton";
-    await sleep(HOLD_MS * 0.5, signal);
+    await sleep(HOLD_MS * 0.45, signal);
     if (signal.stopped) return;
 
     for (const payload of feeds) {
       if (signal.stopped) return;
       const label = payload.meta.label;
-      setStatus(`shape-shifting · → ${label}`, `feeding ${payload.meta.fed}`);
-      document.documentElement.dataset.stage = "morph";
-      await renderer.morphTo(payload, MORPH_MS);
+      // Always suppress into the skeleton mold first, then grow into the next target — lit throughout.
+      setStatus(`suppressing · skeleton mold`, `before ${payload.meta.fed}`);
+      document.documentElement.dataset.stage = "suppress";
+      await renderer.morphTo(payload, { durationMs: MORPH_MS, via: skeleton });
       if (signal.stopped) return;
       setStatus(
         `live · ${label} · ${payload.meta.files} files · ${payload.nodes.length} nodes · ${payload.edges.length} edges · ${payload.meta.loc} loc`,
@@ -268,8 +269,8 @@ async function main(): Promise<void> {
       }
 
       cycleSignal.stopped = true;
-      setStatus(`shape-shifting · → ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
-      await renderer.morphTo(vessel, MORPH_MS);
+      setStatus(`suppressing · skeleton → ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
+      await renderer.morphTo(vessel, { durationMs: MORPH_MS, via: skeleton });
       setStatus(
         `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
         `${vessel.meta.mode} · ${vessel.meta.fed}`,
