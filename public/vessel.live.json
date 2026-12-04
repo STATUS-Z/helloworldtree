@@ -1,0 +1,3937 @@
+{
+  "meta": {
+    "stage": "live",
+    "fed": "STATUS-Z/helloworldtree",
+    "fedAt": "2026-12-04T03:29:34.632Z",
+    "files": 25,
+    "symbols": 225,
+    "loc": 4883
+  },
+  "nodes": [
+    {
+      "id": "core",
+      "kind": "processor",
+      "label": "SLEIGH",
+      "source": "sleigh",
+      "weight": 1
+    },
+    {
+      "id": "file:langs/assembly/vessel.asm",
+      "kind": "file",
+      "label": "vessel.asm",
+      "source": "assembly",
+      "weight": 0.595
+    },
+    {
+      "id": "lang:assembly",
+      "kind": "module",
+      "label": "assembly",
+      "source": "assembly",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/bash/vessel.sh",
+      "kind": "file",
+      "label": "vessel.sh",
+      "source": "bash",
+      "weight": 0.755
+    },
+    {
+      "id": "lang:bash",
+      "kind": "module",
+      "label": "bash",
+      "source": "bash",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/c/vessel.c",
+      "kind": "file",
+      "label": "vessel.c",
+      "source": "c",
+      "weight": 1
+    },
+    {
+      "id": "import:ctype_h_",
+      "kind": "import",
+      "label": "ctype.h>",
+      "source": "c",
+      "weight": 0.15
+    },
+    {
+      "id": "import:stdio_h_",
+      "kind": "import",
+      "label": "stdio.h>",
+      "source": "c",
+      "weight": 0.15
+    },
+    {
+      "id": "import:stdlib_h_",
+      "kind": "import",
+      "label": "stdlib.h>",
+      "source": "c",
+      "weight": 0.15
+    },
+    {
+      "id": "import:string_h_",
+      "kind": "import",
+      "label": "string.h>",
+      "source": "c",
+      "weight": 0.15
+    },
+    {
+      "id": "lang:c",
+      "kind": "module",
+      "label": "c",
+      "source": "c",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/cpp/vessel.cpp",
+      "kind": "file",
+      "label": "vessel.cpp",
+      "source": "cpp",
+      "weight": 0.964
+    },
+    {
+      "id": "import:algorithm_",
+      "kind": "import",
+      "label": "algorithm>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "import:cctype_",
+      "kind": "import",
+      "label": "cctype>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "import:cstddef_",
+      "kind": "import",
+      "label": "cstddef>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "import:optional_",
+      "kind": "import",
+      "label": "optional>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "import:string_",
+      "kind": "import",
+      "label": "string>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "import:string_view_",
+      "kind": "import",
+      "label": "string_view>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "import:unordered_map_",
+      "kind": "import",
+      "label": "unordered_map>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "import:unordered_set_",
+      "kind": "import",
+      "label": "unordered_set>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "import:vector_",
+      "kind": "import",
+      "label": "vector>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/cpp/vessel.cpp:class",
+      "kind": "class",
+      "label": "class",
+      "source": "cpp",
+      "weight": 0.682
+    },
+    {
+      "id": "sym:langs/cpp/vessel.cpp:Node",
+      "kind": "class",
+      "label": "Node",
+      "source": "cpp",
+      "weight": 0.682
+    },
+    {
+      "id": "sym:langs/cpp/vessel.cpp:Edge",
+      "kind": "class",
+      "label": "Edge",
+      "source": "cpp",
+      "weight": 0.682
+    },
+    {
+      "id": "sym:langs/cpp/vessel.cpp:Graph",
+      "kind": "class",
+      "label": "Graph",
+      "source": "cpp",
+      "weight": 0.682
+    },
+    {
+      "id": "import:iostream_",
+      "kind": "import",
+      "label": "iostream>",
+      "source": "cpp",
+      "weight": 0.15
+    },
+    {
+      "id": "lang:cpp",
+      "kind": "module",
+      "label": "cpp",
+      "source": "cpp",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/csharp/Vessel.cs",
+      "kind": "file",
+      "label": "Vessel.cs",
+      "source": "csharp",
+      "weight": 0.832
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:NodeKind",
+      "kind": "class",
+      "label": "NodeKind",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:key",
+      "kind": "symbol",
+      "label": "key",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:counts",
+      "kind": "symbol",
+      "label": "counts",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:Vessel",
+      "kind": "class",
+      "label": "Vessel",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:graph",
+      "kind": "symbol",
+      "label": "graph",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:fileId",
+      "kind": "symbol",
+      "label": "fileId",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:lines",
+      "kind": "symbol",
+      "label": "lines",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:line",
+      "kind": "symbol",
+      "label": "line",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:trimmed",
+      "kind": "symbol",
+      "label": "trimmed",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:usingMatch",
+      "kind": "symbol",
+      "label": "usingMatch",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:target",
+      "kind": "symbol",
+      "label": "target",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:typeMatch",
+      "kind": "class",
+      "label": "typeMatch",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:name",
+      "kind": "class",
+      "label": "name",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:id",
+      "kind": "symbol",
+      "label": "id",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:memberMatch",
+      "kind": "symbol",
+      "label": "memberMatch",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/csharp/Vessel.cs:stem",
+      "kind": "symbol",
+      "label": "stem",
+      "source": "csharp",
+      "weight": 0.616
+    },
+    {
+      "id": "lang:csharp",
+      "kind": "module",
+      "label": "csharp",
+      "source": "csharp",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/go/vessel.go",
+      "kind": "file",
+      "label": "vessel.go",
+      "source": "go",
+      "weight": 1
+    },
+    {
+      "id": "sym:langs/go/vessel.go:Kind",
+      "kind": "class",
+      "label": "Kind",
+      "source": "go",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/go/vessel.go:Node",
+      "kind": "class",
+      "label": "Node",
+      "source": "go",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/go/vessel.go:Edge",
+      "kind": "class",
+      "label": "Edge",
+      "source": "go",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/go/vessel.go:Graph",
+      "kind": "class",
+      "label": "Graph",
+      "source": "go",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/go/vessel.go:NewGraph",
+      "kind": "function",
+      "label": "NewGraph",
+      "source": "go",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/go/vessel.go:Extract",
+      "kind": "function",
+      "label": "Extract",
+      "source": "go",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/go/vessel.go:ExtractTree",
+      "kind": "function",
+      "label": "ExtractTree",
+      "source": "go",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/go/vessel.go:Digest",
+      "kind": "function",
+      "label": "Digest",
+      "source": "go",
+      "weight": 0.7
+    },
+    {
+      "id": "lang:go",
+      "kind": "module",
+      "label": "go",
+      "source": "go",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/haskell/Vessel.hs",
+      "kind": "file",
+      "label": "Vessel.hs",
+      "source": "haskell",
+      "weight": 1
+    },
+    {
+      "id": "sym:langs/haskell/Vessel.hs:Vessel",
+      "kind": "class",
+      "label": "Vessel",
+      "source": "haskell",
+      "weight": 0.7
+    },
+    {
+      "id": "import:Data_Char",
+      "kind": "import",
+      "label": "Data.Char",
+      "source": "haskell",
+      "weight": 0.15
+    },
+    {
+      "id": "import:Data_List",
+      "kind": "import",
+      "label": "Data.List",
+      "source": "haskell",
+      "weight": 0.15
+    },
+    {
+      "id": "import:qualified",
+      "kind": "import",
+      "label": "qualified",
+      "source": "haskell",
+      "weight": 0.15
+    },
+    {
+      "id": "import:Data_Maybe",
+      "kind": "import",
+      "label": "Data.Maybe",
+      "source": "haskell",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/haskell/Vessel.hs:fileId",
+      "kind": "symbol",
+      "label": "fileId",
+      "source": "haskell",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/haskell/Vessel.hs:candidates",
+      "kind": "symbol",
+      "label": "candidates",
+      "source": "haskell",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/haskell/Vessel.hs:withNodes",
+      "kind": "symbol",
+      "label": "withNodes",
+      "source": "haskell",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/haskell/Vessel.hs:kinds",
+      "kind": "symbol",
+      "label": "kinds",
+      "source": "haskell",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/haskell/Vessel.hs:sample",
+      "kind": "symbol",
+      "label": "sample",
+      "source": "haskell",
+      "weight": 0.7
+    },
+    {
+      "id": "lang:haskell",
+      "kind": "module",
+      "label": "haskell",
+      "source": "haskell",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/java/Hwt.java",
+      "kind": "file",
+      "label": "Hwt.java",
+      "source": "java",
+      "weight": 1
+    },
+    {
+      "id": "import:java_io_IOException",
+      "kind": "import",
+      "label": "java.io.IOException",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_nio_charset_StandardCharsets",
+      "kind": "import",
+      "label": "java.nio.charset.StandardCharsets",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_nio_file_Files",
+      "kind": "import",
+      "label": "java.nio.file.Files",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_nio_file_Path",
+      "kind": "import",
+      "label": "java.nio.file.Path",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_util_ArrayList",
+      "kind": "import",
+      "label": "java.util.ArrayList",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_util_LinkedHashMap",
+      "kind": "import",
+      "label": "java.util.LinkedHashMap",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_util_LinkedHashSet",
+      "kind": "import",
+      "label": "java.util.LinkedHashSet",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_util_List",
+      "kind": "import",
+      "label": "java.util.List",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_util_Map",
+      "kind": "import",
+      "label": "java.util.Map",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_util_Set",
+      "kind": "import",
+      "label": "java.util.Set",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_util_regex_Matcher",
+      "kind": "import",
+      "label": "java.util.regex.Matcher",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_util_regex_Pattern",
+      "kind": "import",
+      "label": "java.util.regex.Pattern",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "import:java_util_stream_Stream",
+      "kind": "import",
+      "label": "java.util.stream.Stream",
+      "source": "java",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/java/Hwt.java:NodeKind",
+      "kind": "class",
+      "label": "NodeKind",
+      "source": "java",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/java/Hwt.java:Graph",
+      "kind": "class",
+      "label": "Graph",
+      "source": "java",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/java/Hwt.java:Vessel",
+      "kind": "class",
+      "label": "Vessel",
+      "source": "java",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/java/Hwt.java:Hwt",
+      "kind": "class",
+      "label": "Hwt",
+      "source": "java",
+      "weight": 0.7
+    },
+    {
+      "id": "lang:java",
+      "kind": "module",
+      "label": "java",
+      "source": "java",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/lua/vessel.lua",
+      "kind": "file",
+      "label": "vessel.lua",
+      "source": "lua",
+      "weight": 1
+    },
+    {
+      "id": "sym:langs/lua/vessel.lua:Graph",
+      "kind": "function",
+      "label": "Graph",
+      "source": "lua",
+      "weight": 0.7
+    },
+    {
+      "id": "import:_bare",
+      "kind": "import",
+      "label": "_bare",
+      "source": "lua",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/lua/vessel.lua:M",
+      "kind": "function",
+      "label": "M",
+      "source": "lua",
+      "weight": 0.7
+    },
+    {
+      "id": "lang:lua",
+      "kind": "module",
+      "label": "lua",
+      "source": "lua",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/perl/vessel.pl",
+      "kind": "file",
+      "label": "vessel.pl",
+      "source": "perl",
+      "weight": 1
+    },
+    {
+      "id": "import:strict",
+      "kind": "import",
+      "label": "strict",
+      "source": "perl",
+      "weight": 0.15
+    },
+    {
+      "id": "import:warnings",
+      "kind": "import",
+      "label": "warnings",
+      "source": "perl",
+      "weight": 0.15
+    },
+    {
+      "id": "import:utf8",
+      "kind": "import",
+      "label": "utf8",
+      "source": "perl",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/perl/vessel.pl:node",
+      "kind": "function",
+      "label": "node",
+      "source": "perl",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/perl/vessel.pl:edge",
+      "kind": "function",
+      "label": "edge",
+      "source": "perl",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/perl/vessel.pl:extract",
+      "kind": "function",
+      "label": "extract",
+      "source": "perl",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/perl/vessel.pl:_flatten",
+      "kind": "function",
+      "label": "_flatten",
+      "source": "perl",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/perl/vessel.pl:merge",
+      "kind": "function",
+      "label": "merge",
+      "source": "perl",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/perl/vessel.pl:digest",
+      "kind": "function",
+      "label": "digest",
+      "source": "perl",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/perl/vessel.pl:selftest",
+      "kind": "function",
+      "label": "selftest",
+      "source": "perl",
+      "weight": 0.7
+    },
+    {
+      "id": "import:Data__Dumper",
+      "kind": "import",
+      "label": "Data::Dumper",
+      "source": "perl",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/perl/vessel.pl:helper",
+      "kind": "function",
+      "label": "helper",
+      "source": "perl",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/perl/vessel.pl:main",
+      "kind": "function",
+      "label": "main",
+      "source": "perl",
+      "weight": 0.7
+    },
+    {
+      "id": "lang:perl",
+      "kind": "module",
+      "label": "perl",
+      "source": "perl",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/python/vessel.py",
+      "kind": "file",
+      "label": "vessel.py",
+      "source": "python",
+      "weight": 0.623
+    },
+    {
+      "id": "import:__future__",
+      "kind": "import",
+      "label": "__future__",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "import:re",
+      "kind": "import",
+      "label": "re",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "import:time",
+      "kind": "import",
+      "label": "time",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "import:dataclasses",
+      "kind": "import",
+      "label": "dataclasses",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "import:typing",
+      "kind": "import",
+      "label": "typing",
+      "source": "python",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/python/vessel.py:Node",
+      "kind": "class",
+      "label": "Node",
+      "source": "python",
+      "weight": 0.511
+    },
+    {
+      "id": "sym:langs/python/vessel.py:Edge",
+      "kind": "class",
+      "label": "Edge",
+      "source": "python",
+      "weight": 0.511
+    },
+    {
+      "id": "sym:langs/python/vessel.py:Extraction",
+      "kind": "class",
+      "label": "Extraction",
+      "source": "python",
+      "weight": 0.511
+    },
+    {
+      "id": "sym:langs/python/vessel.py:extract",
+      "kind": "function",
+      "label": "extract",
+      "source": "python",
+      "weight": 0.511
+    },
+    {
+      "id": "sym:langs/python/vessel.py:collapse",
+      "kind": "function",
+      "label": "collapse",
+      "source": "python",
+      "weight": 0.511
+    },
+    {
+      "id": "sym:langs/python/vessel.py:digest",
+      "kind": "function",
+      "label": "digest",
+      "source": "python",
+      "weight": 0.511
+    },
+    {
+      "id": "lang:python",
+      "kind": "module",
+      "label": "python",
+      "source": "python",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/qml/Vessel.qml",
+      "kind": "file",
+      "label": "Vessel.qml",
+      "source": "qml",
+      "weight": 0.773
+    },
+    {
+      "id": "import:QtQuick",
+      "kind": "import",
+      "label": "QtQuick",
+      "source": "qml",
+      "weight": 0.15
+    },
+    {
+      "id": "import:QtQuick_Controls",
+      "kind": "import",
+      "label": "QtQuick.Controls",
+      "source": "qml",
+      "weight": 0.15
+    },
+    {
+      "id": "import:QtQuick_Shapes",
+      "kind": "import",
+      "label": "QtQuick.Shapes",
+      "source": "qml",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:ctx",
+      "kind": "symbol",
+      "label": "ctx",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:g1",
+      "kind": "symbol",
+      "label": "g1",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:byId",
+      "kind": "symbol",
+      "label": "byId",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:a",
+      "kind": "symbol",
+      "label": "a",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:b",
+      "kind": "symbol",
+      "label": "b",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:r",
+      "kind": "symbol",
+      "label": "r",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:x",
+      "kind": "symbol",
+      "label": "x",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:y",
+      "kind": "symbol",
+      "label": "y",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:halo",
+      "kind": "symbol",
+      "label": "halo",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:onNodesChanged",
+      "kind": "function",
+      "label": "onNodesChanged",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "sym:langs/qml/Vessel.qml:onEdgesChanged",
+      "kind": "function",
+      "label": "onEdgesChanged",
+      "source": "qml",
+      "weight": 0.586
+    },
+    {
+      "id": "lang:qml",
+      "kind": "module",
+      "label": "qml",
+      "source": "qml",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/ruby/vessel.rb",
+      "kind": "file",
+      "label": "vessel.rb",
+      "source": "ruby",
+      "weight": 0.986
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:HelloWorldTree",
+      "kind": "class",
+      "label": "HelloWorldTree",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:Kind",
+      "kind": "class",
+      "label": "Kind",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:initialize",
+      "kind": "function",
+      "label": "initialize",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:to_h",
+      "kind": "function",
+      "label": "to_h",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:key",
+      "kind": "function",
+      "label": "key",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:Graph",
+      "kind": "class",
+      "label": "Graph",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:add",
+      "kind": "function",
+      "label": "add",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:add_edge",
+      "kind": "function",
+      "label": "add_edge",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:nodes",
+      "kind": "function",
+      "label": "nodes",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:edges",
+      "kind": "function",
+      "label": "edges",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:node_count",
+      "kind": "function",
+      "label": "node_count",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:edge_count",
+      "kind": "function",
+      "label": "edge_count",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:degree",
+      "kind": "function",
+      "label": "degree",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:merge",
+      "kind": "function",
+      "label": "merge",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:Vessel",
+      "kind": "class",
+      "label": "Vessel",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:extract",
+      "kind": "function",
+      "label": "extract",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:digest",
+      "kind": "function",
+      "label": "digest",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "import:json",
+      "kind": "import",
+      "label": "json",
+      "source": "ruby",
+      "weight": 0.15
+    },
+    {
+      "id": "import:_relative",
+      "kind": "import",
+      "label": "_relative",
+      "source": "ruby",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:Demo",
+      "kind": "class",
+      "label": "Demo",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:Thing",
+      "kind": "class",
+      "label": "Thing",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "sym:langs/ruby/vessel.rb:speak",
+      "kind": "function",
+      "label": "speak",
+      "source": "ruby",
+      "weight": 0.693
+    },
+    {
+      "id": "lang:ruby",
+      "kind": "module",
+      "label": "ruby",
+      "source": "ruby",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/rust/vessel.rs",
+      "kind": "file",
+      "label": "vessel.rs",
+      "source": "rust",
+      "weight": 1
+    },
+    {
+      "id": "import:std__collections__",
+      "kind": "import",
+      "label": "std::collections::",
+      "source": "rust",
+      "weight": 0.15
+    },
+    {
+      "id": "import:std__time__Instant",
+      "kind": "import",
+      "label": "std::time::Instant",
+      "source": "rust",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:Node",
+      "kind": "class",
+      "label": "Node",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:NodeKind",
+      "kind": "class",
+      "label": "NodeKind",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:as_str",
+      "kind": "function",
+      "label": "as_str",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:Edge",
+      "kind": "class",
+      "label": "Edge",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:EdgeKind",
+      "kind": "class",
+      "label": "EdgeKind",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:Graph",
+      "kind": "class",
+      "label": "Graph",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:new",
+      "kind": "function",
+      "label": "new",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:insert_node",
+      "kind": "function",
+      "label": "insert_node",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:insert_edge",
+      "kind": "function",
+      "label": "insert_edge",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:key",
+      "kind": "symbol",
+      "label": "key",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:node_count",
+      "kind": "function",
+      "label": "node_count",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:edge_count",
+      "kind": "function",
+      "label": "edge_count",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:nodes",
+      "kind": "function",
+      "label": "nodes",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:edges",
+      "kind": "function",
+      "label": "edges",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:neighbours",
+      "kind": "function",
+      "label": "neighbours",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:Adapter",
+      "kind": "class",
+      "label": "Adapter",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:id",
+      "kind": "function",
+      "label": "id",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:extensions",
+      "kind": "function",
+      "label": "extensions",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:probe",
+      "kind": "function",
+      "label": "probe",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:extract",
+      "kind": "function",
+      "label": "extract",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:AdapterRegistry",
+      "kind": "class",
+      "label": "AdapterRegistry",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:register",
+      "kind": "function",
+      "label": "register",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:resolve",
+      "kind": "function",
+      "label": "resolve",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:lower",
+      "kind": "symbol",
+      "label": "lower",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:ext_match",
+      "kind": "symbol",
+      "label": "ext_match",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:run",
+      "kind": "function",
+      "label": "run",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:started",
+      "kind": "symbol",
+      "label": "started",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:RunReport",
+      "kind": "class",
+      "label": "RunReport",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:summary",
+      "kind": "function",
+      "label": "summary",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:tests",
+      "kind": "class",
+      "label": "tests",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "import:super__",
+      "kind": "import",
+      "label": "super::",
+      "source": "rust",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:FakeAdapter",
+      "kind": "class",
+      "label": "FakeAdapter",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:registry_claims_by_extension",
+      "kind": "function",
+      "label": "registry_claims_by_extension",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:unknown_files_still_produce_a_node",
+      "kind": "function",
+      "label": "unknown_files_still_produce_a_node",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:reg",
+      "kind": "symbol",
+      "label": "reg",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:report",
+      "kind": "symbol",
+      "label": "report",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:duplicate_edges_collapse",
+      "kind": "function",
+      "label": "duplicate_edges_collapse",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "import:_",
+      "kind": "import",
+      "label": ":",
+      "source": "rust",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/rust/vessel.rs:neighbours_are_undirected",
+      "kind": "function",
+      "label": "neighbours_are_undirected",
+      "source": "rust",
+      "weight": 0.7
+    },
+    {
+      "id": "lang:rust",
+      "kind": "module",
+      "label": "rust",
+      "source": "rust",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/sleigh/x86_minimal.slaspec",
+      "kind": "file",
+      "label": "x86_minimal.slaspec",
+      "source": "sleigh",
+      "weight": 0.959
+    },
+    {
+      "id": "lang:sleigh",
+      "kind": "module",
+      "label": "sleigh",
+      "source": "sleigh",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/sql/vessel.sql",
+      "kind": "file",
+      "label": "vessel.sql",
+      "source": "sql",
+      "weight": 0.655
+    },
+    {
+      "id": "import:_id",
+      "kind": "import",
+      "label": "_id",
+      "source": "sql",
+      "weight": 0.15
+    },
+    {
+      "id": "lang:sql",
+      "kind": "module",
+      "label": "sql",
+      "source": "sql",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/tex/vessel.tex",
+      "kind": "file",
+      "label": "vessel.tex",
+      "source": "tex",
+      "weight": 0.895
+    },
+    {
+      "id": "lang:tex",
+      "kind": "module",
+      "label": "tex",
+      "source": "tex",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/typescript/vessel.ts",
+      "kind": "file",
+      "label": "vessel.ts",
+      "source": "typescript",
+      "weight": 0.668
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:Node",
+      "kind": "class",
+      "label": "Node",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:Edge",
+      "kind": "class",
+      "label": "Edge",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:Extraction",
+      "kind": "class",
+      "label": "Extraction",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:Adapter",
+      "kind": "class",
+      "label": "Adapter",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:Registry",
+      "kind": "class",
+      "label": "Registry",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:matchesExt",
+      "kind": "symbol",
+      "label": "matchesExt",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:adapter",
+      "kind": "symbol",
+      "label": "adapter",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:scanLines",
+      "kind": "function",
+      "label": "scanLines",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "import:s_",
+      "kind": "import",
+      "label": "s:",
+      "source": "typescript",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:started",
+      "kind": "class",
+      "label": "started",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:lines",
+      "kind": "symbol",
+      "label": "lines",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:line",
+      "kind": "symbol",
+      "label": "line",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:decl",
+      "kind": "symbol",
+      "label": "decl",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:name",
+      "kind": "symbol",
+      "label": "name",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:id",
+      "kind": "symbol",
+      "label": "id",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:imp",
+      "kind": "symbol",
+      "label": "imp",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:ended",
+      "kind": "class",
+      "label": "ended",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "sym:langs/typescript/vessel.ts:PATTERNS",
+      "kind": "symbol",
+      "label": "PATTERNS",
+      "source": "typescript",
+      "weight": 0.534
+    },
+    {
+      "id": "import:Brace_",
+      "kind": "import",
+      "label": "Brace:",
+      "source": "typescript",
+      "weight": 0.15
+    },
+    {
+      "id": "lang:typescript",
+      "kind": "module",
+      "label": "typescript",
+      "source": "typescript",
+      "weight": 0.55
+    },
+    {
+      "id": "file:langs/vimscript/vessel.vim",
+      "kind": "file",
+      "label": "vessel.vim",
+      "source": "vimscript",
+      "weight": 0.832
+    },
+    {
+      "id": "sym:langs/vimscript/vessel.vim:s",
+      "kind": "function",
+      "label": "s",
+      "source": "vimscript",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/vimscript/vessel.vim:hwt",
+      "kind": "function",
+      "label": "hwt",
+      "source": "vimscript",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/vimscript/vessel.vim:HwtScan",
+      "kind": "symbol",
+      "label": "HwtScan",
+      "source": "vimscript",
+      "weight": 0.616
+    },
+    {
+      "id": "sym:langs/vimscript/vessel.vim:HwtVessel",
+      "kind": "symbol",
+      "label": "HwtVessel",
+      "source": "vimscript",
+      "weight": 0.616
+    },
+    {
+      "id": "lang:vimscript",
+      "kind": "module",
+      "label": "vimscript",
+      "source": "vimscript",
+      "weight": 0.55
+    },
+    {
+      "id": "file:src/main.ts",
+      "kind": "file",
+      "label": "main.ts",
+      "source": "typescript",
+      "weight": 1
+    },
+    {
+      "id": "sym:src/main.ts:NodeKind",
+      "kind": "class",
+      "label": "NodeKind",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:Vessel",
+      "kind": "class",
+      "label": "Vessel",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:VesselNode",
+      "kind": "class",
+      "label": "VesselNode",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:SERVICE_PORTS",
+      "kind": "symbol",
+      "label": "SERVICE_PORTS",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:FEED_DELAY_MS",
+      "kind": "symbol",
+      "label": "FEED_DELAY_MS",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:LIVE_URL",
+      "kind": "symbol",
+      "label": "LIVE_URL",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:LivePayload",
+      "kind": "class",
+      "label": "LivePayload",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:staticVessel",
+      "kind": "function",
+      "label": "staticVessel",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:languages",
+      "kind": "symbol",
+      "label": "languages",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:edges",
+      "kind": "symbol",
+      "label": "edges",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:setStatus",
+      "kind": "function",
+      "label": "setStatus",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:status",
+      "kind": "symbol",
+      "label": "status",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:note",
+      "kind": "symbol",
+      "label": "note",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:findService",
+      "kind": "function",
+      "label": "findService",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:ctrl",
+      "kind": "symbol",
+      "label": "ctrl",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:timer",
+      "kind": "symbol",
+      "label": "timer",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:res",
+      "kind": "symbol",
+      "label": "res",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:loadLiveVessel",
+      "kind": "function",
+      "label": "loadLiveVessel",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:asVessel",
+      "kind": "function",
+      "label": "asVessel",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:main",
+      "kind": "function",
+      "label": "main",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:canvas",
+      "kind": "symbol",
+      "label": "canvas",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:renderer",
+      "kind": "symbol",
+      "label": "renderer",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:skeleton",
+      "kind": "symbol",
+      "label": "skeleton",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:service",
+      "kind": "symbol",
+      "label": "service",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:livePayload",
+      "kind": "symbol",
+      "label": "livePayload",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:live",
+      "kind": "symbol",
+      "label": "live",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:meta",
+      "kind": "symbol",
+      "label": "meta",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:loc",
+      "kind": "symbol",
+      "label": "loc",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:files",
+      "kind": "symbol",
+      "label": "files",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:replay",
+      "kind": "symbol",
+      "label": "replay",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:last",
+      "kind": "symbol",
+      "label": "last",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:elapsed",
+      "kind": "symbol",
+      "label": "elapsed",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:now",
+      "kind": "symbol",
+      "label": "now",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/main.ts:dt",
+      "kind": "symbol",
+      "label": "dt",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "file:src/vessel.ts",
+      "kind": "file",
+      "label": "vessel.ts",
+      "source": "typescript",
+      "weight": 1
+    },
+    {
+      "id": "import:type",
+      "kind": "import",
+      "label": "type",
+      "source": "typescript",
+      "weight": 0.15
+    },
+    {
+      "id": "sym:src/vessel.ts:NodeKind",
+      "kind": "class",
+      "label": "NodeKind",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:VesselNode",
+      "kind": "class",
+      "label": "VesselNode",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:EdgeKind",
+      "kind": "class",
+      "label": "EdgeKind",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:VesselEdge",
+      "kind": "class",
+      "label": "VesselEdge",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:Vessel",
+      "kind": "class",
+      "label": "Vessel",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:layout",
+      "kind": "function",
+      "label": "layout",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:out",
+      "kind": "symbol",
+      "label": "out",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:byKind",
+      "kind": "symbol",
+      "label": "byKind",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:list",
+      "kind": "symbol",
+      "label": "list",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:golden",
+      "kind": "symbol",
+      "label": "golden",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:y",
+      "kind": "symbol",
+      "label": "y",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:r",
+      "kind": "symbol",
+      "label": "r",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:theta",
+      "kind": "symbol",
+      "label": "theta",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:VesselRenderer",
+      "kind": "class",
+      "label": "VesselRenderer",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:createVesselRenderer",
+      "kind": "function",
+      "label": "createVesselRenderer",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:engine",
+      "kind": "symbol",
+      "label": "engine",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:scene",
+      "kind": "symbol",
+      "label": "scene",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:ambient",
+      "kind": "symbol",
+      "label": "ambient",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:camera",
+      "kind": "symbol",
+      "label": "camera",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:glow",
+      "kind": "symbol",
+      "label": "glow",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:nodeMaterial",
+      "kind": "symbol",
+      "label": "nodeMaterial",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:edgeMaterial",
+      "kind": "symbol",
+      "label": "edgeMaterial",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:positions",
+      "kind": "symbol",
+      "label": "positions",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:live",
+      "kind": "symbol",
+      "label": "live",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:disposeCurrent",
+      "kind": "function",
+      "label": "disposeCurrent",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:setVessel",
+      "kind": "function",
+      "label": "setVessel",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:p",
+      "kind": "symbol",
+      "label": "p",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:w",
+      "kind": "symbol",
+      "label": "w",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:base",
+      "kind": "class",
+      "label": "base",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:diameter",
+      "kind": "symbol",
+      "label": "diameter",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:mesh",
+      "kind": "symbol",
+      "label": "mesh",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:mat",
+      "kind": "symbol",
+      "label": "mat",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:a",
+      "kind": "symbol",
+      "label": "a",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:b",
+      "kind": "symbol",
+      "label": "b",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:c",
+      "kind": "symbol",
+      "label": "c",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:c4",
+      "kind": "symbol",
+      "label": "c4",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:reset",
+      "kind": "function",
+      "label": "reset",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:update",
+      "kind": "function",
+      "label": "update",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:meta",
+      "kind": "symbol",
+      "label": "meta",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:pace",
+      "kind": "function",
+      "label": "pace",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:pulse",
+      "kind": "symbol",
+      "label": "pulse",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "sym:src/vessel.ts:dispose",
+      "kind": "function",
+      "label": "dispose",
+      "source": "typescript",
+      "weight": 0.7
+    },
+    {
+      "id": "file:index.html",
+      "kind": "file",
+      "label": "index.html",
+      "source": "html",
+      "weight": 0.909
+    },
+    {
+      "id": "sym:index.html:targets",
+      "kind": "symbol",
+      "label": "targets",
+      "source": "html",
+      "weight": 0.655
+    },
+    {
+      "id": "sym:index.html:frag",
+      "kind": "symbol",
+      "label": "frag",
+      "source": "html",
+      "weight": 0.655
+    },
+    {
+      "id": "sym:index.html:word",
+      "kind": "symbol",
+      "label": "word",
+      "source": "html",
+      "weight": 0.655
+    },
+    {
+      "id": "sym:index.html:s",
+      "kind": "symbol",
+      "label": "s",
+      "source": "html",
+      "weight": 0.655
+    },
+    {
+      "id": "file:package.json",
+      "kind": "file",
+      "label": "package.json",
+      "source": "json",
+      "weight": 0.127
+    },
+    {
+      "id": "file:vite.config.ts",
+      "kind": "file",
+      "label": "vite.config.ts",
+      "source": "typescript",
+      "weight": 0.141
+    },
+    {
+      "id": "sym:vite.config.ts:here",
+      "kind": "symbol",
+      "label": "here",
+      "source": "typescript",
+      "weight": 0.27
+    },
+    {
+      "id": "file:README.md",
+      "kind": "file",
+      "label": "README.md",
+      "source": "markdown",
+      "weight": 0.732
+    }
+  ],
+  "edges": [
+    {
+      "from": "lang:assembly",
+      "to": "file:langs/assembly/vessel.asm",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/assembly/vessel.asm",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "lang:bash",
+      "to": "file:langs/bash/vessel.sh",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/bash/vessel.sh",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/c/vessel.c",
+      "to": "import:ctype_h_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/c/vessel.c",
+      "to": "import:stdio_h_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/c/vessel.c",
+      "to": "import:stdlib_h_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/c/vessel.c",
+      "to": "import:string_h_",
+      "kind": "imports"
+    },
+    {
+      "from": "lang:c",
+      "to": "file:langs/c/vessel.c",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/c/vessel.c",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:algorithm_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:cctype_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:cstddef_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:optional_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:string_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:string_view_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:unordered_map_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:unordered_set_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:vector_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "sym:langs/cpp/vessel.cpp:class",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "sym:langs/cpp/vessel.cpp:Node",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "sym:langs/cpp/vessel.cpp:Edge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "sym:langs/cpp/vessel.cpp:Graph",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:iostream_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "import:vector_",
+      "kind": "imports"
+    },
+    {
+      "from": "lang:cpp",
+      "to": "file:langs/cpp/vessel.cpp",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/cpp/vessel.cpp",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:NodeKind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:key",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:counts",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:Vessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:graph",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:fileId",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:lines",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:line",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:trimmed",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:usingMatch",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:target",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:typeMatch",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:name",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:id",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:memberMatch",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "sym:langs/csharp/Vessel.cs:stem",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:csharp",
+      "to": "file:langs/csharp/Vessel.cs",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/csharp/Vessel.cs",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/go/vessel.go",
+      "to": "sym:langs/go/vessel.go:Kind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/go/vessel.go",
+      "to": "sym:langs/go/vessel.go:Node",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/go/vessel.go",
+      "to": "sym:langs/go/vessel.go:Edge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/go/vessel.go",
+      "to": "sym:langs/go/vessel.go:Graph",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/go/vessel.go",
+      "to": "sym:langs/go/vessel.go:NewGraph",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/go/vessel.go",
+      "to": "sym:langs/go/vessel.go:Extract",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/go/vessel.go",
+      "to": "sym:langs/go/vessel.go:ExtractTree",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/go/vessel.go",
+      "to": "sym:langs/go/vessel.go:Digest",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:go",
+      "to": "file:langs/go/vessel.go",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/go/vessel.go",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "sym:langs/haskell/Vessel.hs:Vessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "import:Data_Char",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "import:Data_List",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "import:qualified",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "import:Data_Maybe",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "sym:langs/haskell/Vessel.hs:fileId",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "sym:langs/haskell/Vessel.hs:candidates",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "sym:langs/haskell/Vessel.hs:withNodes",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "sym:langs/haskell/Vessel.hs:kinds",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "sym:langs/haskell/Vessel.hs:sample",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:haskell",
+      "to": "file:langs/haskell/Vessel.hs",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/haskell/Vessel.hs",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_io_IOException",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_nio_charset_StandardCharsets",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_nio_file_Files",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_nio_file_Path",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_util_ArrayList",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_util_LinkedHashMap",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_util_LinkedHashSet",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_util_List",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_util_Map",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_util_Set",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_util_regex_Matcher",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_util_regex_Pattern",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "import:java_util_stream_Stream",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "sym:langs/java/Hwt.java:NodeKind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "sym:langs/java/Hwt.java:Graph",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "sym:langs/java/Hwt.java:Vessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "sym:langs/java/Hwt.java:Hwt",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:java",
+      "to": "file:langs/java/Hwt.java",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/java/Hwt.java",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/lua/vessel.lua",
+      "to": "sym:langs/lua/vessel.lua:Graph",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/lua/vessel.lua",
+      "to": "import:_bare",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/lua/vessel.lua",
+      "to": "sym:langs/lua/vessel.lua:M",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:lua",
+      "to": "file:langs/lua/vessel.lua",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/lua/vessel.lua",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "import:strict",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "import:warnings",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "import:utf8",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "sym:langs/perl/vessel.pl:node",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "sym:langs/perl/vessel.pl:edge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "sym:langs/perl/vessel.pl:extract",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "sym:langs/perl/vessel.pl:_flatten",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "sym:langs/perl/vessel.pl:merge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "sym:langs/perl/vessel.pl:digest",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "sym:langs/perl/vessel.pl:selftest",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "import:strict",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "import:Data__Dumper",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "sym:langs/perl/vessel.pl:helper",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "sym:langs/perl/vessel.pl:main",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:perl",
+      "to": "file:langs/perl/vessel.pl",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/perl/vessel.pl",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "import:__future__",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "import:re",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "import:time",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "import:dataclasses",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "import:typing",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "sym:langs/python/vessel.py:Node",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "sym:langs/python/vessel.py:Edge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "sym:langs/python/vessel.py:Extraction",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "sym:langs/python/vessel.py:extract",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "sym:langs/python/vessel.py:collapse",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "sym:langs/python/vessel.py:digest",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:python",
+      "to": "file:langs/python/vessel.py",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/python/vessel.py",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "import:QtQuick",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "import:QtQuick_Controls",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "import:QtQuick_Shapes",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:ctx",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:g1",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:byId",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:a",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:b",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:r",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:x",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:y",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:halo",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:onNodesChanged",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "sym:langs/qml/Vessel.qml:onEdgesChanged",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:qml",
+      "to": "file:langs/qml/Vessel.qml",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/qml/Vessel.qml",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:HelloWorldTree",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:Kind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:initialize",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:to_h",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:key",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:Graph",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:add",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:add_edge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:nodes",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:edges",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:node_count",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:edge_count",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:degree",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:merge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:Vessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:extract",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:digest",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "import:json",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "import:_relative",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:Demo",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:Thing",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "sym:langs/ruby/vessel.rb:speak",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:ruby",
+      "to": "file:langs/ruby/vessel.rb",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/ruby/vessel.rb",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "import:std__collections__",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "import:std__time__Instant",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:Node",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:NodeKind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:as_str",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:Edge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:EdgeKind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:Graph",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:new",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:insert_node",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:insert_edge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:key",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:node_count",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:edge_count",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:nodes",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:edges",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:neighbours",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:Adapter",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:id",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:extensions",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:probe",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:extract",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:AdapterRegistry",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:register",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:resolve",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:lower",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:ext_match",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:run",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:started",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:RunReport",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:summary",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:tests",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "import:super__",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:FakeAdapter",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:registry_claims_by_extension",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:unknown_files_still_produce_a_node",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:reg",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:report",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:duplicate_edges_collapse",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "import:_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "sym:langs/rust/vessel.rs:neighbours_are_undirected",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "import:_",
+      "kind": "imports"
+    },
+    {
+      "from": "lang:rust",
+      "to": "file:langs/rust/vessel.rs",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/rust/vessel.rs",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "lang:sleigh",
+      "to": "file:langs/sleigh/x86_minimal.slaspec",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/sleigh/x86_minimal.slaspec",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/sql/vessel.sql",
+      "to": "import:_id",
+      "kind": "imports"
+    },
+    {
+      "from": "lang:sql",
+      "to": "file:langs/sql/vessel.sql",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/sql/vessel.sql",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "lang:tex",
+      "to": "file:langs/tex/vessel.tex",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/tex/vessel.tex",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:Node",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:Edge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:Extraction",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:Adapter",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:Registry",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:matchesExt",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:adapter",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:scanLines",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "import:s_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:started",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:lines",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:line",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:decl",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:name",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:id",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:imp",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:ended",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "sym:langs/typescript/vessel.ts:PATTERNS",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "import:Brace_",
+      "kind": "imports"
+    },
+    {
+      "from": "lang:typescript",
+      "to": "file:langs/typescript/vessel.ts",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/typescript/vessel.ts",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:langs/vimscript/vessel.vim",
+      "to": "sym:langs/vimscript/vessel.vim:s",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/vimscript/vessel.vim",
+      "to": "sym:langs/vimscript/vessel.vim:hwt",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/vimscript/vessel.vim",
+      "to": "sym:langs/vimscript/vessel.vim:HwtScan",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/vimscript/vessel.vim",
+      "to": "sym:langs/vimscript/vessel.vim:HwtVessel",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:vimscript",
+      "to": "file:langs/vimscript/vessel.vim",
+      "kind": "contains"
+    },
+    {
+      "from": "file:langs/vimscript/vessel.vim",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:NodeKind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:Vessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:VesselNode",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:SERVICE_PORTS",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:FEED_DELAY_MS",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:LIVE_URL",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:LivePayload",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:staticVessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:languages",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:edges",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:setStatus",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:status",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:note",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:findService",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:ctrl",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:timer",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:res",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:loadLiveVessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:asVessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:main",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:canvas",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:renderer",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:skeleton",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:service",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:livePayload",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:live",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:meta",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:loc",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:files",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:replay",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:last",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:elapsed",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:now",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "sym:src/main.ts:dt",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:typescript",
+      "to": "file:src/main.ts",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/main.ts",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "import:type",
+      "kind": "imports"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:NodeKind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:VesselNode",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:EdgeKind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:VesselEdge",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:Vessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:layout",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:out",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:byKind",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:list",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:golden",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:y",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:r",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:theta",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "import:_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "import:s_",
+      "kind": "imports"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:VesselRenderer",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:createVesselRenderer",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:engine",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:scene",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:ambient",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:camera",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:glow",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:nodeMaterial",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:edgeMaterial",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:positions",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:live",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:disposeCurrent",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:setVessel",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:p",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:w",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:base",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:diameter",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:mesh",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:mat",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:a",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:b",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:c",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:c4",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:reset",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:update",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:meta",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:pace",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:pulse",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "sym:src/vessel.ts:dispose",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:typescript",
+      "to": "file:src/vessel.ts",
+      "kind": "contains"
+    },
+    {
+      "from": "file:src/vessel.ts",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:index.html",
+      "to": "sym:index.html:targets",
+      "kind": "contains"
+    },
+    {
+      "from": "file:index.html",
+      "to": "sym:index.html:frag",
+      "kind": "contains"
+    },
+    {
+      "from": "file:index.html",
+      "to": "sym:index.html:word",
+      "kind": "contains"
+    },
+    {
+      "from": "file:index.html",
+      "to": "sym:index.html:s",
+      "kind": "contains"
+    },
+    {
+      "from": "file:index.html",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:package.json",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:vite.config.ts",
+      "to": "sym:vite.config.ts:here",
+      "kind": "contains"
+    },
+    {
+      "from": "lang:typescript",
+      "to": "file:vite.config.ts",
+      "kind": "contains"
+    },
+    {
+      "from": "file:vite.config.ts",
+      "to": "core",
+      "kind": "translates"
+    },
+    {
+      "from": "file:README.md",
+      "to": "core",
+      "kind": "translates"
+    }
+  ]
+}

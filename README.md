@@ -140,11 +140,14 @@ tool that reads source code must not be reachable from the network.
 ## Status
 
 ```
-stage one   structure, no flow          ← here
-stage two   one adapter per language, real extraction
+stage one   structure, no flow
+stage two   self-fed live instrument     ← here (Pages morphs skeleton → feed)
 stage three SLEIGH decode, p-code, hierarchical states
 stage four  live flow, supersense grouping
 ```
+
+`npm run feed` walks this repository into `public/vessel.live.json`. The Pages build starts on the
+skeleton, then swaps in that self-feed so the visualisation shows the vessel becoming an instrument.
 
 ---
 

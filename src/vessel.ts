@@ -56,6 +56,8 @@ export interface VesselNode {
   readonly kind: NodeKind;
   readonly label: string;
   readonly source: string;
+  /** 0..1. Absent or zero = skeleton / unweighted. Present above zero = live instrument. */
+  readonly weight?: number;
 }
 
 export type EdgeKind =
@@ -240,6 +242,7 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
   let edgeMesh: Mesh | null = null;
   let positions = new Map<string, Vector3>();
   let current: Vessel | null = null;
+  let live = false;
 
   function disposeCurrent(): void {
     for (const m of nodeMeshes) m.dispose();
@@ -252,19 +255,21 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
     disposeCurrent();
     current = vessel;
     positions = layout(vessel);
+    live = vessel.nodes.some((n) => (n.weight ?? 0) > 0);
 
     /* nodes */
     for (const n of vessel.nodes) {
       const p = positions.get(n.id);
       if (!p) continue;
 
-      // File nodes are the landmarks, so they are the only ones drawn larger. Size is the pre-attentive
-      // channel; anything else would need conscious decoding.
-      const diameter = n.kind === "file" ? 0.9 : n.kind === "instruction" ? 0.62 : 0.5;
+      const w = Math.max(0, Math.min(1, n.weight ?? 0));
+      // File nodes are the landmarks. Live weight scales diameter so flow is pre-attentive.
+      const base = n.kind === "file" ? 0.9 : n.kind === "instruction" ? 0.62 : n.kind === "processor" ? 1.15 : 0.5;
+      const diameter = base * (live ? 0.85 + w * 0.55 : 1);
 
       const mesh = MeshBuilder.CreateSphere(`n-${n.id}`, { diameter, segments: 10 }, scene);
       mesh.position.copyFrom(p);
-      mesh.metadata = { node: n };
+      mesh.metadata = { node: n, weight: w, baseScale: 1 };
 
       const mat = nodeMaterial.clone(`nm-${n.id}`);
       mat.emissiveColor = Color3.FromHexString(KIND_COLOR[n.kind] ?? "#ffffff");
@@ -306,18 +311,28 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
   }
 
   function update(t: number): void {
-    // The only motion on a dead vessel: a very slow orbital drift, so a static graph reads as held
-    // rather than as frozen. Nothing here is driven by data, because there is none.
-    scene.meshes.forEach((m) => {
-      if (m.name.startsWith("n-")) {
-        m.rotation.y = t * 0.04;
+    // Skeleton: slow orbital drift only — held, not frozen, and not pretending at throughput.
+    // Live: weight drives pulse amplitude; the processor keeps a steadier beat.
+    for (const m of nodeMeshes) {
+      m.rotation.y = t * (live ? 0.08 : 0.04);
+      const meta = m.metadata as { weight?: number; node?: VesselNode } | null;
+      const w = meta?.weight ?? 0;
+      if (live && w > 0) {
+        const pace = meta?.node?.kind === "processor" ? 1.6 : 0.9 + w;
+        const pulse = 1 + Math.sin(t * pace + w * 6) * (0.04 + w * 0.1);
+        m.scaling.setAll(pulse);
+      } else {
+        m.scaling.setAll(1);
       }
-    });
-
-    if (edgeMesh) {
-      edgeMaterial.alpha = 0.4 + Math.sin(t * 0.4) * 0.06;
     }
 
+    if (edgeMesh) {
+      edgeMaterial.alpha = live
+        ? 0.55 + Math.sin(t * 1.1) * 0.12
+        : 0.4 + Math.sin(t * 0.4) * 0.06;
+    }
+
+    glow.intensity = live ? 0.85 + Math.sin(t * 1.2) * 0.12 : 0.55;
     void current;
   }
 
