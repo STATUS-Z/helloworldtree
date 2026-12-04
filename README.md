@@ -141,14 +141,18 @@ tool that reads source code must not be reachable from the network.
 
 ```
 stage one   structure, no flow
-stage two   self-fed live instrument     ← here (Pages morphs skeleton → feed)
+stage two   remote live instrument     ← here (Pages fetches remotes; no baked vessel JSON)
 stage three SLEIGH decode, p-code, hierarchical states
 stage four  live flow, supersense grouping
 ```
 
-`npm run feed` walks **helloworldtree**, **archetypal**, and **STATUS-Z** into
-`public/vessel.<id>.json`. Pages starts on the skeleton, then morphs through each feed so the
-shape-shift is visible (collapse → expand), not a blink.
+The Pages build does **not** ship precomputed vessel JSON. On load it remotely feeds the three
+preset repos (`STATUS-Z/helloworldtree`, `archetypal`, `STATUS-Z`) over the network, then morphs
+skeleton → each feed. The intake field accepts a GitHub/GitLab URL, any URL, or a local file.
+Forge URLs ask whether to parse the repository tree or consume the webpage HTML.
+
+Browser-side HOS alignment: job-capped concurrency, file/byte ceilings, and time-sliced yields so
+large remote trees cannot freeze the renderer.
 
 ---
 

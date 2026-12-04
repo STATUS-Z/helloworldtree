@@ -17,6 +17,7 @@
     --indigo: #2e3bff;
     --gold: #ffd400;
     --white: #ffffff;
+    --line: rgba(74, 42, 94, 0.7);
     --type-grad: linear-gradient(180deg, #ffd400 0%, #ffffff 100%);
     --mono: "MedievalSharp", ui-monospace, monospace;
   }
@@ -41,10 +42,6 @@
     touch-action: none;
   }
 
-  /* ── the type ────────────────────────────────────────────────
-     Per-character gradient, the same rule the portfolio uses: a gradient across a block makes line one
-     gold and line six white, which is a brightness falloff rather than a style. */
-
   .ink {
     display: inline-block;
     background-image: var(--type-grad);
@@ -56,8 +53,6 @@
 
   .ink-word { display: inline-block; white-space: nowrap; }
 
-  /* ── the chrome ────────────────────────────────────────────── */
-
   header {
     position: fixed;
     top: 0;
@@ -65,7 +60,8 @@
     right: 0;
     z-index: 10;
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 18px;
     padding: 22px clamp(18px, 4vw, 46px);
     pointer-events: none;
@@ -87,7 +83,67 @@
     margin-bottom: 6px;
   }
 
-  /* ── the footer ────────────────────────────────────────────── */
+  #intake-dock {
+    pointer-events: auto;
+    display: grid;
+    gap: 8px;
+    min-width: min(420px, 72vw);
+    max-width: 460px;
+  }
+
+  .intake-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 6px;
+  }
+
+  #intake {
+    width: 100%;
+    font: inherit;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    background: rgba(3, 2, 8, 0.86);
+    border: 1px solid var(--line);
+    padding: 9px 12px;
+    outline: none;
+  }
+
+  #intake:focus {
+    border-color: var(--hum-hot);
+  }
+
+  #intake-dock button,
+  #intake-dock label.file-btn {
+    font: inherit;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hum-hot);
+    background: rgba(3, 2, 8, 0.86);
+    border: 1px solid rgba(229, 0, 126, 0.5);
+    padding: 9px 12px;
+    cursor: pointer;
+  }
+
+  #intake-dock button:hover,
+  #intake-dock label.file-btn:hover {
+    color: #fff;
+    border-color: #ff2d9b;
+  }
+
+  #intake-file { display: none; }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .presets button {
+    font-size: 9px !important;
+    padding: 6px 10px !important;
+  }
 
   footer {
     position: fixed;
@@ -113,9 +169,7 @@
     color: #ffd400;
   }
 
-  .note {
-    color: rgba(255, 255, 255, 0.42);
-  }
+  .note { color: rgba(255, 255, 255, 0.42); }
 
   footer a {
     color: #ff2d9b;
@@ -127,12 +181,84 @@
 
   .grow { flex: 1; }
 
-  /* ── reduced motion ────────────────────────────────────────── */
+  #forge-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--void) 72%, transparent);
+    pointer-events: auto;
+  }
+
+  #forge-modal[hidden] { display: none !important; }
+
+  .forge-card {
+    width: min(420px, 92vw);
+    padding: 22px 20px;
+    border: 1px solid var(--line);
+    background: rgba(3, 2, 8, 0.94);
+    display: grid;
+    gap: 14px;
+  }
+
+  .forge-card h2 {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .forge-card p {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .forge-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .forge-actions button,
+  #forge-cancel {
+    font: inherit;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    cursor: pointer;
+    border: 1px solid rgba(229, 0, 126, 0.5);
+    background: transparent;
+    color: var(--hum-hot);
+  }
+
+  .forge-actions button:hover,
+  #forge-cancel:hover {
+    color: #fff;
+    border-color: #ff2d9b;
+  }
+
+  #forge-cancel {
+    width: 100%;
+  }
+
+  @media (max-width: 820px) {
+    header {
+      flex-direction: column;
+      pointer-events: none;
+    }
+    #intake-dock { max-width: 100%; width: 100%; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     #vessel { display: none; }
     body::after {
-      content: "static render — 19 languages registered, no flow";
+      content: "static render — remote feed UI still available";
       position: fixed;
       inset: 0;
       display: grid;
@@ -142,6 +268,7 @@
       color: #ffd400;
       font-size: 13px;
       letter-spacing: 0.16em;
+      pointer-events: none;
     }
   }
 </style>
@@ -155,21 +282,50 @@
     <div class="kicker">artifact in · proof out</div>
     <h1>Hello World Tree</h1>
   </div>
+
+  <div id="intake-dock" aria-label="Remote intake">
+    <div class="intake-row">
+      <input id="intake" type="text" spellcheck="false" autocomplete="off"
+             placeholder="github / gitlab / url / path" />
+      <button type="button" id="intake-go">feed</button>
+      <label class="file-btn">file
+        <input id="intake-file" type="file" />
+      </label>
+    </div>
+    <div class="presets" aria-label="Preset remotes">
+      <button type="button" data-preset="https://github.com/STATUS-Z/helloworldtree">helloworldtree</button>
+      <button type="button" data-preset="https://github.com/STATUS-Z/archetypal">archetypal</button>
+      <button type="button" data-preset="https://github.com/STATUS-Z/STATUS-Z">status-z</button>
+    </div>
+  </div>
 </header>
 
 <footer>
   <span id="status">loading</span>
   <span id="stage-note" class="note">a vessel, not yet filled</span>
   <span class="grow"></span>
-  <a href="#" id="replay">replay cycle</a>
+  <a href="#" id="replay">replay presets</a>
   <a href="https://github.com/STATUS-Z/helloworldtree">repository</a>
 </footer>
+
+<div id="forge-modal" hidden>
+  <div class="forge-card" role="dialog" aria-modal="true" aria-labelledby="forge-title">
+    <h2 id="forge-title">open-source forge</h2>
+    <p>
+      This looks like a public repository. Parse the repository tree into the vessel,
+      or consume only the webpage HTML at this URL?
+    </p>
+    <div class="forge-actions">
+      <button type="button" id="forge-repo">parse repository</button>
+      <button type="button" id="forge-page">consume webpage</button>
+    </div>
+    <button type="button" id="forge-cancel">cancel</button>
+  </div>
+</div>
 
 <script type="module" src="/src/main.ts"></script>
 
 <script>
-  /* Per-character ink, applied once. The rules are the same as the portfolio's: a gradient across a
-     block is a brightness falloff, so every glyph gets its own ramp. */
   (function () {
     const targets = document.querySelectorAll("h1, #status, .note, .kicker, footer a");
     for (const el of targets) {

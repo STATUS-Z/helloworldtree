@@ -1,49 +1,30 @@
 /**
- * Hello World Tree — the page entry.
+ * Hello World Tree — page entry.
  *
- * Starts as the dead vessel, then shape-shifts through self-fed instruments:
- * helloworldtree → archetypal → STATUS-Z. Morphs collapse/expand over seconds so
- * the change of shape is readable, not a blink.
+ * Skeleton first, then remote feeds. Presets pull STATUS-Z repos over the network;
+ * the intake field accepts a URL or local file. Forge URLs ask: repository or webpage.
+ * HOS alignment here is job-capped, time-sliced fetching so the scene stays responsive.
  */
 
 import {
   createVesselRenderer,
-  type NodeKind,
   type Vessel,
   type VesselNode,
   type VesselRenderer,
 } from "./vessel";
+import {
+  PRESET_REMOTES,
+  detectTarget,
+  feedFile,
+  feedRemote,
+  type FeedMode,
+  type RemoteVessel,
+} from "./remote-feed";
+import { DEFAULT_JOB_CAP } from "./hos-schedule";
 
 const SERVICE_PORTS = [8930, 8931, 8932, 8933] as const;
-const BASE = import.meta.env.BASE_URL;
-
-interface FeedMeta {
-  readonly stage?: string;
-  readonly id?: string;
-  readonly label?: string;
-  readonly fed?: string;
-  readonly files?: number;
-  readonly symbols?: number;
-  readonly loc?: number;
-}
-
-interface LivePayload {
-  readonly meta?: FeedMeta;
-  readonly nodes: readonly VesselNode[];
-  readonly edges: Vessel["edges"];
-}
-
-interface Manifest {
-  readonly cycle: readonly string[];
-  readonly holdMs: number;
-  readonly morphMs: number;
-  readonly feeds: readonly {
-    readonly id: string;
-    readonly label: string;
-    readonly fed: string;
-    readonly file: string;
-  }[];
-}
+const HOLD_MS = 4800;
+const MORPH_MS = 3200;
 
 function staticVessel(): Vessel {
   const languages = [
@@ -71,7 +52,6 @@ function staticVessel(): Vessel {
   const nodes: VesselNode[] = [
     { id: "core", kind: "processor", label: "SLEIGH", source: "sleigh" },
   ];
-
   for (const lang of languages) {
     nodes.push({
       id: `lang:${lang.id}`,
@@ -86,13 +66,11 @@ function staticVessel(): Vessel {
       source: lang.id,
     });
   }
-
   const edges = [] as Vessel["edges"][number][];
   for (const lang of languages) {
     edges.push({ from: `file:${lang.id}`, to: "core", kind: "translates" });
     edges.push({ from: `lang:${lang.id}`, to: `file:${lang.id}`, kind: "contains" });
   }
-
   return { nodes, edges };
 }
 
@@ -100,30 +78,19 @@ function setStatus(text: string, note?: string): void {
   const status = document.getElementById("status");
   if (status) status.textContent = text;
   const noteEl = document.getElementById("stage-note");
-  if (noteEl && note) noteEl.textContent = note;
+  if (noteEl && note != null) noteEl.textContent = note;
 }
 
-function asVessel(payload: LivePayload): Vessel {
-  return {
-    nodes: payload.nodes.map((n) => ({
-      id: n.id,
-      kind: n.kind as NodeKind,
-      label: n.label,
-      source: n.source,
-      weight: n.weight,
-    })),
-    edges: payload.edges,
-  };
-}
-
-async function fetchJson<T>(url: string): Promise<T | null> {
-  try {
-    const res = await fetch(url, { cache: "no-cache" });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  }
+function sleep(ms: number, signal?: { stopped: boolean }): Promise<void> {
+  const step = 80;
+  let left = ms;
+  return (async () => {
+    while (left > 0) {
+      if (signal?.stopped) return;
+      await new Promise<void>((r) => window.setTimeout(r, Math.min(step, left)));
+      left -= step;
+    }
+  })();
 }
 
 async function findService(): Promise<string | null> {
@@ -144,33 +111,60 @@ async function findService(): Promise<string | null> {
   return null;
 }
 
-async function sleep(ms: number, signal?: { stopped: boolean }): Promise<void> {
-  const step = 80;
-  let left = ms;
-  while (left > 0) {
-    if (signal?.stopped) return;
-    await new Promise<void>((r) => window.setTimeout(r, Math.min(step, left)));
-    left -= step;
-  }
+function askForgeMode(label: string): Promise<FeedMode | null> {
+  const modal = document.getElementById("forge-modal");
+  const title = document.getElementById("forge-title");
+  const btnRepo = document.getElementById("forge-repo");
+  const btnPage = document.getElementById("forge-page");
+  const btnCancel = document.getElementById("forge-cancel");
+  if (!modal || !btnRepo || !btnPage || !btnCancel) return Promise.resolve("repository");
+
+  if (title) title.textContent = label;
+  modal.hidden = false;
+
+  return new Promise((resolve) => {
+    const done = (mode: FeedMode | null): void => {
+      modal.hidden = true;
+      btnRepo.removeEventListener("click", onRepo);
+      btnPage.removeEventListener("click", onPage);
+      btnCancel.removeEventListener("click", onCancel);
+      resolve(mode);
+    };
+    const onRepo = (): void => done("repository");
+    const onPage = (): void => done("webpage");
+    const onCancel = (): void => done(null);
+    btnRepo.addEventListener("click", onRepo);
+    btnPage.addEventListener("click", onPage);
+    btnCancel.addEventListener("click", onCancel);
+  });
 }
 
-function statusFor(payload: LivePayload): { text: string; note: string } {
-  const meta = payload.meta;
-  const label = meta?.label ?? meta?.fed ?? meta?.id ?? "feed";
-  const files = meta?.files != null ? `${meta.files} files` : `${payload.nodes.length} nodes`;
-  const loc = meta?.loc != null ? ` · ${meta.loc} loc` : "";
-  return {
-    text: `live · ${label} · ${files} · ${payload.nodes.length} nodes · ${payload.edges.length} edges${loc}`,
-    note: meta?.fed ? `fed ${meta.fed}` : "self-fed instrument",
-  };
+async function loadPresetVessels(
+  onProgress: (msg: string) => void,
+): Promise<RemoteVessel[]> {
+  const out: RemoteVessel[] = [];
+  for (const preset of PRESET_REMOTES) {
+    onProgress(`remote feed · ${preset.label}`);
+    const target = detectTarget(preset.url);
+    try {
+      const vessel = await feedRemote(target, "repository", DEFAULT_JOB_CAP, (p) => {
+        const frac =
+          p.total && p.done != null ? ` ${p.done}/${p.total}` : "";
+        onProgress(`${preset.label} · ${p.phase}${frac}`);
+      });
+      out.push(vessel);
+    } catch (err) {
+      console.warn(`[feed] preset ${preset.id} failed`, err);
+      onProgress(`${preset.label} · unavailable`);
+    }
+  }
+  return out;
 }
 
 async function runCycle(
   renderer: VesselRenderer,
   skeleton: Vessel,
-  feeds: LivePayload[],
-  morphMs: number,
-  holdMs: number,
+  feeds: RemoteVessel[],
   signal: { stopped: boolean },
 ): Promise<void> {
   while (!signal.stopped) {
@@ -180,20 +174,22 @@ async function runCycle(
       "a vessel, not yet filled",
     );
     document.documentElement.dataset.stage = "skeleton";
-    await sleep(holdMs * 0.55, signal);
+    await sleep(HOLD_MS * 0.5, signal);
     if (signal.stopped) return;
 
     for (const payload of feeds) {
       if (signal.stopped) return;
-      const label = payload.meta?.label ?? payload.meta?.id ?? "repository";
-      setStatus(`shape-shifting · → ${label}`, `feeding ${payload.meta?.fed ?? label}`);
+      const label = payload.meta.label;
+      setStatus(`shape-shifting · → ${label}`, `feeding ${payload.meta.fed}`);
       document.documentElement.dataset.stage = "morph";
-      await renderer.morphTo(asVessel(payload), morphMs);
+      await renderer.morphTo(payload, MORPH_MS);
       if (signal.stopped) return;
-      const s = statusFor(payload);
-      setStatus(s.text, s.note);
-      document.documentElement.dataset.stage = payload.meta?.id ?? "live";
-      await sleep(holdMs, signal);
+      setStatus(
+        `live · ${label} · ${payload.meta.files} files · ${payload.nodes.length} nodes · ${payload.edges.length} edges · ${payload.meta.loc} loc`,
+        `${payload.meta.mode} · ${payload.meta.fed}`,
+      );
+      document.documentElement.dataset.stage = payload.meta.id;
+      await sleep(HOLD_MS, signal);
     }
   }
 }
@@ -210,68 +206,115 @@ async function main(): Promise<void> {
     "a vessel, not yet filled",
   );
 
-  const service = await findService();
-  document.documentElement.dataset.service = service ?? "offline";
+  document.documentElement.dataset.service = (await findService()) ?? "offline";
 
-  const manifest =
-    (await fetchJson<Manifest>(`${BASE}vessel.manifest.json`)) ?? {
-      cycle: ["helloworldtree", "archetypal", "status-z"],
-      holdMs: 5200,
-      morphMs: 3200,
-      feeds: [
-        { id: "helloworldtree", label: "Hello World Tree", fed: "STATUS-Z/helloworldtree", file: "vessel.helloworldtree.json" },
-        { id: "archetypal", label: "ARCHETYPAL", fed: "STATUS-Z/archetypal", file: "vessel.archetypal.json" },
-        { id: "status-z", label: "STATUS-Z", fed: "STATUS-Z/STATUS-Z", file: "vessel.status-z.json" },
-      ],
-    };
+  setStatus("loading remote presets…", "HOS job-cap · network feed");
+  const presets = await loadPresetVessels((msg) => setStatus(msg, "remote · no local bake"));
 
-  const feeds: LivePayload[] = [];
-  for (const id of manifest.cycle) {
-    const entry = manifest.feeds.find((f) => f.id === id);
-    const file = entry?.file ?? `vessel.${id}.json`;
-    const payload = await fetchJson<LivePayload>(`${BASE}${file}`);
-    if (payload?.nodes?.length) feeds.push(payload);
-  }
+  let cycleSignal = { stopped: false };
+  let cycleTask = presets.length
+    ? runCycle(renderer, skeleton, presets, cycleSignal)
+    : Promise.resolve();
 
-  // Fallback to the first live alias if the multi-feed set is missing.
-  if (feeds.length === 0) {
-    const live = await fetchJson<LivePayload>(`${BASE}vessel.live.json`);
-    if (live?.nodes?.length) feeds.push(live);
-  }
-
-  if (feeds.length === 0) {
-    setStatus(
-      `${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · feed missing`,
-      "run npm run feed",
-    );
-  }
-
-  let runId = 0;
-  const startCycle = (): void => {
-    const id = ++runId;
-    const signal = { stopped: false };
-    const stop = (): void => {
-      signal.stopped = true;
-    };
-    (startCycle as { stop?: () => void }).stop = stop;
-    void (async () => {
-      if (!feeds.length) return;
-      await runCycle(renderer, skeleton, feeds, manifest.morphMs, manifest.holdMs, signal);
-      void id;
-    })();
+  const restartCycle = (feeds: RemoteVessel[]): void => {
+    cycleSignal.stopped = true;
+    window.setTimeout(() => {
+      cycleSignal = { stopped: false };
+      cycleTask = runCycle(renderer, skeleton, feeds, cycleSignal);
+    }, 40);
   };
 
   canvas.addEventListener("dblclick", () => renderer.reset());
 
-  const replay = document.getElementById("replay");
-  replay?.addEventListener("click", (e) => {
+  document.getElementById("replay")?.addEventListener("click", (e) => {
     e.preventDefault();
-    if (!feeds.length) return;
-    (startCycle as { stop?: () => void }).stop?.();
-    window.setTimeout(() => startCycle(), 40);
+    if (!presets.length) return;
+    restartCycle(presets);
   });
 
-  startCycle();
+  const intake = document.getElementById("intake") as HTMLInputElement | null;
+  const intakeGo = document.getElementById("intake-go");
+  const intakeFile = document.getElementById("intake-file") as HTMLInputElement | null;
+
+  const consume = async (raw: string, file?: File): Promise<void> => {
+    try {
+      let vessel: RemoteVessel;
+      if (file) {
+        setStatus(`reading ${file.name}`, "local file");
+        vessel = await feedFile(file, DEFAULT_JOB_CAP, (p) => setStatus(p.phase, "file"));
+      } else {
+        const target = detectTarget(raw);
+        if (target.kind === "unknown") {
+          setStatus("unrecognized target", "url, github, gitlab, or file");
+          return;
+        }
+        let mode: FeedMode = "webpage";
+        if (target.forgeChoice) {
+          const chosen = await askForgeMode(
+            target.kind === "github"
+              ? `${target.owner}/${target.repo}`
+              : (target.projectPath ?? "forge"),
+          );
+          if (!chosen) return;
+          mode = chosen;
+        } else if (target.kind === "url") {
+          mode = "webpage";
+        }
+        setStatus(`feeding · ${raw}`, mode);
+        vessel = await feedRemote(target, mode, DEFAULT_JOB_CAP, (p) => {
+          const frac = p.total && p.done != null ? ` ${p.done}/${p.total}` : "";
+          setStatus(`${p.phase}${frac}`, mode);
+        });
+      }
+
+      cycleSignal.stopped = true;
+      setStatus(`shape-shifting · → ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
+      await renderer.morphTo(vessel, MORPH_MS);
+      setStatus(
+        `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
+        `${vessel.meta.mode} · ${vessel.meta.fed}`,
+      );
+      // Resume preset cycle after a long hold on the custom feed.
+      window.setTimeout(() => {
+        if (presets.length) restartCycle(presets);
+      }, HOLD_MS * 2);
+    } catch (err) {
+      console.error(err);
+      setStatus(
+        `feed failed · ${err instanceof Error ? err.message : "error"}`,
+        "cors, rate limit, or private target",
+      );
+    }
+  };
+
+  intakeGo?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const raw = intake?.value?.trim() ?? "";
+    if (!raw) return;
+    void consume(raw);
+  });
+
+  intake?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const raw = intake.value.trim();
+      if (raw) void consume(raw);
+    }
+  });
+
+  intakeFile?.addEventListener("change", () => {
+    const file = intakeFile.files?.[0];
+    if (file) void consume(file.name, file);
+    intakeFile.value = "";
+  });
+
+  // Preset chips: jump to that remote immediately.
+  document.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const url = btn.dataset.preset;
+      if (url) void consume(url);
+    });
+  });
 
   let last = performance.now();
   let elapsed = 0;
@@ -283,9 +326,8 @@ async function main(): Promise<void> {
     renderer.update(elapsed);
     renderer.scene.render();
   });
-
   window.addEventListener("resize", () => renderer.engine.resize());
-  void cyclePromise;
+  void cycleTask;
 }
 
 main().catch((err: unknown) => {

@@ -5,9 +5,8 @@
   "type": "module",
   "description": "Artifact in, proof out. A vessel that renders what a system is rather than what it claims.",
   "scripts": {
-    "feed": "node tools/feed-self.mjs",
-    "dev": "node tools/feed-self.mjs && vite",
-    "build": "node tools/feed-self.mjs && vite build",
+    "dev": "vite",
+    "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist node_modules/.vite"
   },
