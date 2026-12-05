@@ -8,6 +8,10 @@
 
 </div>
 
+## License
+
+NA'AT Keystone License (Open Source)
+
 ---
 
 ## What this is
