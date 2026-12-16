@@ -220,7 +220,7 @@
 
   .forge-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
   }
 
@@ -312,11 +312,12 @@
   <div class="forge-card" role="dialog" aria-modal="true" aria-labelledby="forge-title">
     <h2 id="forge-title">open-source forge</h2>
     <p>
-      This looks like a public repository. Parse the repository tree into the vessel,
-      or consume only the webpage HTML at this URL?
+      This looks like a public repository. Parse the tree, watch how it grew from
+      first commit to last, or consume only the webpage HTML?
     </p>
     <div class="forge-actions">
       <button type="button" id="forge-repo">parse repository</button>
+      <button type="button" id="forge-growth">watch growth · first → last</button>
       <button type="button" id="forge-page">consume webpage</button>
     </div>
     <button type="button" id="forge-cancel">cancel</button>

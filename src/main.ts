@@ -20,11 +20,14 @@ import {
   type FeedMode,
   type RemoteVessel,
 } from "./remote-feed";
+import { feedGrowth, type GrowthSequence } from "./growth";
 import { DEFAULT_JOB_CAP } from "./hos-schedule";
 
 const SERVICE_PORTS = [8930, 8931, 8932, 8933] as const;
 const HOLD_MS = 4800;
 const MORPH_MS = 4800;
+const GROWTH_MORPH_MS = 2800;
+const GROWTH_HOLD_MS = 1600;
 
 function staticVessel(): Vessel {
   const languages = [
@@ -115,6 +118,7 @@ function askForgeMode(label: string): Promise<FeedMode | null> {
   const modal = document.getElementById("forge-modal");
   const title = document.getElementById("forge-title");
   const btnRepo = document.getElementById("forge-repo");
+  const btnGrowth = document.getElementById("forge-growth");
   const btnPage = document.getElementById("forge-page");
   const btnCancel = document.getElementById("forge-cancel");
   if (!modal || !btnRepo || !btnPage || !btnCancel) return Promise.resolve("repository");
@@ -126,17 +130,46 @@ function askForgeMode(label: string): Promise<FeedMode | null> {
     const done = (mode: FeedMode | null): void => {
       modal.hidden = true;
       btnRepo.removeEventListener("click", onRepo);
+      btnGrowth?.removeEventListener("click", onGrowth);
       btnPage.removeEventListener("click", onPage);
       btnCancel.removeEventListener("click", onCancel);
       resolve(mode);
     };
     const onRepo = (): void => done("repository");
+    const onGrowth = (): void => done("growth");
     const onPage = (): void => done("webpage");
     const onCancel = (): void => done(null);
     btnRepo.addEventListener("click", onRepo);
+    btnGrowth?.addEventListener("click", onGrowth);
     btnPage.addEventListener("click", onPage);
     btnCancel.addEventListener("click", onCancel);
   });
+}
+
+async function playGrowth(
+  renderer: VesselRenderer,
+  skeleton: Vessel,
+  sequence: GrowthSequence,
+  signal?: { stopped: boolean },
+): Promise<void> {
+  const n = sequence.vessels.length;
+  for (let i = 0; i < n; i++) {
+    if (signal?.stopped) return;
+    const vessel = sequence.vessels[i]!;
+    const commit = sequence.commits[i];
+    const step = commit
+      ? `${i + 1}/${n} · ${commit.sha.slice(0, 7)} · ${commit.message}`
+      : `${i + 1}/${n}`;
+    setStatus(`suppress → skeleton`, `grow · ${step}`);
+    document.documentElement.dataset.stage = "growth";
+    await renderer.morphTo(vessel, { durationMs: GROWTH_MORPH_MS, via: skeleton });
+    if (signal?.stopped) return;
+    setStatus(
+      `growth · ${sequence.label} · ${step} · ${vessel.meta.files} files`,
+      `${vessel.meta.fed}`,
+    );
+    await sleep(GROWTH_HOLD_MS, signal);
+  }
 }
 
 async function loadPresetVessels(
@@ -239,10 +272,17 @@ async function main(): Promise<void> {
 
   const consume = async (raw: string, file?: File): Promise<void> => {
     try {
-      let vessel: RemoteVessel;
+      cycleSignal.stopped = true;
+
       if (file) {
         setStatus(`reading ${file.name}`, "local file");
-        vessel = await feedFile(file, DEFAULT_JOB_CAP, (p) => setStatus(p.phase, "file"));
+        const vessel = await feedFile(file, DEFAULT_JOB_CAP, (p) => setStatus(p.phase, "file"));
+        setStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
+        await renderer.morphTo(vessel, { durationMs: MORPH_MS, via: skeleton });
+        setStatus(
+          `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
+          `${vessel.meta.mode} · ${vessel.meta.fed}`,
+        );
       } else {
         const target = detectTarget(raw);
         if (target.kind === "unknown") {
@@ -261,20 +301,35 @@ async function main(): Promise<void> {
         } else if (target.kind === "url") {
           mode = "webpage";
         }
-        setStatus(`feeding · ${raw}`, mode);
-        vessel = await feedRemote(target, mode, DEFAULT_JOB_CAP, (p) => {
-          const frac = p.total && p.done != null ? ` ${p.done}/${p.total}` : "";
-          setStatus(`${p.phase}${frac}`, mode);
-        });
+
+        if (mode === "growth") {
+          setStatus(`feeding growth · ${raw}`, "first → last");
+          const sequence = await feedGrowth(target, DEFAULT_JOB_CAP, (p) => {
+            const frac = p.total && p.done != null ? ` ${p.done}/${p.total}` : "";
+            setStatus(`${p.phase}${frac}`, "growth");
+          });
+          const growthSignal = { stopped: false };
+          await playGrowth(renderer, skeleton, sequence, growthSignal);
+          const last = sequence.vessels[sequence.vessels.length - 1];
+          setStatus(
+            `growth complete · ${sequence.label} · ${sequence.commits.length} samples`,
+            last ? last.meta.fed : sequence.fed,
+          );
+        } else {
+          setStatus(`feeding · ${raw}`, mode);
+          const vessel = await feedRemote(target, mode, DEFAULT_JOB_CAP, (p) => {
+            const frac = p.total && p.done != null ? ` ${p.done}/${p.total}` : "";
+            setStatus(`${p.phase}${frac}`, mode);
+          });
+          setStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
+          await renderer.morphTo(vessel, { durationMs: MORPH_MS, via: skeleton });
+          setStatus(
+            `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
+            `${vessel.meta.mode} · ${vessel.meta.fed}`,
+          );
+        }
       }
 
-      cycleSignal.stopped = true;
-      setStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
-      await renderer.morphTo(vessel, { durationMs: MORPH_MS, via: skeleton });
-      setStatus(
-        `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
-        `${vessel.meta.mode} · ${vessel.meta.fed}`,
-      );
       // Resume preset cycle after a long hold on the custom feed.
       window.setTimeout(() => {
         if (presets.length) restartCycle(presets);

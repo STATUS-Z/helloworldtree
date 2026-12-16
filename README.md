@@ -153,7 +153,9 @@ stage four  live flow, supersense grouping
 The Pages build does **not** ship precomputed vessel JSON. On load it remotely feeds the three
 preset repos (`STATUS-Z/helloworldtree`, `archetypal`, `STATUS-Z`) over the network, then morphs
 skeleton → each feed. The intake field accepts a GitHub/GitLab URL, any URL, or a local file.
-Forge URLs ask whether to parse the repository tree or consume the webpage HTML.
+Forge URLs ask whether to parse the repository tree, **watch growth** (sample
+commits from first → last and morph the vessel through each tree snapshot), or
+consume the webpage HTML.
 
 Browser-side HOS alignment: job-capped concurrency, file/byte ceilings, and time-sliced yields so
 large remote trees cannot freeze the renderer.

@@ -25,7 +25,7 @@ export interface DetectedTarget {
   readonly forgeChoice: boolean;
 }
 
-export type FeedMode = "repository" | "webpage" | "file";
+export type FeedMode = "repository" | "webpage" | "file" | "growth";
 
 export interface FeedProgress {
   readonly phase: string;
