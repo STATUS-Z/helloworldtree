@@ -1,0 +1,17 @@
+[package]
+name = "hwt_hos"
+version = "0.1.0"
+edition = "2021"
+description = "Hello World Tree — vessel graph + HOS job-cap constraints (no hos.exe)"
+license = "MIT"
+publish = false
+
+[lib]
+name = "hwt_hos"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+# Optional later: wasm-bindgen for Pages. Browser still uses TS shim today.
+wasm = []
