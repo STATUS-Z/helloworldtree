@@ -349,46 +349,59 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
   }
 
   /**
-   * One lit geometric leg: move/scale current meshes into `to` vessel layout.
-   * Visibility stays at 1 — the shape is always readable.
+   * Reshape the current lit cloud into `to`'s mold.
+   * No fade: visibility stays 1, scale floor stays readable, edges persist until settle.
    */
-  function morphLeg(to: Vessel, durationMs: number, gen: number): Promise<void> {
+  function reshapeTo(to: Vessel, durationMs: number, gen: number): Promise<void> {
     const toPos = layout(to);
     const nextLive = to.nodes.some((n) => (n.weight ?? 0) > 0);
-    edgeMesh?.dispose();
-    edgeMesh = null;
     morphing = true;
+    ambient.intensity = 0.55;
+    glow.intensity = 0.95;
+
+    const origin = Vector3.Zero();
+    if (nodeMeshes.length > 0) {
+      for (const m of nodeMeshes) origin.addInPlace(m.position);
+      origin.scaleInPlace(1 / nodeMeshes.length);
+    }
 
     const outgoing = [...nodeMeshes];
-    const skeletonSlots = [...toPos.values()];
-    for (let i = 0; i < outgoing.length; i++) {
-      const m = outgoing[i]!;
+    for (const m of outgoing) {
+      m.visibility = 1;
       const meta = m.metadata as MeshMeta;
       meta.role = "out";
       meta.from = m.position.clone();
-      // Prefer a slot in the destination mold; otherwise retract toward a dim core radius — still lit.
-      const slot = skeletonSlots[i % Math.max(1, skeletonSlots.length)]?.clone();
-      meta.to = slot ? slot.scaleInPlace(0.92) : meta.from.clone().scaleInPlace(0.22);
     }
 
+    // Destination nodes spawn on the current cloud (or origin) — already lit — then walk into mold.
     const incoming: Mesh[] = [];
-    for (const n of to.nodes) {
-      const target = toPos.get(n.id);
-      if (!target) continue;
-      // Start near the mold point so growth reads as filling a shape, not appearing from void.
-      const start = target.clone().scaleInPlace(0.18);
+    const targets = to.nodes
+      .map((n) => ({ n, p: toPos.get(n.id) }))
+      .filter((x): x is { n: VesselNode; p: Vector3 } => !!x.p);
+
+    for (let i = 0; i < targets.length; i++) {
+      const { n, p } = targets[i]!;
+      const donor = outgoing[i % Math.max(1, outgoing.length)];
+      const start = donor ? donor.position.clone() : origin.clone();
       const mesh = spawnNode(n, start, nextLive);
-      mesh.scaling.setAll(0.22);
+      mesh.scaling.setAll(0.55);
       mesh.visibility = 1;
       const meta = mesh.metadata as MeshMeta;
       meta.role = "in";
       meta.from = start.clone();
-      meta.to = target.clone();
+      meta.to = p.clone();
       incoming.push(mesh);
     }
 
+    // Surplus source nodes suppress into nearest destination slot (still lit).
+    for (let i = 0; i < outgoing.length; i++) {
+      const m = outgoing[i]!;
+      const meta = m.metadata as MeshMeta;
+      const slot = targets[i % Math.max(1, targets.length)]?.p.clone() ?? origin.clone();
+      meta.to = slot;
+    }
+
     nodeMeshes = [...outgoing, ...incoming];
-    for (const m of outgoing) m.visibility = 1;
 
     const startRadius = camera.radius;
     let endRadius = 18;
@@ -403,30 +416,28 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
           return;
         }
         const u = Math.min(1, (performance.now() - started) / durationMs);
-        // Suppress finishes before grow completes — two readable beats in one leg.
-        const suppress = easeInOutCubic(Math.min(1, u / 0.48));
-        const grow = easeOutCubic(Math.max(0, (u - 0.22) / 0.78));
+        const t = easeInOutCubic(u);
 
         for (const m of outgoing) {
           const meta = m.metadata as MeshMeta;
           if (!meta.from || !meta.to) continue;
-          Vector3.LerpToRef(meta.from, meta.to, suppress, m.position);
-          // Shrink but never vanish into darkness.
-          m.scaling.setAll(Math.max(0.22, 1 - suppress * 0.72));
+          Vector3.LerpToRef(meta.from, meta.to, t, m.position);
+          // Suppress toward the mold — shrink, but never black out.
+          m.scaling.setAll(Math.max(0.4, 1 - t * 0.55));
           m.visibility = 1;
         }
 
         for (const m of incoming) {
           const meta = m.metadata as MeshMeta;
           if (!meta.from || !meta.to) continue;
-          Vector3.LerpToRef(meta.from, meta.to, grow, m.position);
-          m.scaling.setAll(0.22 + grow * 0.78);
+          Vector3.LerpToRef(meta.from, meta.to, t, m.position);
+          m.scaling.setAll(0.55 + t * 0.45);
           m.visibility = 1;
         }
 
-        camera.radius = startRadius + (endRadius - startRadius) * easeInOutCubic(u);
-        // Brighten through the morph; never dim the scene into void.
-        glow.intensity = 0.7 + grow * 0.35;
+        camera.radius = startRadius + (endRadius - startRadius) * t;
+        glow.intensity = 0.85 + Math.sin(t * Math.PI) * 0.25;
+        if (edgeMesh) edgeMaterial.alpha = 0.35 + (1 - t) * 0.2;
 
         if (u < 1) {
           requestAnimationFrame(tick);
@@ -451,6 +462,8 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
         positions = toPos;
         live = nextLive;
         morphing = false;
+        ambient.intensity = 0.35;
+        glow.intensity = live ? 0.85 : 0.55;
         buildEdges(to, positions);
         document.documentElement.dataset.nodes = String(to.nodes.length);
         document.documentElement.dataset.edges = String(to.edges.length);
@@ -460,26 +473,29 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
     });
   }
 
-  async function morphTo(vessel: Vessel, opts: number | MorphOptions = 3600): Promise<void> {
+  async function morphTo(vessel: Vessel, opts: number | MorphOptions = 4200): Promise<void> {
     const options: MorphOptions = typeof opts === "number" ? { durationMs: opts } : opts;
-    const total = options.durationMs ?? 3600;
+    const total = options.durationMs ?? 4200;
     const gen = ++morphGen;
     const via = options.via;
 
     if (via) {
-      // Suppress into skeleton mold, hold a beat, then grow into the target mold.
-      const suppressMs = total * 0.42;
-      const growMs = total * 0.5;
-      await morphLeg(via, suppressMs, gen);
+      // Beat 1: suppress into skeleton mold (fully lit settle).
+      // Beat 2: grow from that mold into the next target.
+      const suppressMs = Math.max(900, total * 0.4);
+      const holdMs = Math.max(280, total * 0.12);
+      const growMs = Math.max(1100, total * 0.48);
+      await reshapeTo(via, suppressMs, gen);
       if (gen !== morphGen) return;
       morphing = true;
-      await new Promise<void>((r) => window.setTimeout(r, total * 0.08));
+      glow.intensity = 0.75;
+      await new Promise<void>((r) => window.setTimeout(r, holdMs));
       if (gen !== morphGen) return;
-      await morphLeg(vessel, growMs, gen);
+      await reshapeTo(vessel, growMs, gen);
       return;
     }
 
-    await morphLeg(vessel, total, gen);
+    await reshapeTo(vessel, total, gen);
   }
 
   function reset(): void {

@@ -24,7 +24,7 @@ import { DEFAULT_JOB_CAP } from "./hos-schedule";
 
 const SERVICE_PORTS = [8930, 8931, 8932, 8933] as const;
 const HOLD_MS = 4800;
-const MORPH_MS = 3200;
+const MORPH_MS = 4800;
 
 function staticVessel(): Vessel {
   const languages = [
@@ -180,8 +180,8 @@ async function runCycle(
     for (const payload of feeds) {
       if (signal.stopped) return;
       const label = payload.meta.label;
-      // Always suppress into the skeleton mold first, then grow into the next target — lit throughout.
-      setStatus(`suppressing · skeleton mold`, `before ${payload.meta.fed}`);
+      // Suppress into skeleton (visible), then grow into the next target mold — never shade to black.
+      setStatus(`suppress → skeleton`, `then grow → ${label}`);
       document.documentElement.dataset.stage = "suppress";
       await renderer.morphTo(payload, { durationMs: MORPH_MS, via: skeleton });
       if (signal.stopped) return;
@@ -269,7 +269,7 @@ async function main(): Promise<void> {
       }
 
       cycleSignal.stopped = true;
-      setStatus(`suppressing · skeleton → ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
+      setStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
       await renderer.morphTo(vessel, { durationMs: MORPH_MS, via: skeleton });
       setStatus(
         `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
