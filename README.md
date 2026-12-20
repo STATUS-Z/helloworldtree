@@ -70,6 +70,18 @@ Two names, deliberately distinct:
 - **`darkfiniyn`** — the package and repository, which is only a rebrand of the
   tooling that carries the capability.
 
+### What this PR does not claim
+
+**No unit tests are added.** The Rust modules carry `#[test]` blocks that predate
+this layer's contract and remain as they were; no test suite is introduced here.
+
+**The only autonomous check is the v-power monitor's measured counter delta or its
+named refusal.** Every other claim is a gate row a human can re-read.
+
+**This layer does not claim the draw.** There is no remote compute transport —
+only repo intake — so `draw_claimed` is `false` and the refusal names the missing
+worker.
+
 ### v-power
 
 The monitor ships with **either** a measured counter delta **or** a named refusal. It does not claim

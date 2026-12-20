@@ -18,6 +18,37 @@ use crate::gate::GateRow;
 /// The refusal a caller gets when the decoder is unavailable.
 pub const NO_DECODER: &str = "no SLEIGH decoder present";
 
+/// Why a SLEIGH operation could not complete.
+///
+/// Every variant names a specific missing analog rather than a generic failure,
+/// because a caller that cannot distinguish "no decoder" from "bad bytes" cannot
+/// report either honestly.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum SleighError {
+    /// The compiled `.sla` could not be loaded, or the crate is not linked.
+    DecoderUnavailable,
+    /// The decoder ran but produced no operations for these bytes.
+    NoOperations,
+    /// The byte sequence is outside the forms the encoder can invert.
+    InverseNotExact,
+    /// The address could not be used to index the instruction buffer.
+    BadAddress(u64),
+}
+
+impl SleighError {
+    /// The exact reason string for this error.
+    pub fn reason(&self) -> String {
+        match self {
+            SleighError::DecoderUnavailable => NO_DECODER.to_string(),
+            SleighError::NoOperations => format!("{NO_DECODER}: no operations produced"),
+            SleighError::InverseNotExact => "encode: inverse not yet exact".to_string(),
+            SleighError::BadAddress(a) => {
+                format!("{NO_DECODER}: address {a:#x} outside the decode window")
+            }
+        }
+    }
+}
+
 /// The Sem layer's gate row: measured when decode works, refused when it does
 /// not. Never a zero standing in for a measurement.
 pub fn sem_row(decoded: Option<u64>) -> GateRow {

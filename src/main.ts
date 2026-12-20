@@ -30,6 +30,7 @@ import { renderDetectPanel } from "./detect-panel";
 import { renderAttractorPanel } from "./attractor-panel";
 import { renderMonoidPanel } from "./monoid-panel";
 import { renderRefusalPanel } from "./refusal-panel";
+import { renderRunsPanel } from "./runs-panel";
 import { renderSleighPanel } from "./sleigh-panel";
 import { renderReconstructPanel } from "./reconstruct-panel";
 import { renderSpanTree } from "./span-tree";
@@ -344,6 +345,9 @@ function mountBundlePanels(bundle: Record<string, unknown>, banner: string | nul
     );
   }
   if (b.g?.v) add("gate table", renderGateTable(b.g.v));
+  // The run counter is always shown: the local count is real, and the global
+  // refusal is the honest state on static hosting.
+  add("runs", renderRunsPanel((b as { runs?: Parameters<typeof renderRunsPanel>[0] }).runs ?? []));
 }
 
 async function main(): Promise<void> {

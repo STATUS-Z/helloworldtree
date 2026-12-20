@@ -15,6 +15,7 @@ A `miss` row is the interrupt; `resume` is the only way past it.
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -93,6 +94,46 @@ def run_tree(run_id: str) -> dict[str, Any]:
     if not spans:
         return {"run_id": run_id, "spans": []}
     return {"run_id": run_id, "spans": spans}
+
+
+@app.get("/runs/count")
+def runs_count() -> dict[str, Any]:
+    """The two counter rows: local measured, global refused.
+
+    A static mirror cannot increment anything, so `runs.global` carries the exact
+    reason rather than a fabricated number. The local store is real.
+    """
+    from hwt_analysis import runs as runs_mod
+
+    return runs_mod.summary(surface="local-dev")
+
+
+@app.post("/runs/record")
+def record_run(payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Record one run into the local store.
+
+    This is the endpoint the portable and local-dev surfaces use. The hosted
+    mirror has no such endpoint — that absence is what `runs.global` refuses.
+    """
+    from hwt_analysis import runs as runs_mod
+
+    body = payload or {}
+    rec = runs_mod.RunRecord(
+        id=str(body.get("id") or runs_mod.new_id()),
+        started_at=float(body.get("started_at") or time.time()),
+        surface=str(body.get("surface") or "local-dev"),
+        mode=str(body.get("mode") or "live"),
+        corpus_digest=str(body.get("corpus_digest") or ""),
+        nodes=body.get("nodes"),
+        edges=body.get("edges"),
+        misses=body.get("misses"),
+        measured=int(body.get("measured") or 0),
+        refused=int(body.get("refused") or 0),
+        demo=int(body.get("demo") or 0),
+        unmeasured=list(body.get("unmeasured") or []),
+    )
+    path = runs_mod.record(rec)
+    return {"ok": True, "id": rec.id, "path": str(path)}
 
 
 @app.get("/state/{run_id}")

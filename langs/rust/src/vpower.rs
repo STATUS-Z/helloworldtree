@@ -23,7 +23,7 @@ use crate::gate::GateRow;
 /// The refusal string, in one place so the demo bundle, the live bundle, and
 /// the README cannot disagree about it.
 pub const DRAW_REFUSAL: &str =
-    "vpower: draw not claimed — no remote compute transport; the only remote path is repo intake";
+    "fabric is repo-intake only; no remote decode worker; draw not attributable";
 
 /// The threshold below which a counter delta is not evidence of a draw.
 pub const DELTA_THRESHOLD: f64 = 0.05;

@@ -524,5 +524,19 @@
     ]
   },
   "vessel": "hwt_analysis.bundle_build:build",
-  "generated_at": "2026-12-20T00:00:00Z"
+  "generated_at": "2026-12-20T00:00:00Z",
+  "runs": [
+    {
+      "claim": "runs.local",
+      "value": 12,
+      "evidence": "demo",
+      "reason": null
+    },
+    {
+      "claim": "runs.global",
+      "value": null,
+      "evidence": "refusal",
+      "reason": "runs.global: static hosting cannot write its own counter; no writable endpoint exists on GitHub Pages"
+    }
+  ]
 }
