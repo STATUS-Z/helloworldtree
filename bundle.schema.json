@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://status-z.github.io/helloworldtree/bundle.schema.json",
+  "title": "Hello World Tree bundle B*_t",
+  "description": "The persistent vessel bundle. Every leaf is a gate row or a measured scalar. A live bundle carries no Demo rows; a demo bundle carries no Measured rows.",
+  "type": "object",
+  "required": ["schema", "mode", "g", "c", "p", "f", "n", "t", "r", "m", "pi"],
+  "properties": {
+    "schema": { "type": "integer", "minimum": 1 },
+    "vessel": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "mode": { "enum": ["live", "demo"] },
+    "banner": { "type": ["string", "null"] },
+    "g": { "$ref": "#/$defs/graph" },
+    "c": { "$ref": "#/$defs/coherence" },
+    "p": { "$ref": "#/$defs/align" },
+    "f": { "$ref": "#/$defs/fitness" },
+    "n": { "$ref": "#/$defs/npcSet" },
+    "t": { "$ref": "#/$defs/trace" },
+    "r": { "$ref": "#/$defs/resource" },
+    "m": { "$ref": "#/$defs/meter" },
+    "pi": { "$ref": "#/$defs/pi" },
+    "gate": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+    "spans": { "type": "array", "items": { "$ref": "#/$defs/span" } },
+    "detect": { "$ref": "#/$defs/detect" },
+    "reconstruct": { "$ref": "#/$defs/reconstruct" },
+    "attractor": { "$ref": "#/$defs/attractor" },
+    "refusal": { "$ref": "#/$defs/refusal" },
+    "monoid": { "$ref": "#/$defs/monoid" },
+    "sem": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+    "checkpoints": { "type": "array", "items": { "$ref": "#/$defs/checkpoint" } },
+    "interrupts": { "type": "array", "items": { "$ref": "#/$defs/interrupt" } }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "required": ["claim", "evidence"],
+      "properties": {
+        "claim": { "type": "string", "minLength": 1 },
+        "value": { "type": ["number", "null"] },
+        "evidence": { "enum": ["measured", "refusal", "demo"] },
+        "reason": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "evidence": { "const": "measured" } } },
+          "then": { "required": ["value"], "properties": { "value": { "type": "number" } } }
+        },
+        {
+          "if": { "properties": { "evidence": { "const": "refusal" } } },
+          "then": {
+            "required": ["reason"],
+            "properties": { "reason": { "type": "string", "minLength": 1 } }
+          }
+        }
+      ]
+    },
+    "graph": {
+      "type": "object",
+      "properties": {
+        "v": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "e": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "a": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "t": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "coherence": {
+      "type": "object",
+      "properties": {
+        "l_coh": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "l_class": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "align": {
+      "type": "object",
+      "properties": { "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } } }
+    },
+    "fitness": {
+      "type": "object",
+      "properties": { "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } } }
+    },
+    "npcSet": {
+      "type": "object",
+      "properties": {
+        "npcs": { "type": "array", "items": { "$ref": "#/$defs/npc" } },
+        "retired": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "npc": {
+      "type": "object",
+      "required": ["id", "mu", "pi", "omega", "tau"],
+      "properties": {
+        "id": { "type": "string" },
+        "mu": { "type": "array", "items": { "type": "string" } },
+        "pi": { "type": "integer" },
+        "omega": { "enum": ["warm", "cold"] },
+        "tau": { "type": "integer" }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "properties": {
+        "spans": { "type": "array", "items": { "$ref": "#/$defs/span" } },
+        "reach": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "repo": { "type": ["string", "null"] },
+        "rho": { "type": ["number", "null"] },
+        "lambda": { "type": ["number", "null"] },
+        "mode": { "enum": ["local_cache", "remote_fetch", null] }
+      }
+    },
+    "span": {
+      "type": "object",
+      "required": ["id", "name", "run_type"],
+      "properties": {
+        "id": { "type": "string" },
+        "parent_id": { "type": ["string", "null"] },
+        "name": { "type": "string" },
+        "run_type": {
+          "enum": ["registry", "adapter", "file", "detect", "reconstruct", "attractor", "bundle", "tool", "chain"]
+        },
+        "start_ms": { "type": "number" },
+        "end_ms": { "type": ["number", "null"] },
+        "error": { "type": ["string", "null"] }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": ["string", "null"] },
+        "reason": { "type": ["string", "null"] },
+        "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "rho_res": { "type": ["number", "null"] },
+        "kappa_res": { "type": ["number", "null"] },
+        "scope": { "type": ["string", "null"] }
+      }
+    },
+    "meter": {
+      "type": "object",
+      "properties": {
+        "counters": {
+          "type": ["object", "null"],
+          "properties": {
+            "ipc": { "type": "number" },
+            "mpki": { "type": "number" },
+            "bw_gbps": { "type": "number" },
+            "cycles": { "type": "integer" }
+          }
+        },
+        "draw_claimed": { "type": "boolean" },
+        "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "pi": {
+      "type": "object",
+      "properties": {
+        "induction": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "nas_step": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "transport_step": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "draw_decision": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "detect": {
+      "type": "object",
+      "properties": {
+        "score": { "type": ["number", "null"] },
+        "class": { "enum": ["NONE", "PARTIAL", "STRUCTURAL", "STRATIFIED", "VERIFIED", null] },
+        "predicates": { "type": "object" },
+        "weights": { "type": "object" },
+        "root": { "type": ["string", "null"] },
+        "gate_row": { "$ref": "#/$defs/row" }
+      }
+    },
+    "reconstruct": {
+      "type": "object",
+      "properties": {
+        "e_obs": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "e_gen": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "superstates": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "attractor": {
+      "type": "object",
+      "properties": {
+        "iterates": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "fixed_point": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "converged": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "dead": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "activity": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "refusal": {
+      "type": "object",
+      "properties": {
+        "fail_modes": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "unbound": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "monoid": {
+      "type": "object",
+      "properties": {
+        "closure_ok": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "assoc_ok": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "c_aggregate": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "o_opacity": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "state": { "type": "object" }
+      }
+    },
+    "interrupt": {
+      "type": "object",
+      "properties": {
+        "run_id": { "type": "string" },
+        "miss": { "type": "string" },
+        "resume": { "type": "string" }
+      }
+    }
+  }
+}

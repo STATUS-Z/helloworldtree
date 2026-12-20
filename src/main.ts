@@ -22,6 +22,19 @@ import {
 } from "./remote-feed";
 import { feedGrowth, type GrowthSequence } from "./growth";
 import { DEFAULT_JOB_CAP } from "./hos-schedule";
+import { DEMO_BANNER, isLocalhost, loadBundle, renderBanner } from "./mode";
+import { renderGateTable, type GateRow } from "./gate";
+import { renderNpcPanel } from "./npc-panel";
+import { renderVpowerPanel } from "./vpower-panel";
+import { renderDetectPanel } from "./detect-panel";
+import { renderAttractorPanel } from "./attractor-panel";
+import { renderMonoidPanel } from "./monoid-panel";
+import { renderRefusalPanel } from "./refusal-panel";
+import { renderSleighPanel } from "./sleigh-panel";
+import { renderReconstructPanel } from "./reconstruct-panel";
+import { renderSpanTree } from "./span-tree";
+import { renderCheckpoints } from "./checkpoint";
+import { renderInterrupt } from "./interrupt";
 
 const SERVICE_PORTS = [8930, 8931, 8932, 8933] as const;
 const HOLD_MS = 4800;
@@ -228,6 +241,111 @@ async function runCycle(
   }
 }
 
+/**
+ * Build a vessel from a bundle's graph quarter.
+ *
+ * A node whose row is a refusal carries no weight — it was not measured, so a
+ * weight would be a fabricated number. That is the difference the renderer must
+ * show, and it is why `weight` is absent rather than zero.
+ */
+function vesselFromBundle(bundle: Record<string, unknown>): Vessel | null {
+  const g = bundle.g as { v?: GateRow[]; e?: GateRow[] } | undefined;
+  if (!g?.v) return null;
+
+  const nodes: VesselNode[] = g.v.map((row, i) => {
+    const measured = row.evidence === "measured" && row.value !== null;
+    return {
+      id: row.claim,
+      kind: "file" as const,
+      label: row.claim,
+      source: "bundle",
+      evidence: row.evidence,
+      // Only a measured row gets a weight. A refusal or demo row stays absent.
+      ...(measured ? { weight: Math.min(1, Math.abs(row.value as number) / 10) } : {}),
+      ...(measured ? {} : { weightSource: row.reason ?? "unmeasured" }),
+    };
+  });
+
+  const edges = (g.e ?? []).map((row, i) => ({
+    from: nodes[i % Math.max(1, nodes.length)]?.id ?? "",
+    to: nodes[(i + 1) % Math.max(1, nodes.length)]?.id ?? "",
+    kind: "contains" as const,
+  }));
+
+  return { nodes, edges };
+}
+
+/**
+ * Mount the bundle panels and the demo banner.
+ *
+ * The banner is persistent and not dismissible: a viewer who cannot tell an
+ * example from a measurement is the failure this whole layer exists to prevent.
+ */
+function mountBundlePanels(bundle: Record<string, unknown>, banner: string | null): void {
+  const host = document.getElementById("panels");
+  if (!host) return;
+
+  host.replaceChildren();
+
+  const bannerEl = renderBanner(banner);
+  if (bannerEl) host.append(bannerEl);
+
+  const add = (label: string, el: HTMLElement | null): void => {
+    if (!el) return;
+    const section = document.createElement("section");
+    section.className = "panel";
+    const h = document.createElement("h2");
+    h.textContent = label;
+    section.append(h, el);
+    host.append(section);
+  };
+
+  const b = bundle as {
+    detect?: Parameters<typeof renderDetectPanel>[0];
+    monoid?: Parameters<typeof renderMonoidPanel>[0];
+    reconstruct?: Parameters<typeof renderReconstructPanel>[0];
+    attractor?: Parameters<typeof renderAttractorPanel>[0];
+    refusal?: Parameters<typeof renderRefusalPanel>[0];
+    m?: Parameters<typeof renderVpowerPanel>[0];
+    n?: Parameters<typeof renderNpcPanel>[0];
+    sem?: Parameters<typeof renderSleighPanel>[0];
+    t?: { spans?: Parameters<typeof renderSpanTree>[0] };
+    checkpoints?: Parameters<typeof renderCheckpoints>[0];
+    interrupts?: Array<Parameters<typeof renderInterrupt>[0]>;
+    g?: { v?: GateRow[] };
+  };
+
+  if (b.detect) add("detection", renderDetectPanel(b.detect));
+  if (b.monoid) add("monoid", renderMonoidPanel(b.monoid));
+  if (b.reconstruct) add("reconstruction", renderReconstructPanel(b.reconstruct));
+  if (b.attractor) add("attractor", renderAttractorPanel(b.attractor));
+  if (b.refusal) add("refusals", renderRefusalPanel(b.refusal));
+  if (b.m) add("v-power", renderVpowerPanel(b.m));
+  if (b.n) add("NPC memory", renderNpcPanel(b.n));
+  if (b.sem) add("SLEIGH", renderSleighPanel(b.sem, undefined));
+  if (b.t?.spans) add("span tree", renderSpanTree(b.t.spans));
+  if (b.checkpoints) {
+    add(
+      "checkpoints",
+      renderCheckpoints(b.checkpoints, () => {
+        /* state inspector reads /state/{run_id} in live mode */
+      }),
+    );
+  }
+  if (b.interrupts?.[0]) {
+    add(
+      "interrupt",
+      renderInterrupt(b.interrupts[0], async (runId) => {
+        if (isLocalhost()) {
+          const { resume } = await import("./interrupt");
+          await resume("http://127.0.0.1:2024", runId).catch(() => {});
+        }
+      }),
+    );
+  }
+  if (b.g?.v) add("gate table", renderGateTable(b.g.v));
+}
+
 async function main(): Promise<void> {
   const canvas = document.getElementById("vessel") as HTMLCanvasElement | null;
   if (!canvas) return;
@@ -239,6 +357,31 @@ async function main(): Promise<void> {
     `${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · no flow`,
     "a vessel, not yet filled",
   );
+
+  // The bundle is the artifact. On localhost we try the live server first and
+  // fall back to the committed demo bundle; anywhere else we load the demo
+  // directly. Either way the banner tells the viewer which they are seeing.
+  let bundleMode: "live" | "demo" = "demo";
+  try {
+    const loaded = await loadBundle();
+    bundleMode = loaded.mode;
+    document.documentElement.dataset.bundleMode = loaded.mode;
+
+    const fromBundle = vesselFromBundle(loaded.bundle);
+    if (fromBundle) renderer.setVessel(fromBundle);
+
+    mountBundlePanels(loaded.bundle, loaded.banner);
+
+    setStatus(
+      loaded.mode === "live"
+        ? "live bundle · measured and refused rows"
+        : "demo bundle · refusals real, demo rows labeled",
+      loaded.mode === "live" ? "live" : DEMO_BANNER,
+    );
+  } catch (err) {
+    console.warn("[vessel] bundle unavailable:", err);
+    setStatus("no bundle · skeleton only", "a vessel, not yet filled");
+  }
 
   document.documentElement.dataset.service = (await findService()) ?? "offline";
 

@@ -56,9 +56,21 @@ export interface VesselNode {
   readonly kind: NodeKind;
   readonly label: string;
   readonly source: string;
-  /** 0..1. Absent or zero = skeleton / unweighted. Present above zero = live instrument. */
+  /**
+   * 0..1. Absent means skeleton — no measurement was taken, so no weight is
+   * claimed. A zero is only legal when `weightSource` names why it is zero.
+   *
+   * The previous contract defaulted an absent weight to zero at every read site,
+   * which is the silent default `nosilent.no_zero_weight_field` forbids: a node
+   * that was never measured looked identical to one measured at zero.
+   */
   readonly weight?: number;
+  /** Provenance for a zero or absent weight. Required when `weight` is 0. */
+  readonly weightSource?: string;
+  /** The evidence state this node carries, when it came from a bundle. */
+  readonly evidence?: "measured" | "refusal" | "demo";
 }
+
 
 export type EdgeKind =
   | "contains"
@@ -306,7 +318,9 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
   }
 
   function spawnNode(n: VesselNode, at: Vector3, vesselLive: boolean): Mesh {
-    const w = Math.max(0, Math.min(1, n.weight ?? 0));
+    // An absent weight is unmeasured, not zero. Rendering it as zero would make
+    // a skeleton node indistinguishable from one measured at zero.
+    const w = n.weight === undefined ? 0 : Math.max(0, Math.min(1, n.weight));
     const base =
       n.kind === "file" ? 0.9 : n.kind === "instruction" ? 0.62 : n.kind === "processor" ? 1.15 : 0.5;
     const diameter = base * (vesselLive ? 0.85 + w * 0.55 : 1);
@@ -334,7 +348,7 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
     disposeCurrent();
     current = vessel;
     positions = layout(vessel);
-    live = vessel.nodes.some((n) => (n.weight ?? 0) > 0);
+    live = vessel.nodes.some((n) => n.weight !== undefined && n.weight > 0);
 
     for (const n of vessel.nodes) {
       const p = positions.get(n.id);
@@ -354,7 +368,7 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
    */
   function reshapeTo(to: Vessel, durationMs: number, gen: number): Promise<void> {
     const toPos = layout(to);
-    const nextLive = to.nodes.some((n) => (n.weight ?? 0) > 0);
+    const nextLive = to.nodes.some((n) => n.weight !== undefined && n.weight > 0);
     morphing = true;
     ambient.intensity = 0.55;
     glow.intensity = 0.95;
@@ -511,9 +525,14 @@ export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer 
     for (const m of nodeMeshes) {
       m.rotation.y = t * (live ? 0.08 : 0.04);
       const meta = m.metadata as MeshMeta | null;
-      const w = meta?.weight ?? 0;
+      // `MeshMeta.weight` is a required number, resolved once in `spawnNode`
+      // where `undefined` means "unmeasured" and is handled explicitly. There is
+      // no second default here — a `?? 0` would reintroduce the silent zero this
+      // module exists to avoid.
+      if (!meta) continue;
+      const w = meta.weight;
       if (live && w > 0) {
-        const pace = meta?.node?.kind === "processor" ? 1.6 : 0.9 + w;
+        const pace = meta.node.kind === "processor" ? 1.6 : 0.9 + w;
         const pulse = 1 + Math.sin(t * pace + w * 6) * (0.06 + w * 0.14);
         m.scaling.setAll(pulse);
       } else {

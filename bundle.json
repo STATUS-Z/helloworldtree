@@ -1,0 +1,800 @@
+{
+  "schema": 1,
+  "mode": "live",
+  "g": {
+    "v": [
+      {
+        "claim": "align.kind_closure",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "registry.claimed",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "registry.unclaimed",
+        "value": 21.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "registry.elapsed_ms",
+        "value": 0.9140199999999999,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "deadline.tau_2_ms",
+        "value": 12.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "rust.claimed",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "rust.misses",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "induction.files_seen",
+        "value": 21.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "induction.files_claimed",
+        "value": 21.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "induction.misses",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "e": [],
+    "a": [
+      {
+        "claim": "adapter.python.present",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "adapter.typescript.present",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "adapter.rust.present",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "adapter.sleigh.present",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "t": [
+      {
+        "claim": "transport.repo_intake",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
+  "c": {
+    "l_coh": [
+      {
+        "claim": "coherence.tau_2_ms",
+        "value": 12.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "coherence.misses",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "l_class": [
+      {
+        "claim": "coherence.class_recomputes",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
+  "p": {
+    "rows": [
+      {
+        "claim": "align.kind_closure",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
+  "f": {
+    "rows": [
+      {
+        "claim": "nas.evaluated",
+        "value": 15.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "nas.best",
+        "value": 0.9,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "nas.best_size",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
+  "n": {
+    "npcs": [],
+    "retired": []
+  },
+  "t": {
+    "spans": [
+      {
+        "id": "152fabec19f6",
+        "parent_id": null,
+        "name": "pyo3.run_with_deadline",
+        "run_type": "pyo3",
+        "start_ms": 49211507.364241,
+        "end_ms": 49211643.72039,
+        "inputs": {
+          "args": [
+            "src",
+            12
+          ],
+          "kwargs": {}
+        },
+        "outputs": {
+          "result": [
+            {
+              "claim": "align.kind_closure",
+              "value": 1.0,
+              "evidence": "measured",
+              "reason": null
+            },
+            {
+              "claim": "registry.claimed",
+              "value": 0.0,
+              "evidence": "measured",
+              "reason": null
+            },
+            {
+              "claim": "registry.unclaimed",
+              "value": 21.0,
+              "evidence": "measured",
+              "reason": null
+            },
+            {
+              "claim": "registry.elapsed_ms",
+              "value": 0.9140199999999999,
+              "evidence": "measured",
+              "reason": null
+            },
+            {
+              "claim": "deadline.tau_2_ms",
+              "value": 12.0,
+              "evidence": "measured",
+              "reason": null
+            },
+            {
+              "claim": "rust.claimed",
+              "value": 0.0,
+              "evidence": "measured",
+              "reason": null
+            },
+            {
+              "claim": "rust.misses",
+              "value": 0.0,
+              "evidence": "measured",
+              "reason": null
+            }
+          ]
+        },
+        "error": null
+      },
+      {
+        "id": "b4d84ae5587a",
+        "parent_id": null,
+        "name": "induction.run",
+        "run_type": "chain",
+        "start_ms": 49211643.759154,
+        "end_ms": 49211649.966575995,
+        "inputs": {
+          "args": [
+            "src"
+          ],
+          "kwargs": {
+            "tau_2_ms": 12
+          }
+        },
+        "outputs": {
+          "result": "InductionResult(files_seen=21, files_claimed=21, misses=[], rows=[{'claim': 'induction.files_seen', 'value': 21.0, 'evidence': 'measured', 'reason': None}, {'claim': 'induction.files_claimed', 'value'"
+        },
+        "error": null
+      },
+      {
+        "id": "194d31216681",
+        "parent_id": null,
+        "name": "nas.search",
+        "run_type": "chain",
+        "start_ms": 49211650.019904,
+        "end_ms": 49211650.326604,
+        "inputs": {
+          "args": [
+            [
+              "python",
+              "typescript",
+              "rust",
+              "sleigh"
+            ]
+          ],
+          "kwargs": {
+            "tau_2_ms": 12,
+            "h": 48,
+            "acc_0": 0.5
+          }
+        },
+        "outputs": {
+          "result": "NasResult(best=Candidate(active=['python'], priorities=[0], granularity=100, slice_ms=12, e_log=0.1, latency_ms=12.0, accuracy=1.0, fitness=0.9, admissible=True), evaluated=15, rows=[{'claim': 'nas.ev"
+        },
+        "error": null
+      },
+      {
+        "id": "5bf2f82d9ad4",
+        "parent_id": null,
+        "name": "reconstruct.run",
+        "run_type": "reconstruct",
+        "start_ms": 49213476.720437996,
+        "end_ms": 49213477.117668,
+        "inputs": {
+          "args": [
+            [
+              "p",
+              "x",
+              "y",
+              "s"
+            ],
+            [
+              [
+                "p",
+                "x"
+              ],
+              [
+                "p",
+                "y"
+              ],
+              [
+                "x",
+                "s"
+              ],
+              [
+                "y",
+                "s"
+              ]
+            ],
+            [
+              [
+                "u",
+                "v"
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        "outputs": {
+          "result": "ReconstructResult(e_obs=[('p', 'x'), ('p', 'y'), ('x', 's'), ('y', 's')], e_gen=[('u', 'v')], superstates=[('super:x+y', 'p', 's')], rows=[{'claim': 'reconstruct.union', 'value': 5.0, 'evidence': 'mea"
+        },
+        "error": null
+      },
+      {
+        "id": "7eb380ad5daf",
+        "parent_id": null,
+        "name": "attractor.run",
+        "run_type": "attractor",
+        "start_ms": 49213477.147578,
+        "end_ms": 49213477.227078,
+        "inputs": {
+          "args": [],
+          "kwargs": {}
+        },
+        "outputs": {
+          "result": "AttractorResult(iterates=20, converged=True, dead=False, activity=9.5367431640625e-07, rows=[{'claim': 'attractor.iterates', 'value': 20.0, 'evidence': 'measured', 'reason': None}, {'claim': 'attracto"
+        },
+        "error": null
+      }
+    ],
+    "reach": [
+      {
+        "claim": "trace.reach",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
+  "r": {
+    "provider": null,
+    "rows": [
+      {
+        "claim": "resource.provider",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "no remote capacity beyond repo intake"
+      }
+    ]
+  },
+  "m": {
+    "counters": null,
+    "draw_claimed": false,
+    "rows": [
+      {
+        "claim": "vpower.draw",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "vpower: draw not claimed \u2014 no remote compute transport; the only remote path is repo intake"
+      }
+    ]
+  },
+  "pi": {
+    "induction": [
+      {
+        "claim": "induction.files_seen",
+        "value": 21.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "induction.files_claimed",
+        "value": 21.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "induction.misses",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "nas_step": [
+      {
+        "claim": "nas.evaluated",
+        "value": 15.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "nas.best",
+        "value": 0.9,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "nas.best_size",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "transport_step": [
+      {
+        "claim": "transport.step",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "draw_decision": [
+      {
+        "claim": "draw.decision",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "1",
+      "label": "induction-1",
+      "state": {
+        "files_seen": 21
+      }
+    },
+    {
+      "id": "2",
+      "label": "induction-2",
+      "state": {
+        "files_seen": 21
+      }
+    },
+    {
+      "id": "3",
+      "label": "induction-3",
+      "state": {
+        "files_seen": 21
+      }
+    },
+    {
+      "id": "4",
+      "label": "induction-4",
+      "state": {
+        "files_seen": 21
+      }
+    },
+    {
+      "id": "5",
+      "label": "induction-5",
+      "state": {
+        "files_seen": 21
+      }
+    }
+  ],
+  "interrupts": [],
+  "sem": [
+    {
+      "claim": "sem.decode",
+      "value": 2.0,
+      "evidence": "measured",
+      "reason": null
+    },
+    {
+      "claim": "sem.encode",
+      "value": null,
+      "evidence": "refusal",
+      "reason": "encode: inverse not yet exact"
+    }
+  ],
+  "detect": {
+    "score": 0.0,
+    "class": "NONE",
+    "predicates": {},
+    "weights": {},
+    "root": "/home/zanta/Work/helloworldtree",
+    "gate_row": {
+      "claim": "detect.class",
+      "value": 0.0,
+      "evidence": "measured",
+      "reason": null
+    }
+  },
+  "reconstruct": {
+    "e_obs": [
+      {
+        "claim": "reconstruct.e_obs.0",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "reconstruct.e_obs.1",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "reconstruct.e_obs.2",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "reconstruct.e_obs.3",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "e_gen": [
+      {
+        "claim": "reconstruct.e_gen.0",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "superstates": [
+      {
+        "claim": "reconstruct.superstate.0",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
+  "attractor": {
+    "iterates": [
+      {
+        "claim": "attractor.iterates",
+        "value": 20.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "fixed_point": [],
+    "converged": [
+      {
+        "claim": "attractor.converged",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "dead": [
+      {
+        "claim": "attractor.dead",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "activity": [
+      {
+        "claim": "attractor.activity",
+        "value": 9.5367431640625e-07,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
+  "refusal": {
+    "fail_modes": [
+      {
+        "claim": "refusal.power_unmeasured",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "fabric is repo-intake only; no remote decode worker; draw not attributable"
+      },
+      {
+        "claim": "refusal.perf_unavailable",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "perf-event feature not enabled"
+      }
+    ],
+    "unbound": []
+  },
+  "monoid": {
+    "closure_ok": [
+      {
+        "claim": "monoid.closure_ok",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "assoc_ok": [
+      {
+        "claim": "monoid.assoc_ok",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "c_aggregate": [
+      {
+        "claim": "monoid.c_aggregate",
+        "value": 6.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "o_opacity": [
+      {
+        "claim": "monoid.o_opacity",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
+  "vessel": "hwt_analysis.bundle_build:build",
+  "generated_at": "2026-12-20T13:12:09.539803Z",
+  "gate": [],
+  "spans": [
+    {
+      "id": "152fabec19f6",
+      "parent_id": null,
+      "name": "pyo3.run_with_deadline",
+      "run_type": "pyo3",
+      "start_ms": 49211507.364241,
+      "end_ms": 49211643.72039,
+      "inputs": {
+        "args": [
+          "src",
+          12
+        ],
+        "kwargs": {}
+      },
+      "outputs": {
+        "result": [
+          {
+            "claim": "align.kind_closure",
+            "value": 1.0,
+            "evidence": "measured",
+            "reason": null
+          },
+          {
+            "claim": "registry.claimed",
+            "value": 0.0,
+            "evidence": "measured",
+            "reason": null
+          },
+          {
+            "claim": "registry.unclaimed",
+            "value": 21.0,
+            "evidence": "measured",
+            "reason": null
+          },
+          {
+            "claim": "registry.elapsed_ms",
+            "value": 0.9140199999999999,
+            "evidence": "measured",
+            "reason": null
+          },
+          {
+            "claim": "deadline.tau_2_ms",
+            "value": 12.0,
+            "evidence": "measured",
+            "reason": null
+          },
+          {
+            "claim": "rust.claimed",
+            "value": 0.0,
+            "evidence": "measured",
+            "reason": null
+          },
+          {
+            "claim": "rust.misses",
+            "value": 0.0,
+            "evidence": "measured",
+            "reason": null
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "id": "b4d84ae5587a",
+      "parent_id": null,
+      "name": "induction.run",
+      "run_type": "chain",
+      "start_ms": 49211643.759154,
+      "end_ms": 49211649.966575995,
+      "inputs": {
+        "args": [
+          "src"
+        ],
+        "kwargs": {
+          "tau_2_ms": 12
+        }
+      },
+      "outputs": {
+        "result": "InductionResult(files_seen=21, files_claimed=21, misses=[], rows=[{'claim': 'induction.files_seen', 'value': 21.0, 'evidence': 'measured', 'reason': None}, {'claim': 'induction.files_claimed', 'value'"
+      },
+      "error": null
+    },
+    {
+      "id": "194d31216681",
+      "parent_id": null,
+      "name": "nas.search",
+      "run_type": "chain",
+      "start_ms": 49211650.019904,
+      "end_ms": 49211650.326604,
+      "inputs": {
+        "args": [
+          [
+            "python",
+            "typescript",
+            "rust",
+            "sleigh"
+          ]
+        ],
+        "kwargs": {
+          "tau_2_ms": 12,
+          "h": 48,
+          "acc_0": 0.5
+        }
+      },
+      "outputs": {
+        "result": "NasResult(best=Candidate(active=['python'], priorities=[0], granularity=100, slice_ms=12, e_log=0.1, latency_ms=12.0, accuracy=1.0, fitness=0.9, admissible=True), evaluated=15, rows=[{'claim': 'nas.ev"
+      },
+      "error": null
+    },
+    {
+      "id": "5bf2f82d9ad4",
+      "parent_id": null,
+      "name": "reconstruct.run",
+      "run_type": "reconstruct",
+      "start_ms": 49213476.720437996,
+      "end_ms": 49213477.117668,
+      "inputs": {
+        "args": [
+          [
+            "p",
+            "x",
+            "y",
+            "s"
+          ],
+          [
+            [
+              "p",
+              "x"
+            ],
+            [
+              "p",
+              "y"
+            ],
+            [
+              "x",
+              "s"
+            ],
+            [
+              "y",
+              "s"
+            ]
+          ],
+          [
+            [
+              "u",
+              "v"
+            ]
+          ]
+        ],
+        "kwargs": {}
+      },
+      "outputs": {
+        "result": "ReconstructResult(e_obs=[('p', 'x'), ('p', 'y'), ('x', 's'), ('y', 's')], e_gen=[('u', 'v')], superstates=[('super:x+y', 'p', 's')], rows=[{'claim': 'reconstruct.union', 'value': 5.0, 'evidence': 'mea"
+      },
+      "error": null
+    },
+    {
+      "id": "7eb380ad5daf",
+      "parent_id": null,
+      "name": "attractor.run",
+      "run_type": "attractor",
+      "start_ms": 49213477.147578,
+      "end_ms": 49213477.227078,
+      "inputs": {
+        "args": [],
+        "kwargs": {}
+      },
+      "outputs": {
+        "result": "AttractorResult(iterates=20, converged=True, dead=False, activity=9.5367431640625e-07, rows=[{'claim': 'attractor.iterates', 'value': 20.0, 'evidence': 'measured', 'reason': None}, {'claim': 'attracto"
+      },
+      "error": null
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hello World Tree — a vessel, not yet filled</title>
+<title>Hello World Tree — artifact in, proof out</title>
 <meta name="description" content="Artifact in, proof out. A substrate that renders what a system is rather than what it claims.">
 <meta name="theme-color" content="#030208">
 <style>
@@ -271,6 +271,123 @@
       pointer-events: none;
     }
   }
+
+  /* ---- bundle panels ---------------------------------------------------- */
+
+  #panels {
+    position: fixed;
+    inset: auto 0 0 0;
+    max-height: 46vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    padding: 10px 14px 56px;
+    background: linear-gradient(to top, rgba(6, 8, 12, 0.96), rgba(6, 8, 12, 0.72));
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    z-index: 20;
+  }
+
+  #panels:empty { display: none; }
+
+  .panel {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .panel > h2 {
+    margin: 0 0 6px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+  }
+
+  /* The banner is persistent and not dismissible. */
+  .banner {
+    grid-column: 1 / -1;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: rgba(210, 160, 30, 0.14);
+    border: 1px solid rgba(210, 160, 30, 0.4);
+    color: #e8c56a;
+    font-weight: 600;
+  }
+
+  /* Three evidence treatments. Measured solid, refusal dashed, demo hatched. */
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 6px;
+    margin: 2px 0;
+    border-radius: 3px;
+  }
+
+  .row--measured {
+    background: rgba(80, 200, 140, 0.1);
+    border-left: 2px solid rgba(80, 200, 140, 0.7);
+  }
+
+  .row--refusal {
+    border: 1px dashed rgba(220, 90, 90, 0.6);
+    color: rgba(255, 200, 200, 0.9);
+  }
+
+  .row--demo {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.04) 0 6px,
+      transparent 6px 12px
+    );
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .row__demo-mark {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .span { display: flex; gap: 6px; padding: 1px 0; }
+  .span--error { color: #ff9b9b; }
+  .span__type { color: rgba(255, 255, 255, 0.35); }
+  .span__error { color: #ff9b9b; font-style: italic; }
+
+  .npc { display: flex; gap: 8px; padding: 1px 0; }
+  .npc--warm { color: #9fe0b8; }
+  .npc--cold { color: rgba(255, 255, 255, 0.55); }
+  .npc--retired { color: rgba(255, 255, 255, 0.28); text-decoration: line-through; }
+
+  .vpower__empty { color: rgba(255, 255, 255, 0.4); font-style: italic; }
+  .vpower__refusal { color: #e8c56a; margin-top: 4px; }
+
+  .monoid__row { display: flex; justify-content: space-between; padding: 1px 0; }
+  .monoid--ok { color: #9fe0b8; }
+  .monoid--fail, .monoid--refusal { color: #ff9b9b; }
+  .monoid--absent { color: rgba(255, 255, 255, 0.3); }
+
+  .refusal__row { display: flex; flex-direction: column; padding: 2px 0; }
+  .refusal__name { color: #e8c56a; }
+  .refusal__reason { color: rgba(255, 255, 255, 0.5); font-size: 10px; }
+
+  .checkpoints__slider { width: 100%; }
+  .checkpoints__label { color: rgba(255, 255, 255, 0.5); }
+
+  .interrupt { border: 1px dashed rgba(220, 90, 90, 0.6); padding: 6px; border-radius: 4px; }
+  .interrupt__title { color: #ff9b9b; font-weight: 600; }
+  .interrupt__note { color: rgba(255, 255, 255, 0.45); font-size: 10px; }
+  .interrupt__resume { margin-top: 4px; }
+
+  .detect__mismatch { color: #ff9b9b; }
+  .detect__ok { color: #9fe0b8; }
+
 </style>
 </head>
 <body>
@@ -302,11 +419,15 @@
 
 <footer>
   <span id="status">loading</span>
-  <span id="stage-note" class="note">a vessel, not yet filled</span>
+  <span id="stage-note" class="note">measured or refused · never invented</span>
   <span class="grow"></span>
   <a href="#" id="replay">replay presets</a>
   <a href="https://github.com/STATUS-Z/helloworldtree">repository</a>
 </footer>
+
+<!-- The bundle panels mount here. Without this container `mountBundlePanels`
+     returns early and the demo renders nothing but the skeleton. -->
+<aside id="panels" aria-label="bundle panels" aria-live="polite"></aside>
 
 <div id="forge-modal" hidden>
   <div class="forge-card" role="dialog" aria-modal="true" aria-labelledby="forge-title">

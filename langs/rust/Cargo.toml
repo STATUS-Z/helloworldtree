@@ -2,7 +2,7 @@
 name = "hwt_hos"
 version = "0.1.0"
 edition = "2021"
-description = "Hello World Tree — vessel graph + HOS job-cap constraints (no hos.exe)"
+description = "Hello World Tree — vessel graph, HOS job-cap, gate, bundle, NPC, deadline, NAS, align, v-power, SLEIGH"
 license = "MIT"
 publish = false
 
@@ -11,7 +11,22 @@ name = "hwt_hos"
 path = "src/lib.rs"
 crate-type = ["rlib", "cdylib"]
 
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+pyo3 = { version = "0.26", features = ["extension-module"], optional = true }
+libsla = { version = "1.2.0", optional = true }
+sleigh-config = { version = "1.0.1", features = ["x86"], optional = true }
+
 [features]
 default = []
-# Optional later: wasm-bindgen for Pages. Browser still uses TS shim today.
+# Optional: wasm-bindgen for Pages. Browser still uses the TS shim today.
 wasm = []
+# The PyO3 surface. Build with `--features python` for the Python half.
+python = ["dep:pyo3"]
+# Hardware counters for the v-power monitor. Linux only; elsewhere it refuses.
+perf = []
+# The SLEIGH decode/lift/encode path. Compiles the precompiled x86-64 .sla
+# through libsla; `89 d8` decodes to a Copy.
+sleigh = ["dep:libsla", "dep:sleigh-config"]

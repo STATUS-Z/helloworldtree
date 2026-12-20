@@ -20,9 +20,69 @@ A substrate that renders what a system **is** rather than what it claims. One pr
 two readouts: a scene for a human, and a digest for an agent — so resumption costs state instead of
 transcript.
 
-This repository is **stage one**: the vessel's skeleton, built in reverse. The structure exists and is
-rendered. No data flows through it yet, and the renderer says so rather than inventing a measurement
-to look busier.
+This repository is the **enforced vessel**. Every claim is a gate row: measured, or refused by name.
+The structure exists, data flows through it, and the renderer shows which of the three evidence states
+each row carries rather than inventing a measurement to look busier.
+
+### Scope of the delta
+
+- **Gate.** `adm(c)` admits a row only when it is measured or explicitly refused. `E(c)=4` requires a
+  proof; rumor is inadmissible; a demo row is never admissible.
+- **Bundle.** `B*_t = (G, C, P, F, N, T, R, M, Pi, detect, reconstruct, attractor, refusal, monoid)`.
+  Every leaf is a gate row or a measured scalar. `RunReport` remains for compatibility but is no longer
+  the artifact.
+- **Detection** lives in Rust and emits a gate row. The TypeScript side reads the bundle; it no longer
+  shells out to a binary and displays the result.
+- **Reconstruction.** `E_t = E_obs ∪ E_gen`, and the superstate quotient is computed in Rust — never
+  re-derived in Python.
+- **Attractor.** Iterates to a fixed point or refuses with `attractor did not converge`.
+- **No silent defaults.** A node may not carry an unlabeled `weight: 0`. The check is
+  `nosilent.no_zero_weight_field`.
+- **Refusal.** Five fail modes, each naming the exact missing analog. `adopt(S)` requires every symbol
+  to be bound or reported unbound.
+- **Monoid.** Closure and associativity are checked, not assumed.
+
+### Detection is routing, not verification
+
+Detection measures how much of a stratified object's structure a repository
+presents, and that measurement **routes** the repository to a depth of analysis
+and a visualization. It does not verify the repository's claims.
+
+| Class | Route depth | What it routes to |
+|---|---|---|
+| `NONE` | 0 | no route: not a stratified object |
+| `PARTIAL` | 1 | surface scan |
+| `STRUCTURAL` | 2 | layer walk |
+| `STRATIFIED` | 3 | proof attempt |
+| `VERIFIED` | 4 | the full instrument |
+
+`VERIFIED` is the **deepest route**, not a verdict. A repository routed to depth
+4 is one that presents enough structure to be worth the full instrument; whether
+its own theorems hold is a question the instrument answers, not the router.
+
+The gate row this layer emits is `detect.route`, carrying the depth. A refusal
+names why the route could not be computed. Neither is a statement about truth.
+
+Two names, deliberately distinct:
+
+- **`darkfiniin`** — the detection capability itself: the thing that classifies a
+  repository and decides where it goes next.
+- **`darkfiniyn`** — the package and repository, which is only a rebrand of the
+  tooling that carries the capability.
+
+### v-power
+
+The monitor ships with **either** a measured counter delta **or** a named refusal. It does not claim
+the draw: there is no remote compute transport, only repo intake, so `draw_claimed` is `false` and the
+refusal names the missing worker.
+
+### The Pages mirror
+
+`docs/assets/demo-bundle.json` shows the target shape with `Demo` and `Refusal` rows only — never
+`Measured`. The live `hwt dev` bundle carries `Measured` and `Refusal` rows and never `Demo`. Same
+schema, disjoint populations, visually distinct treatments, and a persistent banner. The demo path
+makes no loopback call.
+
 
 ## Why built in reverse
 
