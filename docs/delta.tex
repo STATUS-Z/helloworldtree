@@ -1,0 +1,304 @@
+# The delta: the vessel's enforced layers
+
+Every block below is reproduced in the doc comment of the module that enforces
+it, so the math and the code cannot drift apart.
+
+## Gate
+
+```latex
+E(c) = 4 \;\Longleftrightarrow\; R(\pi_c) = 1 \;\land\;
+  \exists r \in H:\; r.n = c \;\land\; r.v \neq \bot \;\land\; r.proof \neq \bot
+
+\mathrm{rumor}(c) = 1 \;\Longrightarrow\; \mathrm{adm}(c) = 0
+E(c) < 4            \;\Longrightarrow\; \mathrm{adm}(c) = 0
+R(\pi_c) = 0        \;\Longrightarrow\; \mathrm{adm}(c) = 0
+\beta(c) = \bot     \;\Longrightarrow\; \mathrm{adm}(c) = 0
+
+\mathrm{adm}(c) = \mathbf{1}\!\left[
+  E(c) = 4 \;\land\; R(\pi_c) = 1 \;\land\;
+  \exists r \in H:\; r.n = c \;\land\; r.v \neq \bot
+\right]
+
+H = \{ (n_k, v_k, e_k) \}_{k=1}^{m}, \qquad
+\forall k:\; (v_k \neq \bot) \;\lor\; (e_k \neq \bot)
+```
+
+## Bundle
+
+```latex
+\mathcal{B}_t      = (G_t,\; C_t,\; P_t,\; F_t)
+G_t                = (V_t,\; E_t,\; A_t,\; T_t)
+\mathcal{B}^{\star}_t = (G_t,\; C_t,\; P_t,\; F_t,\;
+                          \mathcal{N}_t,\; \mathcal{T}_t,\;
+                          \mathcal{R}_t,\; \mathcal{M}_t,\; \Pi_t)
+
+\mathcal{N}_t = \{ n_i \}
+n_i           = (\mathrm{id}_i,\; \mu_i,\; \pi_i,\; \omega_i,\; \tau_i)
+\mathcal{T}_t = (\mathcal{F}_t,\; \rho_t,\; \Lambda_t,\; \mathrm{reach}_t)
+\mathcal{R}_t = (\mathrm{provider}_t,\; \rho_t^{\mathrm{res}},\;
+                  \kappa_t^{\mathrm{res}},\; \mathrm{scope}_t)
+\mathcal{M}_t = (\mathrm{ipc}_t,\; \mathrm{mpki}_t,\; \mathrm{bw}_t,\; \mathrm{cycles}_t)
+\Pi_t         = (\text{induction},\; \text{NAS step},\;
+                  \text{transport step},\; \text{draw decision})
+```
+
+## NPC persistence
+
+```latex
+\forall n \in \mathcal{N}_t:\quad
+  n \in \mathcal{N}_{t-1} \;\lor\; \mathrm{spawn}(n)
+
+\mathrm{id}(\alpha_t) = \mathrm{id}(\alpha_{t-1})
+  \;\Longrightarrow\; \mu(\alpha_t) \supseteq \mu(\alpha_{t-1})
+
+\alpha \notin \mathcal{A}_{t+1}
+  \;\Longrightarrow\; \mathrm{retire}(\alpha) \in \Delta_t
+```
+
+## Hard deadline and no-retry
+
+```latex
+L(a) \le \tau_2
+
+\mathrm{Loss}(x) = \begin{cases}
+  \bot, & L(x) > \tau_2 \\
+  0,    & \text{otherwise}
+\end{cases}
+
+\mathrm{Retry}(x) = 0 \quad \text{for every } x \text{ past } \tau_2
+\mathrm{miss}(x) \;\Longrightarrow\; x \notin \mathcal{B}_{t+1}
+
+\mathrm{hard}(\kappa) \;\Longleftrightarrow\; \neg\kappa \Rightarrow \mathrm{Loss} = \bot
+\mathrm{soft}(\kappa) \;\Longleftrightarrow\; \neg\kappa \Rightarrow \mathrm{Penalty} > 0
+```
+
+## Fitness and NAS
+
+```latex
+F(a) = (1 - E_{\mathrm{log}}(a))
+       + \lambda \left[ 1 - \frac{L(a)}{\tau_2} \right]_{+}
+
+a^{\star} = \arg\max_{a \in \mathcal{A}} F(a)
+  \quad \text{s.t.}\quad
+  \mathrm{size}(a) \le H,\;
+  \mathrm{acc}(a) \ge \mathrm{acc}_0,\;
+  L(a) \le \tau_2
+
+t_g^{\star} = \arg\max_{t_g \in \mathcal{T}_{\mathrm{arch}}}
+  \mathcal{V}_{t_g}(\tau_2)
+  \quad \text{s.t.}\quad \mathrm{reach}(t_g) = 1
+
+\frac{\partial F}{\partial t_g}
+  = \frac{\partial F}{\partial L(a)}
+    \cdot \frac{\partial L(a)}{\partial \Lambda_0}
+    \cdot \frac{\partial \Lambda_0}{\partial t_g}
+```
+
+## Coherence / classification split
+
+```latex
+\mathcal{L} = (\mathcal{L}_{\mathrm{coh}},\; \mathcal{L}_{\mathrm{class}})
+
+\forall r \in \mathcal{L}_{\mathrm{coh}}:\quad
+  \mathrm{deadline}(r) = \tau_r \;\land\; \mathrm{loss}(r) \text{ irreversible}
+
+\mathcal{L}_{\mathrm{class}} \text{ recomputes every state from neighbors}
+\mathcal{L}_{\mathrm{class}} \text{ is unaware of } \mathcal{L}_{\mathrm{coh}}
+\mathrm{Obs}(\mathcal{L}_{\mathrm{class}}) \cap
+  \mathrm{Payload}(\mathcal{L}_{\mathrm{coh}}) = \emptyset
+```
+
+## Alignment
+
+```latex
+\mathrm{Align}_{I}(\Gamma)
+  \;\Longleftrightarrow\;
+  \forall s \in \mathrm{dom}(\Gamma):\; I(\Gamma(s)) = I(s)
+```
+
+## v-power
+
+```latex
+\Delta\mathrm{ipc} = \mathrm{ipc}_{\mathrm{draw}} - \mathrm{ipc}_{\mathrm{local}}
+  \ge \delta_{\mathrm{vpower}}
+\Delta\mathrm{bw}  = \mathrm{bw}_{\mathrm{draw}}  - \mathrm{bw}_{\mathrm{local}}
+  \ge \delta_{\mathrm{vpower}}
+\mathrm{AT} = (m_{\mathrm{draw}} - m_{\mathrm{local}}) \ge \delta
+```
+
+## Evidence state for the demo mirror
+
+```latex
+\mathrm{ev}(c) \in \{\mathrm{Measured}, \mathrm{Refusal}, \mathrm{Demo}\}
+
+\mathrm{ev}(c) = \mathrm{Demo} \;\Longrightarrow\; \mathrm{adm}(c) = 0
+\mathrm{ev}(c) = \mathrm{Refusal} \;\Longrightarrow\; \mathrm{reason}(c) \neq \bot
+
+\text{demo bundle: } \forall c:\; \mathrm{ev}(c) \neq \mathrm{Measured}
+\text{live bundle: } \forall c:\; \mathrm{ev}(c) \neq \mathrm{Demo}
+```
+
+## Reachability
+
+```latex
+\mathrm{reach}_t = \mathbf{1}\!\left[
+  \lambda_{\min}(\mathcal{T}_t) \ge \varepsilon\,\rho(\mathcal{T}_t)
+\right]
+```
+
+## Homomorphism H
+
+```latex
+H=\{(n_k,v_k,e_k)\}_{k=1}^{m},\qquad
+\forall k:\;(v_k\neq\bot)\lor(e_k\neq\bot)
+```
+
+## Bundle and its extension
+
+```latex
+\mathcal{B}_t=(G_t,C_t,P_t,F_t)
+G_t=(V_t,E_t,A_t,T_t)
+\mathcal{B}^{\star}_t=(G_t,C_t,P_t,F_t,\mathcal{N}_t,\mathcal{T}_t,
+\mathcal{R}_t,\mathcal{M}_t,\Pi_t)
+```
+
+## The chain rule coupling inner and outer loops
+
+```latex
+\frac{\partial F}{\partial t_g}
+  = \frac{\partial F}{\partial L(a)}
+    \cdot \frac{\partial L(a)}{\partial \Lambda_0}
+    \cdot \frac{\partial \Lambda_0}{\partial t_g}
+```
+
+## Obs and Payload disjointness
+
+```latex
+\mathrm{Obs}(\mathcal{L}_{\mathrm{class}})\cap
+\mathrm{Payload}(\mathcal{L}_{\mathrm{coh}})=\emptyset
+```
+
+## Demo invariants
+
+```latex
+\text{demo bundle: } \forall c:\; \mathrm{ev}(c) \neq \mathrm{Measured}
+\text{live bundle: } \forall c:\; \mathrm{ev}(c) \neq \mathrm{Demo}
+```
+
+## Score
+
+```latex
+\mathrm{score}(S)=\sum_i w_i p_i
+\mathrm{class}(S)\in\{\mathrm{NONE},\ldots,\mathrm{VERIFIED}\}
+```
+
+## Detect and Render contracts
+
+```latex
+\mathrm{Detect}_{\mathrm{HWT}}(S)
+  = \mathrm{Parse}\bigl(\mathrm{darkfiniyn.detect}(S)\bigr)
+\mathrm{Render}_{\mathrm{HWT}}(S)
+  = \mathrm{View}\bigl(\mathrm{class}(S),\; \mathrm{score}(S),\;
+    \mathrm{predicates}(S)\bigr)
+```
+
+## adopt and unbound
+
+```latex
+\mathrm{adopt}(S)=1
+  \;\Longleftrightarrow\;
+  \forall s\in\mathrm{Sym}:\;
+  \beta_S(s)\neq\bot \;\lor\; s\in\mathrm{unbound}(S)\text{ reported}
+```
+
+## E_t as the union of observed and generated edges
+
+```latex
+E_t=E_t^{\mathrm{obs}}\cup E_t^{\mathrm{gen}}
+E_t^{\mathrm{gen}}=\{(u,v):\alpha_u\text{ chose }\alpha_v\}
+```
+
+## The superstate quotient
+
+```latex
+\mathrm{Superstate}(G)=
+\bigl\{\{x,y\}\subseteq V_t:
+|N^{-}(x)\cap N^{-}(y)|=1
+\land |N^{+}(x)\cap N^{+}(y)|=1
+\bigr\}
+```
+
+## Attractor
+
+```latex
+\mathrm{Attr}(\mathcal{B})=\lim_{n\to\infty}I^n(\mathcal{B})
+```
+
+## dead(B)
+
+```latex
+\mathrm{dead}(\mathcal{B})\Leftrightarrow
+\partial S=\emptyset\land\mathrm{activity}(\mathcal{B})=0
+```
+
+## verify(tau) with epsilon
+
+```latex
+\mathrm{verify}(\tau)=1
+  \;\Longleftrightarrow\;
+  \text{under }I_t:\;
+  \mathrm{miss\_rate}(L\le\tau)\le\varepsilon
+```
+
+## C aggregation
+
+```latex
+\mathsf{C}:\quad
+\Gamma(\mathcal{C}_{i_1},\dots,\mathcal{C}_{i_n})
+=\sum_k\mathcal{C}_{i_k}
+```
+
+## O opacity
+
+```latex
+\mathsf{O}:\quad
+\mathrm{NoCloning}(\psi)=1
+\Rightarrow
+\forall\mathcal{O}:\mathcal{O}(\psi)=\psi
+\Rightarrow\mathcal{O}=\mathbb{I}
+```
+
+## The Darkfini seven-tuple
+
+```latex
+\mathsf{Darkfini}
+=
+\left\langle
+\mathsf{T},\mathsf{N},\mathsf{C},\mathsf{O},\mathsf{E},\mathsf{I},\mathsf{X}
+\right\rangle
+```
+
+## Closure and associativity
+
+```latex
+x,y\in\mathsf{Darkfini}\Rightarrow x\circ y\in\mathsf{Darkfini}
+\text{compose\_assoc: }(x\circ y)\circ z=x\circ(y\circ z)
+```
+
+## FailModes
+
+```latex
+\mathrm{FailModes}=
+\{\mathrm{deadline\_refused},\mathrm{power\_unmeasured},
+\mathrm{transport\_unreachable},\mathrm{no\_admissible\_genome},
+\mathrm{perf\_unavailable}\}
+```
+
+## The no-weight-field invariant
+
+```latex
+\forall n\in V_t:\;
+\mathrm{weight}(n)=0
+\;\Rightarrow\;
+\exists\,\mathrm{source}:\;\mathrm{weight\_source}(n)\neq\bot
+```

@@ -18,7 +18,10 @@ const config: UserConfig = {
   publicDir: "public",
   build: {
     outDir: "docs",
-    emptyOutDir: true,
+    // `emptyOutDir: true` would delete delta.tex, DESIGN.md, and the committed
+    // demo bundle — the three things the Pages mirror exists to ship. The build
+    // writes over index.html and assets/ and leaves everything else alone.
+    emptyOutDir: false,
     target: "es2022",
     assetsInlineLimit: 2048,
     chunkSizeWarningLimit: 2600,

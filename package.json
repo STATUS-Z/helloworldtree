@@ -6,9 +6,10 @@
   "description": "Artifact in, proof out. A vessel that renders what a system is rather than what it claims.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run copy-demo",
     "preview": "vite preview",
-    "clean": "rm -rf dist node_modules/.vite"
+    "clean": "rm -rf dist node_modules/.vite",
+    "copy-demo": "mkdir -p docs/assets && cp public/assets/demo-bundle.json docs/assets/demo-bundle.json"
   },
   "dependencies": {
     "@babylonjs/core": "^8.56.2",

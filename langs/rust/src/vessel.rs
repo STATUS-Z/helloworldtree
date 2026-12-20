@@ -3,11 +3,20 @@
 //! Rust is the durable half of the non-web toolchain. Where Python analyses in-flight, Rust builds the
 //! vessel that survives being put down and picked up again: the process holds the registry, the
 //! registry holds the adapters, and the graph is a value that can be serialised and re-read.
+//!
+//! The vessel also carries the enforced layers: every node and edge may hold a
+//! gate row, the registry enforces a hard `tau_2` deadline, alignment is checked
+//! at the end of a run, and the NPC set records per-adapter memory.
 
 use std::collections::{HashMap, HashSet};
 use std::time::Instant;
 
+use crate::align::align_reason;
+use crate::deadline::{misses, Deadline, FileOutcome};
+use crate::gate::GateRow;
 use crate::hos::{admit_blob, admit_count, JobCap};
+use crate::npc::{Npc, NpcSet};
+
 
 /// One discovered fact about an artifact.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -82,6 +91,8 @@ pub struct Graph {
     seen: HashSet<(String, String, EdgeKind)>,
     /// Insertion order, so serialisation is deterministic and a diff of two runs is meaningful.
     order: Vec<String>,
+    /// Gate rows attached to nodes and edges. A row is what makes a node a claim.
+    gate: Vec<GateRow>,
 }
 
 impl Graph {
@@ -102,6 +113,16 @@ impl Graph {
         if self.seen.insert(key) {
             self.edges.push(edge);
         }
+    }
+
+    /// Attach a gate row. Rows are kept in insertion order so the bundle is
+    /// deterministic.
+    pub fn push_gate_row(&mut self, row: GateRow) {
+        self.gate.push(row);
+    }
+
+    pub fn gate_rows(&self) -> &[GateRow] {
+        &self.gate
     }
 
     pub fn node_count(&self) -> usize {
@@ -205,6 +226,96 @@ impl AdapterRegistry {
             claimed,
             unclaimed,
             elapsed_ms: started.elapsed().as_secs_f64() * 1000.0,
+            misses: Vec::new(),
+            npcs: NpcSet::new(),
+        }
+    }
+
+    /// Run every adapter over every file under a hard deadline.
+    ///
+    /// This is the enforced path: a file whose extraction exceeds `tau_2` is a
+    /// miss, is excluded from the next bundle, and is never retried. Alignment
+    /// is checked at the end and reported as a gate row rather than a panic.
+    pub fn run_with_deadline(
+        &self,
+        files: &[(String, String)],
+        tau_2: Deadline,
+    ) -> RunReport {
+        let started = Instant::now();
+        let mut graph = Graph::new();
+        let mut claimed = 0usize;
+        let mut unclaimed = Vec::new();
+        let mut outcomes: Vec<FileOutcome> = Vec::new();
+        let mut npcs = NpcSet::new();
+
+        for (name, source) in files {
+            let head: String = source.chars().take(512).collect();
+            let file_started = Instant::now();
+            match self.resolve(name, &head) {
+                Some(adapter) => {
+                    let adapter_id = adapter.id();
+                    if npcs.get(adapter_id).is_none() {
+                        npcs.spawn(Npc::new(adapter_id, 10, tau_2.tau_2_ms));
+                    }
+                    adapter.extract(name, source, &mut graph);
+                    let elapsed = file_started.elapsed().as_secs_f64() * 1000.0;
+                    let missed = tau_2.miss(elapsed);
+                    if let Some(npc) = npcs.get_mut(adapter_id) {
+                        npc.remember(name.clone());
+                    }
+                    if missed {
+                        // A miss is excluded from the next bundle: the file is
+                        // counted as unclaimed so coverage does not overstate.
+                        unclaimed.push(name.clone());
+                    } else {
+                        claimed += 1;
+                    }
+                    outcomes.push(FileOutcome {
+                        name: name.clone(),
+                        elapsed_ms: elapsed,
+                        missed,
+                    });
+                }
+                None => {
+                    unclaimed.push(name.clone());
+                    graph.insert_node(Node {
+                        id: format!("{name}:file"),
+                        source: "registry".into(),
+                        kind: NodeKind::File,
+                        label: name.clone(),
+                    });
+                }
+            }
+        }
+
+        // Alignment is checked once, on the finished graph.
+        let node_list: Vec<Node> = graph.nodes().cloned().collect();
+        let edge_list = graph.edges().to_vec();
+        let mut align_rows = Vec::new();
+        match align_reason(&node_list, &edge_list) {
+            None => align_rows.push(GateRow::measured("align.kind_closure", 1.0)),
+            Some(reason) => align_rows.push(GateRow::refused("align.kind_closure", reason)),
+        }
+        for row in align_rows {
+            graph.push_gate_row(row);
+        }
+
+        let elapsed_ms = started.elapsed().as_secs_f64() * 1000.0;
+        graph.push_gate_row(GateRow::measured("registry.claimed", claimed as f64));
+        graph.push_gate_row(GateRow::measured(
+            "registry.unclaimed",
+            unclaimed.len() as f64,
+        ));
+        graph.push_gate_row(GateRow::measured("registry.elapsed_ms", elapsed_ms));
+        graph.push_gate_row(GateRow::measured("deadline.tau_2_ms", tau_2.tau_2_ms as f64));
+
+        RunReport {
+            graph,
+            claimed,
+            unclaimed,
+            elapsed_ms,
+            misses: misses(&outcomes),
+            npcs,
         }
     }
 
@@ -251,6 +362,8 @@ impl AdapterRegistry {
             claimed,
             unclaimed,
             elapsed_ms: started.elapsed().as_secs_f64() * 1000.0,
+            misses: Vec::new(),
+            npcs: NpcSet::new(),
         }
     }
 }
@@ -263,6 +376,11 @@ pub struct RunReport {
     pub claimed: usize,
     pub unclaimed: Vec<String>,
     pub elapsed_ms: f64,
+    /// Files whose extraction exceeded `tau_2`. Excluded from the next bundle,
+    /// never retried.
+    pub misses: Vec<String>,
+    /// The NPC set this run produced, carrying per-adapter memory forward.
+    pub npcs: NpcSet,
 }
 
 impl RunReport {
@@ -379,5 +497,107 @@ mod tests {
         let cap = default_hd520().job;
         let report = reg.run_capped(&files, &cap);
         assert_eq!(report.graph.node_count(), cap.max_files as usize);
+    }
+}
+
+/// Claims binary artifacts and runs the SLEIGH decode path.
+///
+/// A file that cannot be decoded is a miss, not a crash: the adapter records a
+/// refusal row and returns. This is the only adapter that can produce
+/// `Instruction`, `Register`, and `Processor` nodes, and it produces them only
+/// when a real decode succeeds.
+pub struct SleighAdapter {
+    /// Bytes to probe. Real use supplies the file's head.
+    pub max_bytes: usize,
+}
+
+impl Default for SleighAdapter {
+    fn default() -> Self {
+        Self { max_bytes: 64 }
+    }
+}
+
+impl Adapter for SleighAdapter {
+    fn id(&self) -> &'static str {
+        "sleigh"
+    }
+
+    fn extensions(&self) -> &'static [&'static str] {
+        &[".bin", ".o", ".elf"]
+    }
+
+    fn probe(&self, filename: &str, _head: &str) -> bool {
+        let lower = filename.to_ascii_lowercase();
+        self.extensions().iter().any(|e| lower.ends_with(e))
+    }
+
+    fn extract(&self, filename: &str, source: &str, graph: &mut Graph) {
+        let file_id = format!("{filename}:file");
+        graph.insert_node(Node {
+            id: file_id.clone(),
+            source: "sleigh".into(),
+            kind: NodeKind::File,
+            label: filename.to_string(),
+        });
+
+        // A text source is not a binary; refuse rather than pretend.
+        let bytes: Vec<u8> = source.bytes().take(self.max_bytes).collect();
+        if bytes.is_empty() {
+            graph.push_gate_row(GateRow::refused(
+                &format!("{filename}:decode"),
+                "no SLEIGH decoder present",
+            ));
+            return;
+        }
+
+        #[cfg(feature = "sleigh")]
+        {
+            match crate::sleigh::decode::decode(&bytes, 0) {
+                Ok(insns) => {
+                    for insn in &insns {
+                        let id = format!("{:#x}:instruction", insn.address);
+                        graph.insert_node(Node {
+                            id: id.clone(),
+                            source: "sleigh".into(),
+                            kind: NodeKind::Instruction,
+                            label: insn.mnemonic.clone(),
+                        });
+                        graph.insert_edge(Edge {
+                            from: file_id.clone(),
+                            to: id,
+                            kind: EdgeKind::Contains,
+                        });
+                        // The Translates edge exists only when a lift does.
+                        if let Some((from, to)) =
+                            crate::sleigh::lift::translates_edge(insn)
+                        {
+                            graph.insert_edge(Edge {
+                                from,
+                                to,
+                                kind: EdgeKind::Translates,
+                            });
+                        }
+                    }
+                    graph.push_gate_row(GateRow::measured(
+                        &format!("{filename}:decode"),
+                        insns.len() as f64,
+                    ));
+                }
+                Err(reason) => {
+                    graph.push_gate_row(GateRow::refused(
+                        &format!("{filename}:decode"),
+                        reason,
+                    ));
+                }
+            }
+        }
+        #[cfg(not(feature = "sleigh"))]
+        {
+            let _ = &bytes;
+            graph.push_gate_row(GateRow::refused(
+                &format!("{filename}:decode"),
+                "no SLEIGH decoder present",
+            ));
+        }
     }
 }

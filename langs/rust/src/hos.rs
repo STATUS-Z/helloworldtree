@@ -1,6 +1,12 @@
 //! HOS constraint engine for Hello World Tree.
 //!
-//! Mirrors Surface job_cap / affinity / mem / io as **soft constraints**.
+//! `slice_ms` is a **hard `tau_2` for the extraction layer** and a soft hint for
+//! everything else. A file whose extraction exceeds `tau_2` is a miss, is
+//! excluded from the next bundle, and is never retried — see `deadline.rs`.
+//!
+//! `concurrency`, `max_files`, and `max_bytes` remain soft constraints: they
+//! bound a run but do not fail it.
+//!
 //! Tuned for Intel HD 520-class hosts (`cpu_simd_first`). Not `hos.exe`.
 
 /// Hard caps applied to feed / extract work.

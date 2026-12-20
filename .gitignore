@@ -2,3 +2,12 @@ node_modules/
 .tmp-*/
 *.log
 .DS_Store
+
+# build and interpreter artifacts
+__pycache__/
+*.py[cod]
+*.so
+langs/rust/target/
+dist/
+.venv/
+hwt_hos.so

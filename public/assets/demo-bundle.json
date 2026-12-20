@@ -1,0 +1,528 @@
+{
+  "schema": 1,
+  "mode": "demo",
+  "banner": "Design preview \u2014 measurements shown are examples; refusals are real.",
+  "g": {
+    "v": [
+      {
+        "claim": "demo.nodes.file",
+        "value": 12,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.nodes.symbol",
+        "value": 34,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.nodes.instruction",
+        "value": 8,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.nodes.register",
+        "value": 6,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.edges.contains",
+        "value": 46,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.edges.translates",
+        "value": 4,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "e": [
+      {
+        "claim": "demo.edge.translates.placeholder",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "translates edge is a typed placeholder until the lift round-trips"
+      }
+    ],
+    "a": [
+      {
+        "claim": "demo.adapter.python",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.adapter.typescript",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.adapter.rust",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.adapter.sleigh",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "t": [
+      {
+        "claim": "demo.transport.repo_intake",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  },
+  "c": {
+    "l_coh": [
+      {
+        "claim": "demo.coherence.tau_2_ms",
+        "value": 12,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.coherence.misses",
+        "value": 2,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "l_class": [
+      {
+        "claim": "demo.coherence.class_recomputes",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  },
+  "p": {
+    "rows": [
+      {
+        "claim": "demo.align.kind_closure",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  },
+  "f": {
+    "rows": [
+      {
+        "claim": "demo.nas.best",
+        "value": 1.82,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.nas.best_size",
+        "value": 3,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "demo.nas.evaluated",
+        "value": 32,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  },
+  "n": {
+    "npcs": [
+      {
+        "id": "python",
+        "mu": [
+          "h1",
+          "h2",
+          "h3"
+        ],
+        "pi": 10,
+        "omega": "warm",
+        "tau": 12
+      },
+      {
+        "id": "typescript",
+        "mu": [
+          "h4"
+        ],
+        "pi": 20,
+        "omega": "cold",
+        "tau": 12
+      }
+    ],
+    "retired": [
+      "legacy-scanner"
+    ]
+  },
+  "t": {
+    "spans": [
+      {
+        "id": "s1",
+        "parent_id": null,
+        "name": "bundle.build",
+        "run_type": "chain",
+        "start_ms": 0.0,
+        "end_ms": 42.0,
+        "error": null
+      },
+      {
+        "id": "s2",
+        "parent_id": "s1",
+        "name": "induction.run",
+        "run_type": "chain",
+        "start_ms": 1.0,
+        "end_ms": 20.0,
+        "error": null
+      },
+      {
+        "id": "s3",
+        "parent_id": "s2",
+        "name": "adapter.python.extract",
+        "run_type": "tool",
+        "start_ms": 2.0,
+        "end_ms": 8.0,
+        "error": null
+      },
+      {
+        "id": "s4",
+        "parent_id": "s2",
+        "name": "adapter.typescript.extract",
+        "run_type": "tool",
+        "start_ms": 9.0,
+        "end_ms": 14.0,
+        "error": null
+      },
+      {
+        "id": "s5",
+        "parent_id": "s1",
+        "name": "nas.search",
+        "run_type": "chain",
+        "start_ms": 21.0,
+        "end_ms": 41.0,
+        "error": null
+      },
+      {
+        "id": "s6",
+        "parent_id": "s5",
+        "name": "nas.evaluate",
+        "run_type": "tool",
+        "start_ms": 22.0,
+        "end_ms": 23.5,
+        "error": "SleighError: spec not compiled"
+      }
+    ],
+    "reach": [
+      {
+        "claim": "demo.trace.reach",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  },
+  "r": {
+    "provider": null,
+    "rows": [
+      {
+        "claim": "demo.resource.provider",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "no remote capacity beyond repo intake"
+      }
+    ]
+  },
+  "m": {
+    "counters": null,
+    "draw_claimed": false,
+    "rows": [
+      {
+        "claim": "vpower.draw",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "vpower: draw not claimed \u2014 no remote compute transport; the only remote path is repo intake"
+      }
+    ]
+  },
+  "pi": {
+    "induction": [
+      {
+        "claim": "demo.induction.files_seen",
+        "value": 48,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "nas_step": [
+      {
+        "claim": "demo.nas.step",
+        "value": 32,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "transport_step": [
+      {
+        "claim": "demo.transport.step",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "draw_decision": [
+      {
+        "claim": "demo.draw.decision",
+        "value": 0,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  },
+  "sem": [
+    {
+      "claim": "sem.decode",
+      "value": null,
+      "evidence": "refusal",
+      "reason": "no SLEIGH decoder present"
+    },
+    {
+      "claim": "demo.sem.decoded_card",
+      "value": 2,
+      "evidence": "demo",
+      "reason": null
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "0",
+      "label": "start",
+      "state": {
+        "files_seen": 0
+      }
+    },
+    {
+      "id": "1",
+      "label": "induction-1",
+      "state": {
+        "files_seen": 12
+      }
+    },
+    {
+      "id": "2",
+      "label": "induction-2",
+      "state": {
+        "files_seen": 24
+      }
+    },
+    {
+      "id": "3",
+      "label": "induction-3",
+      "state": {
+        "files_seen": 36
+      }
+    },
+    {
+      "id": "4",
+      "label": "nas",
+      "state": {
+        "files_seen": 48
+      }
+    }
+  ],
+  "interrupts": [
+    {
+      "run_id": "2",
+      "miss": "benchmarks/large-corpus.bin",
+      "resume": "POST /runs/2/resume"
+    }
+  ],
+  "detect": {
+    "score": 0.86,
+    "class": "STRATIFIED",
+    "predicates": {
+      "registry": 1.0,
+      "gate": 1.0,
+      "layers": 1.0,
+      "proof": 0.4,
+      "align": 1.0,
+      "refusal": 0.8
+    },
+    "weights": {
+      "registry": 0.2,
+      "gate": 0.2,
+      "layers": 0.2,
+      "proof": 0.2,
+      "align": 0.1,
+      "refusal": 0.1
+    },
+    "root": "/demo/target-repo",
+    "gate_row": {
+      "claim": "detect.route",
+      "value": 3,
+      "evidence": "demo",
+      "reason": null
+    },
+    "route": {
+      "depth": 3,
+      "label": "proof attempt"
+    }
+  },
+  "reconstruct": {
+    "e_obs": [
+      {
+        "claim": "reconstruct.e_obs.0",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "reconstruct.e_obs.1",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "reconstruct.e_obs.2",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "e_gen": [
+      {
+        "claim": "reconstruct.e_gen.0",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "superstates": [
+      {
+        "claim": "reconstruct.superstate.0",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "reconstruct.superstate.1",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  },
+  "attractor": {
+    "iterates": [
+      {
+        "claim": "attractor.iterates",
+        "value": 7,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "fixed_point": [
+      {
+        "claim": "attractor.fixed_point",
+        "value": 0.015625,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "converged": [
+      {
+        "claim": "attractor.converged",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "dead": [
+      {
+        "claim": "attractor.dead",
+        "value": 0,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "activity": [
+      {
+        "claim": "attractor.activity",
+        "value": 0.015625,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  },
+  "refusal": {
+    "fail_modes": [
+      {
+        "claim": "refusal.power_unmeasured",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "fabric is repo-intake only; no remote decode worker; draw not attributable"
+      },
+      {
+        "claim": "refusal.perf_unavailable",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "perf-event feature not enabled"
+      }
+    ],
+    "unbound": [
+      {
+        "claim": "refusal.unbound.remote_decode",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "no remote decode worker; symbol unbound and reported"
+      }
+    ]
+  },
+  "monoid": {
+    "closure_ok": [
+      {
+        "claim": "monoid.closure_ok",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "assoc_ok": [
+      {
+        "claim": "monoid.assoc_ok",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "c_aggregate": [
+      {
+        "claim": "monoid.c_aggregate",
+        "value": 6,
+        "evidence": "demo",
+        "reason": null
+      }
+    ],
+    "o_opacity": [
+      {
+        "claim": "monoid.o_opacity",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  },
+  "vessel": "hwt_analysis.bundle_build:build",
+  "generated_at": "2026-12-20T00:00:00Z"
+}

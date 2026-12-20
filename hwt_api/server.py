@@ -1,0 +1,126 @@
+"""The local API server for `hwt dev`.
+
+Endpoints mirror what the frontend needs:
+
+    GET  /graph               the vessel graph
+    GET  /runs                the checkpoint timeline
+    GET  /runs/{id}           one checkpoint
+    GET  /runs/{id}/tree      the span tree
+    GET  /state/{run_id}      the state inspector
+    POST /runs/{id}/resume    resume past a deadline-miss interrupt
+
+A `miss` row is the interrupt; `resume` is the only way past it.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+try:
+    from fastapi import FastAPI, HTTPException
+    from fastapi.middleware.cors import CORSMiddleware
+except ImportError as exc:  # pragma: no cover - exercised only without deps
+    raise SystemExit(
+        "hwt_api requires fastapi (pip install fastapi uvicorn)"
+    ) from exc
+
+BUNDLE_PATH = Path(__file__).resolve().parents[1] / "bundle.json"
+
+app = FastAPI(title="hwt dev", version="0.1.0")
+
+# The Pages build never calls this server, but a local browser at a different
+# port does. Loopback only.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+def _bundle() -> dict[str, Any]:
+    """Load the current bundle, or an empty live shell when none exists yet."""
+    if not BUNDLE_PATH.exists():
+        return {
+            "schema": 1,
+            "mode": "live",
+            "note": "no bundle.json yet; run the induction to produce one",
+        }
+    return json.loads(BUNDLE_PATH.read_text())
+
+
+@app.get("/graph")
+def graph() -> dict[str, Any]:
+    """The vessel graph: nodes and edges as gate rows."""
+    b = _bundle()
+    return {
+        "mode": b.get("mode"),
+        "nodes": b.get("g", {}).get("v", []),
+        "edges": b.get("g", {}).get("e", []),
+        "adapters": b.get("g", {}).get("a", []),
+    }
+
+
+@app.get("/runs")
+def runs() -> dict[str, Any]:
+    """The checkpoint timeline."""
+    b = _bundle()
+    checkpoints = b.get("checkpoints", [])
+    return {
+        "mode": b.get("mode"),
+        "count": len(checkpoints),
+        "checkpoints": checkpoints,
+    }
+
+
+@app.get("/runs/{run_id}")
+def run_detail(run_id: str) -> dict[str, Any]:
+    """One checkpoint."""
+    b = _bundle()
+    for cp in b.get("checkpoints", []):
+        if str(cp.get("id")) == run_id:
+            return cp
+    raise HTTPException(status_code=404, detail=f"no checkpoint {run_id}")
+
+
+@app.get("/runs/{run_id}/tree")
+def run_tree(run_id: str) -> dict[str, Any]:
+    """The span tree for one run."""
+    b = _bundle()
+    spans = b.get("t", {}).get("spans", [])
+    if not spans:
+        return {"run_id": run_id, "spans": []}
+    return {"run_id": run_id, "spans": spans}
+
+
+@app.get("/state/{run_id}")
+def state(run_id: str) -> dict[str, Any]:
+    """The state inspector."""
+    b = _bundle()
+    for cp in b.get("checkpoints", []):
+        if str(cp.get("id")) == run_id:
+            return {"run_id": run_id, "state": cp.get("state", {})}
+    raise HTTPException(status_code=404, detail=f"no checkpoint {run_id}")
+
+
+@app.post("/runs/{run_id}/resume")
+def resume(run_id: str) -> dict[str, Any]:
+    """Resume past a deadline-miss interrupt.
+
+    A miss is final for the file it names — resume does not retry it. Resume
+    continues the run past the interrupt, which is the only affordance the
+    interrupt offers.
+    """
+    b = _bundle()
+    interrupts = b.get("interrupts", [])
+    match = next((i for i in interrupts if str(i.get("run_id")) == run_id), None)
+    if match is None:
+        raise HTTPException(status_code=404, detail=f"no interrupt for {run_id}")
+    return {
+        "run_id": run_id,
+        "resumed": True,
+        "note": "misses are not retried; the run continues past the interrupt",
+        "miss": match.get("miss"),
+    }
