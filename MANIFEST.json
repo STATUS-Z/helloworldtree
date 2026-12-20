@@ -1,8 +1,9 @@
 {
-  "version": 1,
-  "total": 434,
-  "auditable": 419,
+  "version": 2,
+  "total": 584,
+  "auditable": 569,
   "untouched": 15,
+  "sections": 59,
   "items": [
     {
       "n": 1,
@@ -3362,6 +3363,1203 @@
       "id": "BH.demo_rows",
       "value": "demo.no_fake_measurements",
       "section": "BH"
+    },
+    {
+      "n": 435,
+      "kind": "signature",
+      "id": "BI.gate.adm",
+      "path": "langs/rust/src/gate.rs",
+      "value": "pub fn adm(row: &GateRow) -> bool",
+      "section": "D"
+    },
+    {
+      "n": 436,
+      "kind": "signature",
+      "id": "BI.gate.evidence_level",
+      "path": "langs/rust/src/gate.rs",
+      "value": "pub fn evidence_level(row: &GateRow) -> u8",
+      "section": "D"
+    },
+    {
+      "n": 437,
+      "kind": "signature",
+      "id": "BI.gate.rumor",
+      "path": "langs/rust/src/gate.rs",
+      "value": "pub fn rumor(rows: &[GateRow], claim: &str) -> bool",
+      "section": "D"
+    },
+    {
+      "n": 438,
+      "kind": "signature",
+      "id": "BI.gate.check_rows",
+      "path": "langs/rust/src/gate.rs",
+      "value": "pub fn check_rows(rows: &[GateRow]) -> Vec<String>",
+      "section": "D"
+    },
+    {
+      "n": 439,
+      "kind": "signature",
+      "id": "BI.gate.table_admissible",
+      "path": "langs/rust/src/gate.rs",
+      "value": "pub fn table_admissible(rows: &[GateRow]) -> bool",
+      "section": "D"
+    },
+    {
+      "n": 440,
+      "kind": "signature",
+      "id": "BI.npc.check_monotonic",
+      "path": "langs/rust/src/npc.rs",
+      "value": "pub fn check_monotonic(prev: &NpcSet, cur: &NpcSet) -> Vec<String>",
+      "section": "E"
+    },
+    {
+      "n": 441,
+      "kind": "signature",
+      "id": "BI.npc.check_spawn",
+      "path": "langs/rust/src/npc.rs",
+      "value": "pub fn check_spawn(prev: &NpcSet, cur: &NpcSet) -> Vec<String>",
+      "section": "E"
+    },
+    {
+      "n": 442,
+      "kind": "signature",
+      "id": "BI.npc.check_retire",
+      "path": "langs/rust/src/npc.rs",
+      "value": "pub fn check_retire(prev: &NpcSet, cur: &NpcSet) -> Vec<String>",
+      "section": "E"
+    },
+    {
+      "n": 443,
+      "kind": "signature",
+      "id": "BI.deadline.miss",
+      "path": "langs/rust/src/deadline.rs",
+      "value": "pub fn miss(&self, elapsed_ms: f64) -> bool",
+      "section": "F"
+    },
+    {
+      "n": 444,
+      "kind": "signature",
+      "id": "BI.deadline.retry",
+      "path": "langs/rust/src/deadline.rs",
+      "value": "pub fn retry(&self, elapsed_ms: f64) -> bool",
+      "section": "F"
+    },
+    {
+      "n": 445,
+      "kind": "signature",
+      "id": "BI.deadline.loss",
+      "path": "langs/rust/src/deadline.rs",
+      "value": "pub fn loss(&self, elapsed_ms: f64) -> Option<f64>",
+      "section": "F"
+    },
+    {
+      "n": 446,
+      "kind": "signature",
+      "id": "BI.align.align_i",
+      "path": "langs/rust/src/align.rs",
+      "value": "pub fn align_i(nodes: &[Node], edges: &[Edge]) -> bool",
+      "section": "G"
+    },
+    {
+      "n": 447,
+      "kind": "signature",
+      "id": "BI.align.align_reason",
+      "path": "langs/rust/src/align.rs",
+      "value": "pub fn align_reason(nodes: &[Node], edges: &[Edge]) -> Option<String>",
+      "section": "G"
+    },
+    {
+      "n": 448,
+      "kind": "signature",
+      "id": "BI.nas.fitness",
+      "path": "langs/rust/src/nas.rs",
+      "value": "pub fn fitness(outcome: &Outcome, c: &Constraints) -> f64",
+      "section": "H"
+    },
+    {
+      "n": 449,
+      "kind": "signature",
+      "id": "BI.nas.admissible",
+      "path": "langs/rust/src/nas.rs",
+      "value": "pub fn admissible(genome: &Genome, outcome: &Outcome, c: &Constraints) -> bool",
+      "section": "H"
+    },
+    {
+      "n": 450,
+      "kind": "signature",
+      "id": "BI.reconstruct.union_edges",
+      "path": "langs/rust/src/reconstruct.rs",
+      "value": "pub fn union_edges(observed: &[Edge], generated: &[Edge]) -> Vec<Edge>",
+      "section": "L"
+    },
+    {
+      "n": 451,
+      "kind": "signature",
+      "id": "BI.reconstruct.e_gen_from_choice",
+      "path": "langs/rust/src/reconstruct.rs",
+      "value": "pub fn e_gen_from_choice(witnesses: &[ChoiceWitness]) -> Vec<Edge>",
+      "section": "L"
+    },
+    {
+      "n": 452,
+      "kind": "signature",
+      "id": "BI.reconstruct.superstate",
+      "path": "langs/rust/src/reconstruct.rs",
+      "value": "pub fn superstate(graph: &Graph) -> Vec<Superstate>",
+      "section": "L"
+    },
+    {
+      "n": 453,
+      "kind": "signature",
+      "id": "BI.attractor.iterate_I",
+      "path": "langs/rust/src/attractor.rs",
+      "value": "pub fn iterate_I(x: f64, factor: f64) -> f64",
+      "section": "M"
+    },
+    {
+      "n": 454,
+      "kind": "signature",
+      "id": "BI.attractor.is_dead",
+      "path": "langs/rust/src/attractor.rs",
+      "value": "pub fn is_dead(activity: f64, boundary_empty: bool) -> bool",
+      "section": "M"
+    },
+    {
+      "n": 455,
+      "kind": "signature",
+      "id": "BI.monoid.closure_check",
+      "path": "langs/rust/src/monoid.rs",
+      "value": "pub fn closure_check(x: &Chain) -> bool",
+      "section": "N"
+    },
+    {
+      "n": 456,
+      "kind": "signature",
+      "id": "BI.monoid.compose_assoc",
+      "path": "langs/rust/src/monoid.rs",
+      "value": "pub fn compose_assoc(x: &Chain, y: &Chain, z: &Chain) -> bool",
+      "section": "N"
+    },
+    {
+      "n": 457,
+      "kind": "signature",
+      "id": "BI.monoid.aggregate_C",
+      "path": "langs/rust/src/monoid.rs",
+      "value": "pub fn aggregate_C(constituents: &[f64]) -> f64",
+      "section": "N"
+    },
+    {
+      "n": 458,
+      "kind": "signature",
+      "id": "BI.monoid.opacity_O",
+      "path": "langs/rust/src/monoid.rs",
+      "value": "pub fn opacity_O(fixers: &[&str]) -> bool",
+      "section": "N"
+    },
+    {
+      "n": 459,
+      "kind": "signature",
+      "id": "BI.refuse.unbound",
+      "path": "langs/rust/src/refuse.rs",
+      "value": "pub fn unbound(symbols: &[Symbol]) -> Vec<String>",
+      "section": "O"
+    },
+    {
+      "n": 460,
+      "kind": "signature",
+      "id": "BI.refuse.adopt",
+      "path": "langs/rust/src/refuse.rs",
+      "value": "pub fn adopt(symbols: &[Symbol], reported: &[String]) -> bool",
+      "section": "O"
+    },
+    {
+      "n": 461,
+      "kind": "signature",
+      "id": "BI.vpower.honest",
+      "path": "langs/rust/src/vpower.rs",
+      "value": "pub fn honest(report: &VPowerReport) -> bool",
+      "section": "J"
+    },
+    {
+      "n": 462,
+      "kind": "signature",
+      "id": "BJ.py_adm",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_adm(",
+      "section": "P"
+    },
+    {
+      "n": 463,
+      "kind": "string",
+      "id": "BJ.reg.py_adm",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_adm",
+      "section": "P"
+    },
+    {
+      "n": 464,
+      "kind": "signature",
+      "id": "BJ.py_E",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_E(",
+      "section": "P"
+    },
+    {
+      "n": 465,
+      "kind": "string",
+      "id": "BJ.reg.py_E",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_E",
+      "section": "P"
+    },
+    {
+      "n": 466,
+      "kind": "signature",
+      "id": "BJ.py_rumor",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_rumor(",
+      "section": "P"
+    },
+    {
+      "n": 467,
+      "kind": "string",
+      "id": "BJ.reg.py_rumor",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_rumor",
+      "section": "P"
+    },
+    {
+      "n": 468,
+      "kind": "signature",
+      "id": "BJ.py_fitness",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_fitness(",
+      "section": "P"
+    },
+    {
+      "n": 469,
+      "kind": "string",
+      "id": "BJ.reg.py_fitness",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_fitness",
+      "section": "P"
+    },
+    {
+      "n": 470,
+      "kind": "signature",
+      "id": "BJ.py_admissible",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_admissible(",
+      "section": "P"
+    },
+    {
+      "n": 471,
+      "kind": "string",
+      "id": "BJ.reg.py_admissible",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_admissible",
+      "section": "P"
+    },
+    {
+      "n": 472,
+      "kind": "signature",
+      "id": "BJ.py_run_with_deadline",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_run_with_deadline(",
+      "section": "P"
+    },
+    {
+      "n": 473,
+      "kind": "string",
+      "id": "BJ.reg.py_run_with_deadline",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_run_with_deadline",
+      "section": "P"
+    },
+    {
+      "n": 474,
+      "kind": "signature",
+      "id": "BJ.py_bundle_serialize",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_bundle_serialize(",
+      "section": "P"
+    },
+    {
+      "n": 475,
+      "kind": "string",
+      "id": "BJ.reg.py_bundle_serialize",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_bundle_serialize",
+      "section": "P"
+    },
+    {
+      "n": 476,
+      "kind": "signature",
+      "id": "BJ.py_vpower_run",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_vpower_run(",
+      "section": "P"
+    },
+    {
+      "n": 477,
+      "kind": "string",
+      "id": "BJ.reg.py_vpower_run",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_vpower_run",
+      "section": "P"
+    },
+    {
+      "n": 478,
+      "kind": "signature",
+      "id": "BJ.py_sleigh_decode",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_sleigh_decode(",
+      "section": "P"
+    },
+    {
+      "n": 479,
+      "kind": "string",
+      "id": "BJ.reg.py_sleigh_decode",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_sleigh_decode",
+      "section": "P"
+    },
+    {
+      "n": 480,
+      "kind": "signature",
+      "id": "BJ.py_sleigh_lift",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_sleigh_lift(",
+      "section": "P"
+    },
+    {
+      "n": 481,
+      "kind": "string",
+      "id": "BJ.reg.py_sleigh_lift",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_sleigh_lift",
+      "section": "P"
+    },
+    {
+      "n": 482,
+      "kind": "signature",
+      "id": "BJ.py_sleigh_encode",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_sleigh_encode(",
+      "section": "P"
+    },
+    {
+      "n": 483,
+      "kind": "string",
+      "id": "BJ.reg.py_sleigh_encode",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_sleigh_encode",
+      "section": "P"
+    },
+    {
+      "n": 484,
+      "kind": "signature",
+      "id": "BJ.py_run_detect",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_run_detect(",
+      "section": "P"
+    },
+    {
+      "n": 485,
+      "kind": "string",
+      "id": "BJ.reg.py_run_detect",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_run_detect",
+      "section": "P"
+    },
+    {
+      "n": 486,
+      "kind": "signature",
+      "id": "BJ.py_union_edges",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_union_edges(",
+      "section": "P"
+    },
+    {
+      "n": 487,
+      "kind": "string",
+      "id": "BJ.reg.py_union_edges",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_union_edges",
+      "section": "P"
+    },
+    {
+      "n": 488,
+      "kind": "signature",
+      "id": "BJ.py_superstate",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_superstate(",
+      "section": "P"
+    },
+    {
+      "n": 489,
+      "kind": "string",
+      "id": "BJ.reg.py_superstate",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_superstate",
+      "section": "P"
+    },
+    {
+      "n": 490,
+      "kind": "signature",
+      "id": "BJ.py_attractor",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_attractor(",
+      "section": "P"
+    },
+    {
+      "n": 491,
+      "kind": "string",
+      "id": "BJ.reg.py_attractor",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_attractor",
+      "section": "P"
+    },
+    {
+      "n": 492,
+      "kind": "signature",
+      "id": "BJ.py_closure_check",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_closure_check(",
+      "section": "P"
+    },
+    {
+      "n": 493,
+      "kind": "string",
+      "id": "BJ.reg.py_closure_check",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_closure_check",
+      "section": "P"
+    },
+    {
+      "n": 494,
+      "kind": "signature",
+      "id": "BJ.py_compose_assoc",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_compose_assoc(",
+      "section": "P"
+    },
+    {
+      "n": 495,
+      "kind": "string",
+      "id": "BJ.reg.py_compose_assoc",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_compose_assoc",
+      "section": "P"
+    },
+    {
+      "n": 496,
+      "kind": "signature",
+      "id": "BJ.py_adopt",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_adopt(",
+      "section": "P"
+    },
+    {
+      "n": 497,
+      "kind": "string",
+      "id": "BJ.reg.py_adopt",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_adopt",
+      "section": "P"
+    },
+    {
+      "n": 498,
+      "kind": "signature",
+      "id": "BJ.py_unbound",
+      "path": "langs/rust/src/poc.rs",
+      "value": "pub fn py_unbound(",
+      "section": "P"
+    },
+    {
+      "n": 499,
+      "kind": "string",
+      "id": "BJ.reg.py_unbound",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_unbound",
+      "section": "P"
+    },
+    {
+      "n": 500,
+      "kind": "signature",
+      "id": "BK.decode_ops",
+      "path": "langs/rust/src/sleigh/decode.rs",
+      "value": "pub fn decode_ops(bytes: &[u8], address: u64)",
+      "section": "Q"
+    },
+    {
+      "n": 501,
+      "kind": "signature",
+      "id": "BK.decode",
+      "path": "langs/rust/src/sleigh/decode.rs",
+      "value": "pub fn decode(bytes: &[u8], address: u64)",
+      "section": "Q"
+    },
+    {
+      "n": 502,
+      "kind": "signature",
+      "id": "BK.probe",
+      "path": "langs/rust/src/sleigh/decode.rs",
+      "value": "pub fn probe() -> bool",
+      "section": "Q"
+    },
+    {
+      "n": 503,
+      "kind": "signature",
+      "id": "BK.lift",
+      "path": "langs/rust/src/sleigh/lift.rs",
+      "value": "pub fn lift(insn: &Instruction)",
+      "section": "Q"
+    },
+    {
+      "n": 504,
+      "kind": "signature",
+      "id": "BK.translates_edge",
+      "path": "langs/rust/src/sleigh/lift.rs",
+      "value": "pub fn translates_edge(insn: &Instruction)",
+      "section": "Q"
+    },
+    {
+      "n": 505,
+      "kind": "signature",
+      "id": "BK.encode_instruction",
+      "path": "langs/rust/src/sleigh/encode.rs",
+      "value": "pub fn encode_instruction(insn: &Instruction)",
+      "section": "Q"
+    },
+    {
+      "n": 506,
+      "kind": "signature",
+      "id": "BK.round_trips",
+      "path": "langs/rust/src/sleigh/encode.rs",
+      "value": "pub fn round_trips(insn: &Instruction)",
+      "section": "Q"
+    },
+    {
+      "n": 507,
+      "kind": "signature",
+      "id": "BK.encode",
+      "path": "langs/rust/src/sleigh/encode.rs",
+      "value": "pub fn encode(ops: &[PcodeOp])",
+      "section": "Q"
+    },
+    {
+      "n": 508,
+      "kind": "signature",
+      "id": "BL.gate_rows",
+      "path": "langs/rust/src/vessel.rs",
+      "value": "pub fn gate_rows(&self) -> &[GateRow]",
+      "section": "S"
+    },
+    {
+      "n": 509,
+      "kind": "signature",
+      "id": "BL.push_gate_row",
+      "path": "langs/rust/src/vessel.rs",
+      "value": "pub fn push_gate_row(&mut self, row: GateRow)",
+      "section": "S"
+    },
+    {
+      "n": 510,
+      "kind": "signature",
+      "id": "BL.run_with_deadline",
+      "path": "langs/rust/src/vessel.rs",
+      "value": "pub fn run_with_deadline(",
+      "section": "S"
+    },
+    {
+      "n": 511,
+      "kind": "signature",
+      "id": "BM.graph",
+      "path": "hwt_api/server.py",
+      "value": "def graph() -> dict[str, Any]:",
+      "section": "W"
+    },
+    {
+      "n": 512,
+      "kind": "signature",
+      "id": "BM.runs",
+      "path": "hwt_api/server.py",
+      "value": "def runs() -> dict[str, Any]:",
+      "section": "W"
+    },
+    {
+      "n": 513,
+      "kind": "signature",
+      "id": "BM.run_detail",
+      "path": "hwt_api/server.py",
+      "value": "def run_detail(run_id: str)",
+      "section": "W"
+    },
+    {
+      "n": 514,
+      "kind": "signature",
+      "id": "BM.run_tree",
+      "path": "hwt_api/server.py",
+      "value": "def run_tree(run_id: str)",
+      "section": "W"
+    },
+    {
+      "n": 515,
+      "kind": "signature",
+      "id": "BM.state",
+      "path": "hwt_api/server.py",
+      "value": "def state(run_id: str)",
+      "section": "W"
+    },
+    {
+      "n": 516,
+      "kind": "signature",
+      "id": "BM.resume",
+      "path": "hwt_api/server.py",
+      "value": "def resume(run_id: str)",
+      "section": "W"
+    },
+    {
+      "n": 517,
+      "kind": "signature",
+      "id": "BM.runs_count",
+      "path": "hwt_api/server.py",
+      "value": "def runs_count() -> dict[str, Any]:",
+      "section": "W"
+    },
+    {
+      "n": 518,
+      "kind": "signature",
+      "id": "BM.record_run",
+      "path": "hwt_api/server.py",
+      "value": "def record_run(",
+      "section": "W"
+    },
+    {
+      "n": 519,
+      "kind": "signature",
+      "id": "BN.wrap_pyo3_call",
+      "path": "hwt_trace/span.py",
+      "value": "def wrap_pyo3_call(name: str, fn: Callable) -> Callable",
+      "section": "X"
+    },
+    {
+      "n": 520,
+      "kind": "signature",
+      "id": "BN.collected",
+      "path": "hwt_trace/span.py",
+      "value": "def collected() -> list[dict[str, Any]]",
+      "section": "X"
+    },
+    {
+      "n": 521,
+      "kind": "signature",
+      "id": "BN.get_current_parent",
+      "path": "hwt_trace/span.py",
+      "value": "def get_current_parent() -> str | None",
+      "section": "X"
+    },
+    {
+      "n": 522,
+      "kind": "symbol",
+      "id": "BO.row_gate_all",
+      "path": "verify_full.py",
+      "value": "def row_gate_all",
+      "section": "AC"
+    },
+    {
+      "n": 523,
+      "kind": "symbol",
+      "id": "BO.row_no_rumor",
+      "path": "verify_full.py",
+      "value": "def row_no_rumor",
+      "section": "AC"
+    },
+    {
+      "n": 524,
+      "kind": "symbol",
+      "id": "BO.row_no_retry",
+      "path": "verify_full.py",
+      "value": "def row_no_retry",
+      "section": "AC"
+    },
+    {
+      "n": 525,
+      "kind": "symbol",
+      "id": "BO.row_miss_excluded",
+      "path": "verify_full.py",
+      "value": "def row_miss_excluded",
+      "section": "AC"
+    },
+    {
+      "n": 526,
+      "kind": "symbol",
+      "id": "BO.row_npc_monotonic",
+      "path": "verify_full.py",
+      "value": "def row_npc_monotonic",
+      "section": "AC"
+    },
+    {
+      "n": 527,
+      "kind": "symbol",
+      "id": "BO.row_npc_retire",
+      "path": "verify_full.py",
+      "value": "def row_npc_retire",
+      "section": "AC"
+    },
+    {
+      "n": 528,
+      "kind": "symbol",
+      "id": "BO.row_nas",
+      "path": "verify_full.py",
+      "value": "def row_nas",
+      "section": "AC"
+    },
+    {
+      "n": 529,
+      "kind": "symbol",
+      "id": "BO.row_align",
+      "path": "verify_full.py",
+      "value": "def row_align",
+      "section": "AC"
+    },
+    {
+      "n": 530,
+      "kind": "symbol",
+      "id": "BO.row_coherence",
+      "path": "verify_full.py",
+      "value": "def row_coherence",
+      "section": "AC"
+    },
+    {
+      "n": 531,
+      "kind": "symbol",
+      "id": "BO.row_schema",
+      "path": "verify_full.py",
+      "value": "def row_schema",
+      "section": "AC"
+    },
+    {
+      "n": 532,
+      "kind": "symbol",
+      "id": "BO.row_vpower_honest",
+      "path": "verify_full.py",
+      "value": "def row_vpower_honest",
+      "section": "AC"
+    },
+    {
+      "n": 533,
+      "kind": "symbol",
+      "id": "BO.row_draw_not_claimed",
+      "path": "verify_full.py",
+      "value": "def row_draw_not_claimed",
+      "section": "AC"
+    },
+    {
+      "n": 534,
+      "kind": "symbol",
+      "id": "BO.row_demo_no_fake",
+      "path": "verify_full.py",
+      "value": "def row_demo_no_fake",
+      "section": "AC"
+    },
+    {
+      "n": 535,
+      "kind": "symbol",
+      "id": "BO.row_demo_refusals",
+      "path": "verify_full.py",
+      "value": "def row_demo_refusals",
+      "section": "AC"
+    },
+    {
+      "n": 536,
+      "kind": "symbol",
+      "id": "BO.row_demo_banner",
+      "path": "verify_full.py",
+      "value": "def row_demo_banner",
+      "section": "AC"
+    },
+    {
+      "n": 537,
+      "kind": "symbol",
+      "id": "BO.row_demo_isolation",
+      "path": "verify_full.py",
+      "value": "def row_demo_isolation",
+      "section": "AC"
+    },
+    {
+      "n": 538,
+      "kind": "symbol",
+      "id": "BO.row_loopback",
+      "path": "verify_full.py",
+      "value": "def row_loopback",
+      "section": "AC"
+    },
+    {
+      "n": 539,
+      "kind": "symbol",
+      "id": "BO.row_detect_score",
+      "path": "verify_full.py",
+      "value": "def row_detect_score",
+      "section": "AC"
+    },
+    {
+      "n": 540,
+      "kind": "symbol",
+      "id": "BO.row_detect_class",
+      "path": "verify_full.py",
+      "value": "def row_detect_class",
+      "section": "AC"
+    },
+    {
+      "n": 541,
+      "kind": "symbol",
+      "id": "BO.row_detect_refusal",
+      "path": "verify_full.py",
+      "value": "def row_detect_refusal",
+      "section": "AC"
+    },
+    {
+      "n": 542,
+      "kind": "symbol",
+      "id": "BO.row_reconstruct_gen",
+      "path": "verify_full.py",
+      "value": "def row_reconstruct_gen",
+      "section": "AC"
+    },
+    {
+      "n": 543,
+      "kind": "symbol",
+      "id": "BO.row_reconstruct_super",
+      "path": "verify_full.py",
+      "value": "def row_reconstruct_super",
+      "section": "AC"
+    },
+    {
+      "n": 544,
+      "kind": "symbol",
+      "id": "BO.row_attractor",
+      "path": "verify_full.py",
+      "value": "def row_attractor",
+      "section": "AC"
+    },
+    {
+      "n": 545,
+      "kind": "symbol",
+      "id": "BO.row_attractor_dead",
+      "path": "verify_full.py",
+      "value": "def row_attractor_dead",
+      "section": "AC"
+    },
+    {
+      "n": 546,
+      "kind": "symbol",
+      "id": "BO.row_no_zero_weight",
+      "path": "verify_full.py",
+      "value": "def row_no_zero_weight",
+      "section": "AC"
+    },
+    {
+      "n": 547,
+      "kind": "symbol",
+      "id": "BO.row_refusal_unbound",
+      "path": "verify_full.py",
+      "value": "def row_refusal_unbound",
+      "section": "AC"
+    },
+    {
+      "n": 548,
+      "kind": "symbol",
+      "id": "BO.row_monoid_assoc",
+      "path": "verify_full.py",
+      "value": "def row_monoid_assoc",
+      "section": "AC"
+    },
+    {
+      "n": 549,
+      "kind": "symbol",
+      "id": "BO.row_monoid_closure",
+      "path": "verify_full.py",
+      "value": "def row_monoid_closure",
+      "section": "AC"
+    },
+    {
+      "n": 550,
+      "kind": "symbol",
+      "id": "BO.row_sleigh_decode",
+      "path": "verify_full.py",
+      "value": "def row_sleigh_decode",
+      "section": "AC"
+    },
+    {
+      "n": 551,
+      "kind": "symbol",
+      "id": "BO.row_sleigh_encode",
+      "path": "verify_full.py",
+      "value": "def row_sleigh_encode",
+      "section": "AC"
+    },
+    {
+      "n": 552,
+      "kind": "symbol",
+      "id": "BO.row_deploy_bundle",
+      "path": "verify_full.py",
+      "value": "def row_deploy_bundle",
+      "section": "AC"
+    },
+    {
+      "n": 553,
+      "kind": "symbol",
+      "id": "BO.row_deploy_loopback",
+      "path": "verify_full.py",
+      "value": "def row_deploy_loopback",
+      "section": "AC"
+    },
+    {
+      "n": 554,
+      "kind": "signature",
+      "id": "BP.runs_dir",
+      "path": "hwt_analysis/runs.py",
+      "value": "def runs_dir() -> Path",
+      "section": "BH"
+    },
+    {
+      "n": 555,
+      "kind": "signature",
+      "id": "BP.record",
+      "path": "hwt_analysis/runs.py",
+      "value": "def record(rec: RunRecord) -> Path",
+      "section": "BH"
+    },
+    {
+      "n": 556,
+      "kind": "signature",
+      "id": "BP.load_all",
+      "path": "hwt_analysis/runs.py",
+      "value": "def load_all() -> list[RunRecord]",
+      "section": "BH"
+    },
+    {
+      "n": 557,
+      "kind": "signature",
+      "id": "BP.new_id",
+      "path": "hwt_analysis/runs.py",
+      "value": "def new_id() -> str",
+      "section": "BH"
+    },
+    {
+      "n": 558,
+      "kind": "signature",
+      "id": "BP.rows",
+      "path": "hwt_analysis/runs.py",
+      "value": "def rows(surface: str = \"local-dev\") -> list[dict[str, Any]]",
+      "section": "BH"
+    },
+    {
+      "n": 559,
+      "kind": "signature",
+      "id": "BP.summary",
+      "path": "hwt_analysis/runs.py",
+      "value": "def summary(surface: str = \"local-dev\") -> dict[str, Any]",
+      "section": "BH"
+    },
+    {
+      "n": 560,
+      "kind": "signature",
+      "id": "BQ.gate",
+      "path": "src/gate.ts",
+      "value": "export function renderGateTable",
+      "section": "AT"
+    },
+    {
+      "n": 561,
+      "kind": "signature",
+      "id": "BQ.span-tree",
+      "path": "src/span-tree.ts",
+      "value": "export function renderSpanTree",
+      "section": "AT"
+    },
+    {
+      "n": 562,
+      "kind": "signature",
+      "id": "BQ.checkpoint",
+      "path": "src/checkpoint.ts",
+      "value": "export function renderCheckpoints",
+      "section": "AT"
+    },
+    {
+      "n": 563,
+      "kind": "signature",
+      "id": "BQ.interrupt",
+      "path": "src/interrupt.ts",
+      "value": "export function renderInterrupt",
+      "section": "AT"
+    },
+    {
+      "n": 564,
+      "kind": "signature",
+      "id": "BQ.npc-panel",
+      "path": "src/npc-panel.ts",
+      "value": "export function renderNpcPanel",
+      "section": "AT"
+    },
+    {
+      "n": 565,
+      "kind": "signature",
+      "id": "BQ.vpower-panel",
+      "path": "src/vpower-panel.ts",
+      "value": "export function renderVpowerPanel",
+      "section": "AT"
+    },
+    {
+      "n": 566,
+      "kind": "signature",
+      "id": "BQ.sleigh-panel",
+      "path": "src/sleigh-panel.ts",
+      "value": "export function renderSleighPanel",
+      "section": "AT"
+    },
+    {
+      "n": 567,
+      "kind": "signature",
+      "id": "BQ.detect-panel",
+      "path": "src/detect-panel.ts",
+      "value": "export function renderDetectPanel",
+      "section": "AT"
+    },
+    {
+      "n": 568,
+      "kind": "signature",
+      "id": "BQ.reconstruct-panel",
+      "path": "src/reconstruct-panel.ts",
+      "value": "export function renderReconstructPanel",
+      "section": "AT"
+    },
+    {
+      "n": 569,
+      "kind": "signature",
+      "id": "BQ.attractor-panel",
+      "path": "src/attractor-panel.ts",
+      "value": "export function renderAttractorPanel",
+      "section": "AT"
+    },
+    {
+      "n": 570,
+      "kind": "signature",
+      "id": "BQ.refusal-panel",
+      "path": "src/refusal-panel.ts",
+      "value": "export function renderRefusalPanel",
+      "section": "AT"
+    },
+    {
+      "n": 571,
+      "kind": "signature",
+      "id": "BQ.monoid-panel",
+      "path": "src/monoid-panel.ts",
+      "value": "export function renderMonoidPanel",
+      "section": "AT"
+    },
+    {
+      "n": 572,
+      "kind": "signature",
+      "id": "BQ.runs-panel",
+      "path": "src/runs-panel.ts",
+      "value": "export function renderRunsPanel",
+      "section": "AT"
+    },
+    {
+      "n": 573,
+      "kind": "string",
+      "id": "BR.local_claim",
+      "path": "hwt_analysis/runs.py",
+      "value": "\"runs.local\"",
+      "section": "BH"
+    },
+    {
+      "n": 574,
+      "kind": "string",
+      "id": "BR.global_claim",
+      "path": "hwt_analysis/runs.py",
+      "value": "\"runs.global\"",
+      "section": "BH"
+    },
+    {
+      "n": 575,
+      "kind": "string",
+      "id": "BR.static_refusal",
+      "path": "hwt_analysis/runs.py",
+      "value": "static hosting cannot write its own counter",
+      "section": "BH"
+    },
+    {
+      "n": 576,
+      "kind": "string",
+      "id": "BR.export",
+      "path": "src/runs-panel.ts",
+      "value": "hwt-runs-export.json",
+      "section": "BH"
+    },
+    {
+      "n": 577,
+      "kind": "string",
+      "id": "BR.storage_key",
+      "path": "src/runs-panel.ts",
+      "value": "hwt.runs.local",
+      "section": "BH"
+    },
+    {
+      "n": 578,
+      "kind": "string",
+      "id": "BS.demo_local",
+      "path": "docs/assets/demo-bundle.json",
+      "value": "\"runs.local\"",
+      "section": "AX"
+    },
+    {
+      "n": 579,
+      "kind": "string",
+      "id": "BS.demo_global",
+      "path": "docs/assets/demo-bundle.json",
+      "value": "\"runs.global\"",
+      "section": "AX"
+    },
+    {
+      "n": 580,
+      "kind": "file",
+      "id": "BT.manifest",
+      "path": "MANIFEST.json",
+      "section": "BC"
+    },
+    {
+      "n": 581,
+      "kind": "file",
+      "id": "BT.gen",
+      "path": "gen_manifest.py",
+      "section": "BC"
+    },
+    {
+      "n": 582,
+      "kind": "file",
+      "id": "BT.verify",
+      "path": "verify_manifest.py",
+      "section": "BC"
+    },
+    {
+      "n": 583,
+      "kind": "symbol",
+      "id": "BT.check_signature",
+      "path": "verify_manifest.py",
+      "value": "check_signature",
+      "section": "BC"
+    },
+    {
+      "n": 584,
+      "kind": "string",
+      "id": "BT.untouched",
+      "path": "verify_manifest.py",
+      "value": "check_untouched",
+      "section": "BC"
     }
   ]
 }
