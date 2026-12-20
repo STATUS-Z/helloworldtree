@@ -25,7 +25,7 @@ pub fn lift(insn: &Instruction) -> Result<Vec<PcodeOp>, String> {
                 .map(|(o, _)| o.clone())
                 .ok_or("lift: Copy without an input")?;
             out.push(PcodeOp::Copy { dst, src });
-        } else if op.op_name.contains("IntAdd") {
+        } else if (op.op_name.contains("Int(Add)") || op.op_name.contains("IntAdd")) {
             let dst = op
                 .output
                 .as_ref()
@@ -34,7 +34,7 @@ pub fn lift(insn: &Instruction) -> Result<Vec<PcodeOp>, String> {
             let a = op.inputs.first().map(|(o, _)| o.clone()).unwrap_or_default();
             let b = op.inputs.get(1).map(|(o, _)| o.clone()).unwrap_or_default();
             out.push(PcodeOp::Add { dst, a, b });
-        } else if op.op_name.contains("IntSub") {
+        } else if (op.op_name.contains("Int(Sub)") || op.op_name.contains("IntSub")) {
             let dst = op
                 .output
                 .as_ref()
@@ -64,8 +64,11 @@ pub fn lift(insn: &Instruction) -> Result<Vec<PcodeOp>, String> {
                 src,
             });
         } else {
-            // Extension, truncation, and the rest are real operations the
-            // vocabulary does not yet name. Report rather than drop.
+            // Extension, carry, comparison, and the rest are real operations the
+            // vessel's vocabulary does not name. `Nop` marks their presence
+            // without mislabelling them as something they are not. The p-code
+            // itself is still evidence: the decoded op list carries the real
+            // names, and `decode_ops` is what a caller reads when it needs them.
             out.push(PcodeOp::Nop);
         }
     }

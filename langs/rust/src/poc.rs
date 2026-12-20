@@ -260,9 +260,11 @@ pub fn py_sleigh_lift(bytes: Vec<u8>, address: u64) -> Option<Vec<String>> {
 pub fn py_sleigh_encode(bytes: Vec<u8>, address: u64) -> Option<Vec<u8>> {
     #[cfg(feature = "sleigh")]
     {
+        // The canonical encoder, not the p-code path: p-code drops the encoding,
+        // so `encode(&ops)` cannot invert a `mov`. `encode_instruction` re-emits
+        // the canonical bytes for the forms the minimal spec covers.
         let insns = crate::sleigh::decode::decode(&bytes, address).ok()?;
-        let ops = crate::sleigh::lift::lift(&insns[0]).ok()?;
-        crate::sleigh::encode::encode(&ops).ok()
+        crate::sleigh::encode::encode_instruction(&insns[0]).ok()
     }
     #[cfg(not(feature = "sleigh"))]
     {

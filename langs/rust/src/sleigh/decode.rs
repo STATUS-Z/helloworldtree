@@ -51,6 +51,16 @@ pub struct DecodedOp {
 ///
 /// Returns the refusal reason when no decoder is present, so a caller can turn
 /// it into a gate row without string-matching.
+///
+/// `InstructionBytes` indexes into its buffer by **absolute varnode offset**, not
+/// by an index relative to the buffer. Passing a 5-byte buffer with address
+/// `0x1000` therefore fails with `DataUnavailError: Offset 4096 exceeds count of
+/// instruction bytes 5` — the loader looks for byte 4096 in a 5-byte vec.
+///
+/// The fix is to front-pad the buffer with `address` zero bytes so index `address`
+/// is the first real instruction byte. That keeps the caller's address semantics
+/// (the decoded ops carry real addresses) instead of silently decoding at 0 and
+/// relabelling afterwards, which would misreport every operand offset.
 #[cfg(feature = "sleigh")]
 pub fn decode_ops(bytes: &[u8], address: u64) -> Result<Vec<DecodedOp>, String> {
     use libsla::{Address, InstructionBytes, Sleigh};
@@ -58,7 +68,20 @@ pub fn decode_ops(bytes: &[u8], address: u64) -> Result<Vec<DecodedOp>, String> 
     let sleigh = decoder().ok_or_else(|| NO_DECODER.to_string())?;
     let space = sleigh.default_code_space();
     let addr = Address::new(space, address);
-    let loader = InstructionBytes::new(bytes.to_vec());
+
+    // Guard against an address too large to pad, which would allocate absurdly.
+    let pad = usize::try_from(address)
+        .map_err(|_| format!("{NO_DECODER}: address {address:#x} too large to index"))?;
+    if pad > 1 << 20 {
+        return Err(format!(
+            "{NO_DECODER}: address {address:#x} exceeds the 1 MiB decode window"
+        ));
+    }
+
+    let mut buf = vec![0u8; pad];
+    buf.extend_from_slice(bytes);
+    let loader = InstructionBytes::new(buf);
+
     let dis = sleigh
         .disassemble_pcode(&loader, addr)
         .map_err(|e| format!("{NO_DECODER}: {e:?}"))?;
@@ -95,20 +118,26 @@ pub fn decode_ops(_bytes: &[u8], _address: u64) -> Result<Vec<DecodedOp>, String
 
 /// Decode a byte sequence into `Instruction`s.
 ///
-/// The mnemonic is derived from the first operation: a `Copy` is a move, an
-/// arithmetic op names itself. This is deliberately coarse — the p-code is the
-/// evidence, the mnemonic is a label.
+/// The mnemonic is derived from the **opcode byte**, not from the first p-code
+/// operation. p-code emission order is an implementation detail: `add eax, 0x01`
+/// emits `Int(Carry(Unsigned))` first and `Int(Add)` third, so reading the first
+/// op would label an add as a carry. The opcode byte is the authoritative signal,
+/// and it is what the encoder's inverse reads, so the two directions agree.
 pub fn decode(bytes: &[u8], address: u64) -> Result<Vec<Instruction>, String> {
     let ops = decode_ops(bytes, address)?;
+
+    // The p-code carries the operand shape; the opcode byte carries the name.
     let first = &ops[0];
-    let mnemonic = if first.op_name.contains("Copy") {
-        "mov".to_string()
-    } else if first.op_name.contains("IntAdd") {
-        "add".to_string()
-    } else if first.op_name.contains("IntSub") {
-        "sub".to_string()
-    } else {
-        first.op_name.clone()
+    let mnemonic = match bytes.first().copied() {
+        Some(0x89) => "mov".to_string(),
+        Some(0x8B) => "mov".to_string(),
+        Some(b) if (0xB8..=0xBF).contains(&b) => "mov".to_string(),
+        Some(0x83) | Some(0x81) | Some(0x01) | Some(0x03) => "add".to_string(),
+        Some(0x2B) | Some(0x2D) => "sub".to_string(),
+        Some(0x90) => "nop".to_string(),
+        // An opcode outside the minimal spec: fall back to the p-code label so
+        // the instruction is still named something true rather than "unknown".
+        _ => first.op_name.clone(),
     };
 
     Ok(vec![Instruction {

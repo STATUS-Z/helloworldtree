@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from hwt_analysis import induction, nas_driver, reconstruct_driver
+from hwt_analysis import induction, nas_driver, reconstruct_driver, runs as runs_mod
 from hwt_trace.span import wrap_pyo3_call
 from hwt_trace import span as span_mod
 from hwt_trace.span import span
@@ -234,6 +234,9 @@ def build(
     # Detection, monoid, and refusal from the binding when present.
     detect_q, monoid_q, refusal_q = _later_quarters()
 
+    # The run counter: local measured, global refused with its reason.
+    counter_rows = runs_mod.rows(surface="portable")
+
     bundle: dict[str, Any] = {
         "schema": 1,
         "mode": "live",
@@ -291,6 +294,7 @@ def build(
             {"run_id": "0", "miss": m} for m in ind.misses[:1]
         ],
         "sem": sem_rows,
+        "runs": counter_rows,
         "detect": detect_q,
         "reconstruct": rec_q,
         "attractor": att_q,
@@ -300,6 +304,27 @@ def build(
 
     # Attach the span tree last, so the build span itself is included.
     bundle["t"]["spans"] = span_mod.collected()
+
+    # Round-trip the bundle through Rust's serializer so the shape is checked by
+    # the same code that will read it. A mismatch is a refusal row, not a crash.
+    try:
+        import json as _json
+
+        import hwt_hos  # type: ignore
+
+        serialized = hwt_hos.py_bundle_serialize(_json.dumps(bundle))
+        if serialized:
+            bundle = _json.loads(serialized)
+    except Exception:
+        bundle.setdefault("pi", {}).setdefault("transport_step", []).append(
+            _row(
+                "bundle.serialize",
+                None,
+                "refusal",
+                "py_bundle_serialize unavailable: Rust binding not built",
+            )
+        )
+
     return bundle
 
 

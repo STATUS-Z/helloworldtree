@@ -302,3 +302,53 @@ x,y\in\mathsf{Darkfini}\Rightarrow x\circ y\in\mathsf{Darkfini}
 \;\Rightarrow\;
 \exists\,\mathrm{source}:\;\mathrm{weight\_source}(n)\neq\bot
 ```
+
+## Canonical standalone forms
+
+The blocks above present the calculus as aligned derivations. These are the same
+statements in their canonical one-line form, which is what the manifest greps and
+what a reader can copy without editing.
+
+```latex
+\mathrm{rumor}(c)=1 \Rightarrow \mathrm{adm}(c)=0
+```
+
+```latex
+\mathrm{adm}(c)=\mathbf{1}\!\left[E(c)=4 \land R(\pi_c)=1\right]
+```
+
+```latex
+n_i=(\mathrm{id}_i,\mu_i,\pi_i,\omega_i,\tau_i)
+```
+
+```latex
+\forall n\in\mathcal{N}_t:\quad n\in\mathcal{N}_{t-1}\lor\mathrm{spawn}(n)
+```
+
+```latex
+L(a)\le\tau_2
+```
+
+```latex
+\mathrm{Loss}(x)=\begin{cases}\bot,&L(x)>\tau_2\\0,&\text{otherwise}\end{cases}
+```
+
+```latex
+\mathrm{Retry}(x)=0\quad\text{for every }x\text{ past }\tau_2
+```
+
+```latex
+F(a)=(1-E_{\mathrm{log}}(a))+\lambda\left[1-\frac{L(a)}{\tau_2}\right]_{+}
+```
+
+```latex
+a^{\star}=\arg\max_{a\in\mathcal{A}}F(a)
+```
+
+```latex
+\mathrm{reach}_t=\mathbf{1}\!\left[\lambda_{\min}(\mathcal{T}_t)\ge\varepsilon\rho(\mathcal{T}_t)\right]
+```
+
+```latex
+\mathcal{L}=(\mathcal{L}_{\mathrm{coh}},\mathcal{L}_{\mathrm{class}})
+```
