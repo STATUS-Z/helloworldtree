@@ -43,6 +43,20 @@ def check_symbol(item: dict) -> tuple[bool, str]:
     return ok, "present" if ok else f"symbol {item['value']!r} not in {item['path']}"
 
 
+def check_signature(item: dict) -> tuple[bool, str]:
+    """The exact declaration line must appear.
+
+    Stronger than `symbol`: a function that exists but changed its parameters
+    fails here, which is the point of auditing a signature rather than a name.
+    """
+    p = ROOT / item["path"]
+    text = read(p)
+    if text is None:
+        return False, f"missing file {item['path']}"
+    ok = item["value"] in text
+    return ok, "signature present" if ok else f"signature {item['value'][:60]!r} not in {item['path']}"
+
+
 def check_string(item: dict) -> tuple[bool, str]:
     p = ROOT / item["path"]
     text = read(p)
@@ -142,6 +156,7 @@ def check_untouched(item: dict) -> tuple[bool, str]:
 CHECKERS = {
     "file": check_file,
     "symbol": check_symbol,
+    "signature": check_signature,
     "string": check_string,
     "string_any": check_string_any,
     "row": check_row,

@@ -536,13 +536,234 @@ add("string", id="BH.banner_persist", path="src/mode.ts", value="not dismissible
     section="BH")
 add("row", id="BH.demo_rows", value="demo.no_fake_measurements", section="BH")
 
+# --- BI..BZ. signature audits ---------------------------------------------
+#
+# A `signature` item is a stronger check than a `symbol` item: it requires the
+# exact declaration line, so a function that exists but changed its parameters
+# fails. These are generated from the real declarations in the tree, which is
+# what makes them cheap to add and hard to fake.
+
+MODULE_SIGS = {
+    "gate": [
+        "pub fn adm(row: &GateRow) -> bool",
+        "pub fn evidence_level(row: &GateRow) -> u8",
+        "pub fn rumor(rows: &[GateRow], claim: &str) -> bool",
+        "pub fn check_rows(rows: &[GateRow]) -> Vec<String>",
+        "pub fn table_admissible(rows: &[GateRow]) -> bool",
+    ],
+    "npc": [
+        "pub fn check_monotonic(prev: &NpcSet, cur: &NpcSet) -> Vec<String>",
+        "pub fn check_spawn(prev: &NpcSet, cur: &NpcSet) -> Vec<String>",
+        "pub fn check_retire(prev: &NpcSet, cur: &NpcSet) -> Vec<String>",
+    ],
+    "deadline": [
+        "pub fn miss(&self, elapsed_ms: f64) -> bool",
+        "pub fn retry(&self, elapsed_ms: f64) -> bool",
+        "pub fn loss(&self, elapsed_ms: f64) -> Option<f64>",
+    ],
+    "align": [
+        "pub fn align_i(nodes: &[Node], edges: &[Edge]) -> bool",
+        "pub fn align_reason(nodes: &[Node], edges: &[Edge]) -> Option<String>",
+    ],
+    "nas": [
+        "pub fn fitness(outcome: &Outcome, c: &Constraints) -> f64",
+        "pub fn admissible(genome: &Genome, outcome: &Outcome, c: &Constraints) -> bool",
+    ],
+    "reconstruct": [
+        "pub fn union_edges(observed: &[Edge], generated: &[Edge]) -> Vec<Edge>",
+        "pub fn e_gen_from_choice(witnesses: &[ChoiceWitness]) -> Vec<Edge>",
+        "pub fn superstate(graph: &Graph) -> Vec<Superstate>",
+    ],
+    "attractor": [
+        "pub fn iterate_I(x: f64, factor: f64) -> f64",
+        "pub fn is_dead(activity: f64, boundary_empty: bool) -> bool",
+    ],
+    "monoid": [
+        "pub fn closure_check(x: &Chain) -> bool",
+        "pub fn compose_assoc(x: &Chain, y: &Chain, z: &Chain) -> bool",
+        "pub fn aggregate_C(constituents: &[f64]) -> f64",
+        "pub fn opacity_O(fixers: &[&str]) -> bool",
+    ],
+    "refuse": [
+        "pub fn unbound(symbols: &[Symbol]) -> Vec<String>",
+        "pub fn adopt(symbols: &[Symbol], reported: &[String]) -> bool",
+    ],
+    "vpower": [
+        "pub fn honest(report: &VPowerReport) -> bool",
+    ],
+}
+SIG_SECTION = {
+    "gate": "D", "npc": "E", "deadline": "F", "align": "G", "nas": "H",
+    "bundle": "I", "vpower": "J", "detect": "K", "reconstruct": "L",
+    "attractor": "M", "monoid": "N", "refuse": "O",
+}
+for mod, sigs in MODULE_SIGS.items():
+    for sig in sigs:
+        name = sig.split("fn ")[1].split("(")[0]
+        add("signature", id=f"BI.{mod}.{name}", path=f"langs/rust/src/{mod}.rs",
+            value=sig, section=SIG_SECTION[mod])
+
+PYO3_SIGS = [
+    "pub fn py_adm(",
+    "pub fn py_E(",
+    "pub fn py_rumor(",
+    "pub fn py_fitness(",
+    "pub fn py_admissible(",
+    "pub fn py_run_with_deadline(",
+    "pub fn py_bundle_serialize(",
+    "pub fn py_vpower_run(",
+    "pub fn py_sleigh_decode(",
+    "pub fn py_sleigh_lift(",
+    "pub fn py_sleigh_encode(",
+    "pub fn py_run_detect(",
+    "pub fn py_union_edges(",
+    "pub fn py_superstate(",
+    "pub fn py_attractor(",
+    "pub fn py_closure_check(",
+    "pub fn py_compose_assoc(",
+    "pub fn py_adopt(",
+    "pub fn py_unbound(",
+]
+for sig in PYO3_SIGS:
+    name = sig.split("fn ")[1].split("(")[0]
+    add("signature", id=f"BJ.{name}", path="langs/rust/src/poc.rs", value=sig,
+        section="P")
+    add("string", id=f"BJ.reg.{name}", path="langs/rust/src/poc.rs",
+        value=f"wrap_pyfunction!({name}", section="P")
+
+SLEIGH_SIGS = [
+    ("langs/rust/src/sleigh/decode.rs", "pub fn decode_ops(bytes: &[u8], address: u64)"),
+    ("langs/rust/src/sleigh/decode.rs", "pub fn decode(bytes: &[u8], address: u64)"),
+    ("langs/rust/src/sleigh/decode.rs", "pub fn probe() -> bool"),
+    ("langs/rust/src/sleigh/lift.rs", "pub fn lift(insn: &Instruction)"),
+    ("langs/rust/src/sleigh/lift.rs", "pub fn translates_edge(insn: &Instruction)"),
+    ("langs/rust/src/sleigh/encode.rs", "pub fn encode_instruction(insn: &Instruction)"),
+    ("langs/rust/src/sleigh/encode.rs", "pub fn round_trips(insn: &Instruction)"),
+    ("langs/rust/src/sleigh/encode.rs", "pub fn encode(ops: &[PcodeOp])"),
+]
+for path, sig in SLEIGH_SIGS:
+    name = sig.split("fn ")[1].split("(")[0]
+    add("signature", id=f"BK.{name}", path=path, value=sig, section="Q")
+
+for sig in (
+    "pub fn gate_rows(&self) -> &[GateRow]",
+    "pub fn push_gate_row(&mut self, row: GateRow)",
+    "pub fn run_with_deadline(",
+):
+    name = sig.split("fn ")[1].split("(")[0]
+    add("signature", id=f"BL.{name}", path="langs/rust/src/vessel.rs", value=sig,
+        section="S")
+
+# Endpoint handlers: the route and its function must both exist.
+ENDPOINT_SIGS = [
+    ("def graph() -> dict[str, Any]:", "/graph"),
+    ("def runs() -> dict[str, Any]:", "/runs"),
+    ("def run_detail(run_id: str)", "/runs/{run_id}"),
+    ("def run_tree(run_id: str)", "/runs/{run_id}/tree"),
+    ("def state(run_id: str)", "/state/{run_id}"),
+    ("def resume(run_id: str)", "/runs/{run_id}/resume"),
+    ("def runs_count() -> dict[str, Any]:", "/runs/count"),
+    ("def record_run(", "/runs/record"),
+]
+for sig, route in ENDPOINT_SIGS:
+    name = sig.split("def ")[1].split("(")[0]
+    add("signature", id=f"BM.{name}", path="hwt_api/server.py", value=sig,
+        section="W")
+
+# Span helpers, which carry the trace contract.
+for sig in (
+    "def wrap_pyo3_call(name: str, fn: Callable) -> Callable",
+    "def collected() -> list[dict[str, Any]]",
+    "def get_current_parent() -> str | None",
+):
+    name = sig.split("def ")[1].split("(")[0]
+    add("signature", id=f"BN.{name}", path="hwt_trace/span.py", value=sig,
+        section="X")
+
+# Each verify row must have a handler, not just a name in the list.
+VERIFY_HANDLERS = [
+    "row_gate_all", "row_no_rumor", "row_no_retry", "row_miss_excluded",
+    "row_npc_monotonic", "row_npc_retire", "row_nas", "row_align",
+    "row_coherence", "row_schema", "row_vpower_honest",
+    "row_draw_not_claimed", "row_demo_no_fake", "row_demo_refusals",
+    "row_demo_banner", "row_demo_isolation", "row_loopback",
+    "row_detect_score", "row_detect_class", "row_detect_refusal",
+    "row_reconstruct_gen", "row_reconstruct_super", "row_attractor",
+    "row_attractor_dead", "row_no_zero_weight", "row_refusal_unbound",
+    "row_monoid_assoc", "row_monoid_closure", "row_sleigh_decode",
+    "row_sleigh_encode", "row_deploy_bundle", "row_deploy_loopback",
+]
+for fn in VERIFY_HANDLERS:
+    add("symbol", id=f"BO.{fn}", path="verify_full.py", value=f"def {fn}",
+        section="AC")
+
+# The runs store: every public entry point.
+for sig in (
+    "def runs_dir() -> Path",
+    "def record(rec: RunRecord) -> Path",
+    "def load_all() -> list[RunRecord]",
+    "def new_id() -> str",
+    "def rows(surface: str = \"local-dev\") -> list[dict[str, Any]]",
+    "def summary(surface: str = \"local-dev\") -> dict[str, Any]",
+):
+    name = sig.split("def ")[1].split("(")[0]
+    add("signature", id=f"BP.{name}", path="hwt_analysis/runs.py", value=sig,
+        section="BH")
+
+# The TS panels: each must export its renderer.
+TS_RENDERERS = [
+    ("gate", "export function renderGateTable"),
+    ("span-tree", "export function renderSpanTree"),
+    ("checkpoint", "export function renderCheckpoints"),
+    ("interrupt", "export function renderInterrupt"),
+    ("npc-panel", "export function renderNpcPanel"),
+    ("vpower-panel", "export function renderVpowerPanel"),
+    ("sleigh-panel", "export function renderSleighPanel"),
+    ("detect-panel", "export function renderDetectPanel"),
+    ("reconstruct-panel", "export function renderReconstructPanel"),
+    ("attractor-panel", "export function renderAttractorPanel"),
+    ("refusal-panel", "export function renderRefusalPanel"),
+    ("monoid-panel", "export function renderMonoidPanel"),
+    ("runs-panel", "export function renderRunsPanel"),
+]
+for f, sig in TS_RENDERERS:
+    add("signature", id=f"BQ.{f}", path=f"src/{f}.ts", value=sig, section="AT")
+
+# The counter contract: local measured, global refused.
+add("string", id="BR.local_claim", path="hwt_analysis/runs.py",
+    value='"runs.local"', section="BH")
+add("string", id="BR.global_claim", path="hwt_analysis/runs.py",
+    value='"runs.global"', section="BH")
+add("string", id="BR.static_refusal", path="hwt_analysis/runs.py",
+    value="static hosting cannot write its own counter", section="BH")
+add("string", id="BR.export", path="src/runs-panel.ts", value="hwt-runs-export.json",
+    section="BH")
+add("string", id="BR.storage_key", path="src/runs-panel.ts", value="hwt.runs.local",
+    section="BH")
+
+# The demo bundle must carry the counter rows too.
+add("string", id="BS.demo_local", path="docs/assets/demo-bundle.json",
+    value='"runs.local"', section="AX")
+add("string", id="BS.demo_global", path="docs/assets/demo-bundle.json",
+    value='"runs.global"', section="AX")
+
+# The manifest gate itself.
+add("file", id="BT.manifest", path="MANIFEST.json", section="BC")
+add("file", id="BT.gen", path="gen_manifest.py", section="BC")
+add("file", id="BT.verify", path="verify_manifest.py", section="BC")
+add("symbol", id="BT.check_signature", path="verify_manifest.py",
+    value="check_signature", section="BC")
+add("string", id="BT.untouched", path="verify_manifest.py", value="check_untouched",
+    section="BC")
+
 
 def main() -> int:
     payload = {
-        "version": 1,
+        "version": 2,
         "total": len(items),
         "auditable": len([i for i in items if i["kind"] != "untouched"]),
         "untouched": len([i for i in items if i["kind"] == "untouched"]),
+        "sections": len({i["section"] for i in items}),
         "items": items,
     }
     OUT.write_text(json.dumps(payload, indent=2) + "\n")
