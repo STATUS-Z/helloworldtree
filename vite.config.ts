@@ -22,7 +22,12 @@ const config: UserConfig = {
     // demo bundle — the three things the Pages mirror exists to ship. The build
     // writes over index.html and assets/ and leaves everything else alone.
     emptyOutDir: false,
-    target: "es2022",
+    // `es2019` rather than `es2022`: the newer target emits class fields,
+    // top-level await, and `??=` that older engines cannot parse, and this page
+    // must render on any browser a reader arrives with. The cost is a few
+    // kilobytes of downlevel helpers; the benefit is that a 2020 browser does
+    // not show a blank canvas.
+    target: "es2019",
     assetsInlineLimit: 2048,
     chunkSizeWarningLimit: 2600,
   },

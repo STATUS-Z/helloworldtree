@@ -53,14 +53,19 @@ export const PRESET_REMOTES = [
     url: "https://github.com/STATUS-Z/helloworldtree",
   },
   {
-    id: "archetypal",
-    label: "ARCHETYPAL",
-    url: "https://github.com/STATUS-Z/archetypal",
+    id: "omarchy-fit",
+    label: "omarchy-fit",
+    url: "https://github.com/STATUS-Z/omarchy-fit-delta",
   },
   {
-    id: "status-z",
-    label: "STATUS-Z",
-    url: "https://github.com/STATUS-Z/STATUS-Z",
+    id: "darkfiniyn",
+    label: "darkfiniyn",
+    url: "https://github.com/STATUS-Z/darkfiniyn",
+  },
+  {
+    id: "rea",
+    label: "REA",
+    url: "https://github.com/morluto/rea",
   },
 ] as const;
 

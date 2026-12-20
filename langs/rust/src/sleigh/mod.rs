@@ -12,6 +12,7 @@ pub mod decode;
 pub mod encode;
 pub mod lift;
 pub mod pcode;
+pub mod twin;
 
 use crate::gate::GateRow;
 

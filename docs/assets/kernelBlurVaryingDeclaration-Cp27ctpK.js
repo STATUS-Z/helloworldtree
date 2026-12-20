@@ -1,0 +1,1 @@
+import{k as e}from"./index-B7oNjKYK.js";var t=`kernelBlurVaryingDeclaration`,n=`varying vec2 sampleCoord{X};`;e.IncludesShadersStore[t]||(e.IncludesShadersStore[t]=n);

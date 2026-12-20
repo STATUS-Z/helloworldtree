@@ -756,6 +756,95 @@ add("symbol", id="BT.check_signature", path="verify_manifest.py",
 add("string", id="BT.untouched", path="verify_manifest.py", value="check_untouched",
     section="BC")
 
+# --- CA. the twin channel -------------------------------------------------
+#
+# The decoder and encoder as one object. These items prove the pair exists, is
+# registered, and is exposed to the web build.
+add("file", id="CA.twin", path="langs/rust/src/sleigh/twin.rs", section="CA")
+for sym in ("pub fn decode", "pub fn encode", "pub fn round_trip",
+            "pub fn round_trip_reverse", "pub fn forms", "pub struct Instruction",
+            "pub enum Form", "pub const REGISTERS", "TWIN_NO_PARSE",
+            "TWIN_NO_ENCODE"):
+    add("symbol", id=f"CA.{sym.split()[-1]}", path="langs/rust/src/sleigh/twin.rs",
+        value=sym.replace("pub fn ", "").replace("pub const ", "").replace("pub struct ", "").replace("pub enum ", ""),
+        section="CA")
+
+for sig in (
+    "pub fn decode(bytes: &[u8], address: u64) -> Result<Instruction, String>",
+    "pub fn encode(insn: &Instruction) -> Result<Vec<u8>, String>",
+    "pub fn round_trip(bytes: &[u8], address: u64) -> Result<Instruction, String>",
+    "pub fn round_trip_reverse(insn: &Instruction) -> Result<Instruction, String>",
+):
+    name = sig.split("fn ")[1].split("(")[0]
+    add("signature", id=f"CA.sig.{name}", path="langs/rust/src/sleigh/twin.rs",
+        value=sig, section="CA")
+
+add("string", id="CA.registered", path="langs/rust/src/sleigh/mod.rs",
+    value="pub mod twin;", section="CA")
+
+for fn in ("py_twin_decode", "py_twin_encode", "py_twin_round_trip", "py_twin_forms"):
+    add("symbol", id=f"CA.{fn}", path="langs/rust/src/poc.rs", value=fn, section="CA")
+    add("string", id=f"CA.reg.{fn}", path="langs/rust/src/poc.rs",
+        value=f"wrap_pyfunction!({fn}", section="CA")
+
+# The web surface for the channel.
+add("file", id="CA.panel", path="src/twin-panel.ts", section="CA")
+add("signature", id="CA.render", path="src/twin-panel.ts",
+    value="export function renderTwinPanel", section="CA")
+add("symbol", id="CA.wired", path="src/main.ts", value="renderTwinPanel", section="CA")
+add("string", id="CA.demo", path="public/assets/demo-bundle.json",
+    value='"twin"', section="CA")
+
+# --- CB. browser compatibility -------------------------------------------
+#
+# The page must render on any browser. These items pin the build target, the
+# harness that proves it, and the marker it reads.
+add("file", id="CB.harness", path="browser_check.py", section="CB")
+add("string", id="CB.target", path="vite.config.ts", value='target: "es2019"',
+    section="CB")
+add("string", id="CB.base", path="browser_check.py", value="BASE_NAME", section="CB")
+add("string", id="CB.symlink", path="browser_check.py", value="symlink_to",
+    section="CB")
+add("string", id="CB.marker_load", path="src/main.ts", value="dataset.bundleLoad",
+    section="CB")
+add("string", id="CB.marker_panels", path="src/main.ts", value="dataset.panels",
+    section="CB")
+add("string", id="CB.base_url", path="src/mode.ts", value="BASE_URL", section="CB")
+for needle in ("panels mounted", "bundle loaded", "run counter rendered",
+               "demo banner rendered", "no console errors"):
+    add("string", id=f"CB.check.{needle.replace(' ', '_')}", path="browser_check.py",
+        value=needle, section="CB")
+
+# --- CC. live presets ----------------------------------------------------
+for repo in ("STATUS-Z/helloworldtree", "STATUS-Z/omarchy-fit-delta",
+             "STATUS-Z/darkfiniyn", "morluto/rea"):
+    add("string", id=f"CC.{repo.replace('/', '.')}", path="src/remote-feed.ts",
+        value=repo, section="CC")
+    add("string", id=f"CC.btn.{repo.replace('/', '.')}", path="index.html",
+        value=repo, section="CC")
+
+# --- CD. the counter as training data ------------------------------------
+add("string", id="CD.export", path="hwt_analysis/runs.py", value="runs-export.json",
+    section="CD")
+add("string", id="CD.hosted", path="hwt_analysis/runs.py", value="hosted_runs",
+    section="CD")
+add("string", id="CD.merged", path="hwt_analysis/runs.py", value="runs.global.source",
+    section="CD")
+add("string", id="CD.manual", path="hwt_analysis/runs.py", value="manual export",
+    section="CD")
+add("string", id="CD.panel_export", path="src/runs-panel.ts",
+    value="hwt-runs-export.json", section="CD")
+add("symbol", id="CD.summary", path="hwt_analysis/runs.py", value="def summary",
+    section="CD")
+add("endpoint", id="CD.count", value="/runs/count", section="CD")
+add("endpoint", id="CD.record", value="/runs/record", section="CD")
+
+# --- CE. release ---------------------------------------------------------
+add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.0\"",
+    section="CE")
+add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
+
 
 def main() -> int:
     payload = {

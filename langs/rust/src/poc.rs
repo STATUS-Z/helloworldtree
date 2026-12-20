@@ -329,6 +329,7 @@ pub fn hwt_hos(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("constants", d)?;
     let _ = PyList::empty(m.py());
     register_later(m)?;
+    register_twin(m)?;
     Ok(())
 }
 
@@ -541,4 +542,117 @@ pub fn py_run_with_deadline(
 
         d.into_any().unbind()
     })
+}
+
+// ---------------------------------------------------------------------------
+// The twin channel.
+//
+// These are separate from the `libsla` path on purpose: the twin is closed over
+// its own grammar, so a caller that wants a provable inverse uses these, and a
+// caller that wants a wider decoder uses `py_sleigh_*`.
+// ---------------------------------------------------------------------------
+
+/// Decode with the twin. Returns a dict describing the instruction.
+#[pyfunction]
+pub fn py_twin_decode(bytes: Vec<u8>, address: u64) -> PyObject {
+    Python::with_gil(|py| {
+        let d = PyDict::new(py);
+        match crate::sleigh::twin::decode(&bytes, address) {
+            Ok(i) => {
+                let _ = d.set_item("ok", true);
+                let _ = d.set_item("form", format!("{:?}", i.form));
+                let _ = d.set_item("length", i.length);
+                let _ = d.set_item("mnemonic", i.mnemonic());
+                let _ = d.set_item("operands", i.operands());
+                let _ = d.set_item("disassembly", i.disassembly());
+                let _ = d.set_item("dst", i.dst_name());
+            }
+            Err(e) => {
+                let _ = d.set_item("ok", false);
+                let _ = d.set_item("reason", e);
+            }
+        }
+        d.into_any().unbind()
+    })
+}
+
+/// Encode with the twin. Takes the fields `py_twin_decode` returns.
+#[pyfunction]
+#[pyo3(signature = (form, dst, src_or_imm=0, length=0, address=0))]
+pub fn py_twin_encode(
+    form: &str,
+    dst: &str,
+    src_or_imm: u32,
+    length: u8,
+    address: u64,
+) -> Option<Vec<u8>> {
+    use crate::sleigh::twin::{Form, Instruction, REGISTERS};
+
+    let f = match form {
+        "MovImm" => Form::MovImm,
+        "MovReg" => Form::MovReg,
+        "AddImm8" => Form::AddImm8,
+        _ => return None,
+    };
+    let dst_idx = REGISTERS.iter().position(|r| *r == dst)? as u8;
+
+    // The length is derived from the form when the caller does not supply one,
+    // so the common path cannot disagree with itself.
+    let len = if length == 0 {
+        match f {
+            Form::MovImm => 5,
+            Form::MovReg => 2,
+            Form::AddImm8 => 3,
+        }
+    } else {
+        length
+    };
+
+    let insn = Instruction {
+        form: f,
+        address,
+        length: len,
+        dst: dst_idx,
+        src_or_imm,
+    };
+    crate::sleigh::twin::encode(&insn).ok()
+}
+
+/// The channel check: `encode(decode(b)) == b`. Returns the disassembly on
+/// success so a caller gets both the proof and the reading.
+#[pyfunction]
+pub fn py_twin_round_trip(bytes: Vec<u8>, address: u64) -> PyObject {
+    Python::with_gil(|py| {
+        let d = PyDict::new(py);
+        match crate::sleigh::twin::round_trip(&bytes, address) {
+            Ok(i) => {
+                let _ = d.set_item("ok", true);
+                let _ = d.set_item("disassembly", i.disassembly());
+                let _ = d.set_item("bytes", bytes);
+            }
+            Err(e) => {
+                let _ = d.set_item("ok", false);
+                let _ = d.set_item("reason", e);
+            }
+        }
+        d.into_any().unbind()
+    })
+}
+
+/// The twin's domain, as `(name, example bytes)` pairs.
+#[pyfunction]
+pub fn py_twin_forms() -> Vec<(String, Vec<u8>)> {
+    crate::sleigh::twin::forms()
+        .iter()
+        .map(|(n, b)| (n.to_string(), b.to_vec()))
+        .collect()
+}
+
+/// Register the twin surface.
+pub fn register_twin(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(py_twin_decode, m)?)?;
+    m.add_function(wrap_pyfunction!(py_twin_encode, m)?)?;
+    m.add_function(wrap_pyfunction!(py_twin_round_trip, m)?)?;
+    m.add_function(wrap_pyfunction!(py_twin_forms, m)?)?;
+    Ok(())
 }

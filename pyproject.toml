@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hwt"
-version = "0.2.0"
+version = "1.0.0"
 description = "Hello World Tree — the enforced vessel: gate, bundle, NPC, deadline, NAS, SLEIGH, dev server"
 requires-python = ">=3.11"
 dependencies = [

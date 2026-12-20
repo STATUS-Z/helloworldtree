@@ -538,5 +538,44 @@
       "evidence": "refusal",
       "reason": "runs.global: static hosting cannot write its own counter; no writable endpoint exists on GitHub Pages"
     }
-  ]
+  ],
+  "twin": {
+    "forms": [
+      {
+        "name": "mov r32, imm32",
+        "bytes": "B842000000",
+        "evidence": "demo"
+      },
+      {
+        "name": "mov r/m32, r32",
+        "bytes": "89D8",
+        "evidence": "demo"
+      },
+      {
+        "name": "add r/m32, imm8",
+        "bytes": "83C001",
+        "evidence": "demo"
+      }
+    ],
+    "rows": [
+      {
+        "claim": "twin.channel",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "twin.decode",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      },
+      {
+        "claim": "twin.encode",
+        "value": 1,
+        "evidence": "demo",
+        "reason": null
+      }
+    ]
+  }
 }
