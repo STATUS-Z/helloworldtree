@@ -76,26 +76,8 @@ def runs() -> dict[str, Any]:
     }
 
 
-@app.get("/runs/{run_id}")
-def run_detail(run_id: str) -> dict[str, Any]:
-    """One checkpoint."""
-    b = _bundle()
-    for cp in b.get("checkpoints", []):
-        if str(cp.get("id")) == run_id:
-            return cp
-    raise HTTPException(status_code=404, detail=f"no checkpoint {run_id}")
-
-
-@app.get("/runs/{run_id}/tree")
-def run_tree(run_id: str) -> dict[str, Any]:
-    """The span tree for one run."""
-    b = _bundle()
-    spans = b.get("t", {}).get("spans", [])
-    if not spans:
-        return {"run_id": run_id, "spans": []}
-    return {"run_id": run_id, "spans": spans}
-
-
+# Literal routes are declared before parameterised ones: FastAPI matches in
+# declaration order, so /runs/{run_id} would otherwise shadow /runs/count.
 @app.get("/runs/count")
 def runs_count() -> dict[str, Any]:
     """The two counter rows: local measured, global refused.
@@ -134,6 +116,26 @@ def record_run(payload: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     path = runs_mod.record(rec)
     return {"ok": True, "id": rec.id, "path": str(path)}
+
+
+@app.get("/runs/{run_id}")
+def run_detail(run_id: str) -> dict[str, Any]:
+    """One checkpoint."""
+    b = _bundle()
+    for cp in b.get("checkpoints", []):
+        if str(cp.get("id")) == run_id:
+            return cp
+    raise HTTPException(status_code=404, detail=f"no checkpoint {run_id}")
+
+
+@app.get("/runs/{run_id}/tree")
+def run_tree(run_id: str) -> dict[str, Any]:
+    """The span tree for one run."""
+    b = _bundle()
+    spans = b.get("t", {}).get("spans", [])
+    if not spans:
+        return {"run_id": run_id, "spans": []}
+    return {"run_id": run_id, "spans": spans}
 
 
 @app.get("/state/{run_id}")

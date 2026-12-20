@@ -180,6 +180,27 @@ pub struct Bundle {
     pub attractor: AttractorQuarter,
     pub refusal: RefusalQuarter,
     pub monoid: MonoidQuarter,
+    /// The Sem layer's rows: decode and encode, measured or refused.
+    #[serde(default)]
+    pub sem: Vec<GateRow>,
+    /// The run counter: `runs.local` measured, `runs.global` refused.
+    #[serde(default)]
+    pub runs: Vec<GateRow>,
+    /// Checkpoint positions for the timeline.
+    #[serde(default)]
+    pub checkpoints: Vec<serde_json::Value>,
+    /// Deadline-miss interrupts.
+    #[serde(default)]
+    pub interrupts: Vec<serde_json::Value>,
+    /// The persistent banner, when the bundle is a demo.
+    #[serde(default)]
+    pub banner: Option<String>,
+    /// Which surface produced the bundle.
+    #[serde(default)]
+    pub vessel: Option<String>,
+    /// When it was generated.
+    #[serde(default)]
+    pub generated_at: Option<String>,
 }
 
 /// The serializable form of `NpcSet`.
@@ -265,6 +286,8 @@ impl Bundle {
         rows.extend(&self.monoid.assoc_ok);
         rows.extend(&self.monoid.c_aggregate);
         rows.extend(&self.monoid.o_opacity);
+        rows.extend(&self.sem);
+        rows.extend(&self.runs);
         rows
     }
 
