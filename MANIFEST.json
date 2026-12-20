@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "total": 584,
-  "auditable": 569,
+  "total": 643,
+  "auditable": 628,
   "untouched": 15,
-  "sections": 59,
+  "sections": 64,
   "items": [
     {
       "n": 1,
@@ -4560,6 +4560,472 @@
       "path": "verify_manifest.py",
       "value": "check_untouched",
       "section": "BC"
+    },
+    {
+      "n": 585,
+      "kind": "file",
+      "id": "CA.twin",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "section": "CA"
+    },
+    {
+      "n": 586,
+      "kind": "symbol",
+      "id": "CA.decode",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "decode",
+      "section": "CA"
+    },
+    {
+      "n": 587,
+      "kind": "symbol",
+      "id": "CA.encode",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "encode",
+      "section": "CA"
+    },
+    {
+      "n": 588,
+      "kind": "symbol",
+      "id": "CA.round_trip",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "round_trip",
+      "section": "CA"
+    },
+    {
+      "n": 589,
+      "kind": "symbol",
+      "id": "CA.round_trip_reverse",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "round_trip_reverse",
+      "section": "CA"
+    },
+    {
+      "n": 590,
+      "kind": "symbol",
+      "id": "CA.forms",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "forms",
+      "section": "CA"
+    },
+    {
+      "n": 591,
+      "kind": "symbol",
+      "id": "CA.Instruction",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "Instruction",
+      "section": "CA"
+    },
+    {
+      "n": 592,
+      "kind": "symbol",
+      "id": "CA.Form",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "Form",
+      "section": "CA"
+    },
+    {
+      "n": 593,
+      "kind": "symbol",
+      "id": "CA.REGISTERS",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "REGISTERS",
+      "section": "CA"
+    },
+    {
+      "n": 594,
+      "kind": "symbol",
+      "id": "CA.TWIN_NO_PARSE",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "TWIN_NO_PARSE",
+      "section": "CA"
+    },
+    {
+      "n": 595,
+      "kind": "symbol",
+      "id": "CA.TWIN_NO_ENCODE",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "TWIN_NO_ENCODE",
+      "section": "CA"
+    },
+    {
+      "n": 596,
+      "kind": "signature",
+      "id": "CA.sig.decode",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "pub fn decode(bytes: &[u8], address: u64) -> Result<Instruction, String>",
+      "section": "CA"
+    },
+    {
+      "n": 597,
+      "kind": "signature",
+      "id": "CA.sig.encode",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "pub fn encode(insn: &Instruction) -> Result<Vec<u8>, String>",
+      "section": "CA"
+    },
+    {
+      "n": 598,
+      "kind": "signature",
+      "id": "CA.sig.round_trip",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "pub fn round_trip(bytes: &[u8], address: u64) -> Result<Instruction, String>",
+      "section": "CA"
+    },
+    {
+      "n": 599,
+      "kind": "signature",
+      "id": "CA.sig.round_trip_reverse",
+      "path": "langs/rust/src/sleigh/twin.rs",
+      "value": "pub fn round_trip_reverse(insn: &Instruction) -> Result<Instruction, String>",
+      "section": "CA"
+    },
+    {
+      "n": 600,
+      "kind": "string",
+      "id": "CA.registered",
+      "path": "langs/rust/src/sleigh/mod.rs",
+      "value": "pub mod twin;",
+      "section": "CA"
+    },
+    {
+      "n": 601,
+      "kind": "symbol",
+      "id": "CA.py_twin_decode",
+      "path": "langs/rust/src/poc.rs",
+      "value": "py_twin_decode",
+      "section": "CA"
+    },
+    {
+      "n": 602,
+      "kind": "string",
+      "id": "CA.reg.py_twin_decode",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_twin_decode",
+      "section": "CA"
+    },
+    {
+      "n": 603,
+      "kind": "symbol",
+      "id": "CA.py_twin_encode",
+      "path": "langs/rust/src/poc.rs",
+      "value": "py_twin_encode",
+      "section": "CA"
+    },
+    {
+      "n": 604,
+      "kind": "string",
+      "id": "CA.reg.py_twin_encode",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_twin_encode",
+      "section": "CA"
+    },
+    {
+      "n": 605,
+      "kind": "symbol",
+      "id": "CA.py_twin_round_trip",
+      "path": "langs/rust/src/poc.rs",
+      "value": "py_twin_round_trip",
+      "section": "CA"
+    },
+    {
+      "n": 606,
+      "kind": "string",
+      "id": "CA.reg.py_twin_round_trip",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_twin_round_trip",
+      "section": "CA"
+    },
+    {
+      "n": 607,
+      "kind": "symbol",
+      "id": "CA.py_twin_forms",
+      "path": "langs/rust/src/poc.rs",
+      "value": "py_twin_forms",
+      "section": "CA"
+    },
+    {
+      "n": 608,
+      "kind": "string",
+      "id": "CA.reg.py_twin_forms",
+      "path": "langs/rust/src/poc.rs",
+      "value": "wrap_pyfunction!(py_twin_forms",
+      "section": "CA"
+    },
+    {
+      "n": 609,
+      "kind": "file",
+      "id": "CA.panel",
+      "path": "src/twin-panel.ts",
+      "section": "CA"
+    },
+    {
+      "n": 610,
+      "kind": "signature",
+      "id": "CA.render",
+      "path": "src/twin-panel.ts",
+      "value": "export function renderTwinPanel",
+      "section": "CA"
+    },
+    {
+      "n": 611,
+      "kind": "symbol",
+      "id": "CA.wired",
+      "path": "src/main.ts",
+      "value": "renderTwinPanel",
+      "section": "CA"
+    },
+    {
+      "n": 612,
+      "kind": "string",
+      "id": "CA.demo",
+      "path": "public/assets/demo-bundle.json",
+      "value": "\"twin\"",
+      "section": "CA"
+    },
+    {
+      "n": 613,
+      "kind": "file",
+      "id": "CB.harness",
+      "path": "browser_check.py",
+      "section": "CB"
+    },
+    {
+      "n": 614,
+      "kind": "string",
+      "id": "CB.target",
+      "path": "vite.config.ts",
+      "value": "target: \"es2019\"",
+      "section": "CB"
+    },
+    {
+      "n": 615,
+      "kind": "string",
+      "id": "CB.base",
+      "path": "browser_check.py",
+      "value": "BASE_NAME",
+      "section": "CB"
+    },
+    {
+      "n": 616,
+      "kind": "string",
+      "id": "CB.symlink",
+      "path": "browser_check.py",
+      "value": "symlink_to",
+      "section": "CB"
+    },
+    {
+      "n": 617,
+      "kind": "string",
+      "id": "CB.marker_load",
+      "path": "src/main.ts",
+      "value": "dataset.bundleLoad",
+      "section": "CB"
+    },
+    {
+      "n": 618,
+      "kind": "string",
+      "id": "CB.marker_panels",
+      "path": "src/main.ts",
+      "value": "dataset.panels",
+      "section": "CB"
+    },
+    {
+      "n": 619,
+      "kind": "string",
+      "id": "CB.base_url",
+      "path": "src/mode.ts",
+      "value": "BASE_URL",
+      "section": "CB"
+    },
+    {
+      "n": 620,
+      "kind": "string",
+      "id": "CB.check.panels_mounted",
+      "path": "browser_check.py",
+      "value": "panels mounted",
+      "section": "CB"
+    },
+    {
+      "n": 621,
+      "kind": "string",
+      "id": "CB.check.bundle_loaded",
+      "path": "browser_check.py",
+      "value": "bundle loaded",
+      "section": "CB"
+    },
+    {
+      "n": 622,
+      "kind": "string",
+      "id": "CB.check.run_counter_rendered",
+      "path": "browser_check.py",
+      "value": "run counter rendered",
+      "section": "CB"
+    },
+    {
+      "n": 623,
+      "kind": "string",
+      "id": "CB.check.demo_banner_rendered",
+      "path": "browser_check.py",
+      "value": "demo banner rendered",
+      "section": "CB"
+    },
+    {
+      "n": 624,
+      "kind": "string",
+      "id": "CB.check.no_console_errors",
+      "path": "browser_check.py",
+      "value": "no console errors",
+      "section": "CB"
+    },
+    {
+      "n": 625,
+      "kind": "string",
+      "id": "CC.STATUS-Z.helloworldtree",
+      "path": "src/remote-feed.ts",
+      "value": "STATUS-Z/helloworldtree",
+      "section": "CC"
+    },
+    {
+      "n": 626,
+      "kind": "string",
+      "id": "CC.btn.STATUS-Z.helloworldtree",
+      "path": "index.html",
+      "value": "STATUS-Z/helloworldtree",
+      "section": "CC"
+    },
+    {
+      "n": 627,
+      "kind": "string",
+      "id": "CC.STATUS-Z.omarchy-fit-delta",
+      "path": "src/remote-feed.ts",
+      "value": "STATUS-Z/omarchy-fit-delta",
+      "section": "CC"
+    },
+    {
+      "n": 628,
+      "kind": "string",
+      "id": "CC.btn.STATUS-Z.omarchy-fit-delta",
+      "path": "index.html",
+      "value": "STATUS-Z/omarchy-fit-delta",
+      "section": "CC"
+    },
+    {
+      "n": 629,
+      "kind": "string",
+      "id": "CC.STATUS-Z.darkfiniyn",
+      "path": "src/remote-feed.ts",
+      "value": "STATUS-Z/darkfiniyn",
+      "section": "CC"
+    },
+    {
+      "n": 630,
+      "kind": "string",
+      "id": "CC.btn.STATUS-Z.darkfiniyn",
+      "path": "index.html",
+      "value": "STATUS-Z/darkfiniyn",
+      "section": "CC"
+    },
+    {
+      "n": 631,
+      "kind": "string",
+      "id": "CC.morluto.rea",
+      "path": "src/remote-feed.ts",
+      "value": "morluto/rea",
+      "section": "CC"
+    },
+    {
+      "n": 632,
+      "kind": "string",
+      "id": "CC.btn.morluto.rea",
+      "path": "index.html",
+      "value": "morluto/rea",
+      "section": "CC"
+    },
+    {
+      "n": 633,
+      "kind": "string",
+      "id": "CD.export",
+      "path": "hwt_analysis/runs.py",
+      "value": "runs-export.json",
+      "section": "CD"
+    },
+    {
+      "n": 634,
+      "kind": "string",
+      "id": "CD.hosted",
+      "path": "hwt_analysis/runs.py",
+      "value": "hosted_runs",
+      "section": "CD"
+    },
+    {
+      "n": 635,
+      "kind": "string",
+      "id": "CD.merged",
+      "path": "hwt_analysis/runs.py",
+      "value": "runs.global.source",
+      "section": "CD"
+    },
+    {
+      "n": 636,
+      "kind": "string",
+      "id": "CD.manual",
+      "path": "hwt_analysis/runs.py",
+      "value": "manual export",
+      "section": "CD"
+    },
+    {
+      "n": 637,
+      "kind": "string",
+      "id": "CD.panel_export",
+      "path": "src/runs-panel.ts",
+      "value": "hwt-runs-export.json",
+      "section": "CD"
+    },
+    {
+      "n": 638,
+      "kind": "symbol",
+      "id": "CD.summary",
+      "path": "hwt_analysis/runs.py",
+      "value": "def summary",
+      "section": "CD"
+    },
+    {
+      "n": 639,
+      "kind": "endpoint",
+      "id": "CD.count",
+      "value": "/runs/count",
+      "section": "CD"
+    },
+    {
+      "n": 640,
+      "kind": "endpoint",
+      "id": "CD.record",
+      "value": "/runs/record",
+      "section": "CD"
+    },
+    {
+      "n": 641,
+      "kind": "file",
+      "id": "CE.changelog",
+      "path": "CHANGELOG.md",
+      "section": "CE"
+    },
+    {
+      "n": 642,
+      "kind": "string",
+      "id": "CE.version",
+      "path": "pyproject.toml",
+      "value": "version = \"1.0.0\"",
+      "section": "CE"
+    },
+    {
+      "n": 643,
+      "kind": "string",
+      "id": "CE.stable",
+      "path": "README.md",
+      "value": "Stable",
+      "section": "CE"
     }
   ]
 }

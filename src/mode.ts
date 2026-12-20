@@ -11,6 +11,25 @@ export const DEMO_BANNER =
   "Design preview — measurements shown are examples; refusals are real.";
 
 export const LOOPBACK = "http://127.0.0.1:2024";
+
+/**
+ * The demo bundle's URL.
+ *
+ * `./assets/...` is wrong under Vite: the built page is served from
+ * `/helloworldtree/`, so a bare relative path resolves against whatever
+ * directory the reader happens to be in. `import.meta.env.BASE_URL` is Vite's
+ * own answer — `/helloworldtree/` in production, `/` in dev — so the fetch lands
+ * in both.
+ *
+ * The fallback to `./assets/` covers a page served without Vite's base (a raw
+ * `docs/` checkout at the server root), which is exactly the case a local
+ * reviewer hits.
+ */
+export function demoPath(): string {
+  const base = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/";
+  return `${base.replace(/\/$/, "")}/assets/demo-bundle.json`;
+}
+
 export const DEMO_PATH = "./assets/demo-bundle.json";
 
 export type Mode = "live" | "demo";
@@ -54,7 +73,15 @@ export async function loadBundle(host: string = location.hostname): Promise<Load
     }
   }
 
-  const bundle = (await fetchJSON(DEMO_PATH, 5000)) as Record<string, unknown>;
+  // Try the base-resolved path first, then the plain relative one. The second
+  // covers a raw docs/ checkout served at the server root, where Vite's base
+  // does not apply.
+  let bundle: Record<string, unknown>;
+  try {
+    bundle = (await fetchJSON(demoPath(), 5000)) as Record<string, unknown>;
+  } catch {
+    bundle = (await fetchJSON(DEMO_PATH, 5000)) as Record<string, unknown>;
+  }
   return { mode: "demo", bundle, banner: DEMO_BANNER };
 }
 

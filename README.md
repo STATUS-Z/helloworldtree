@@ -1,4 +1,62 @@
-<div align="center">
+# Hello World Tree
+
+**Stable 1.0.0.** The vessel is complete and operational: every claim is a gate
+row in `gates/status.json`, every artifact is an item in `MANIFEST.json`, and
+both are re-runnable.
+
+## The twin channel
+
+The decoder and encoder are one object, not two programs that happen to agree.
+`langs/rust/src/sleigh/twin.rs` holds a single `Instruction` representation, one
+parser, one printer, and `decode` / `encode` as exact inverses over the minimal
+spec's forms:
+
+| Form | Encoding | Example |
+|---|---|---|
+| `mov r32, imm32` | `B8+rd id` | `B8 42 00 00 00` = `mov eax, 0x42` |
+| `mov r/m32, r32` | `89 /r` | `89 D8` = `mov eax, ebx` |
+| `add r/m32, imm8` | `83 /0 ib` | `83 C0 01` = `add eax, 0x01` |
+
+Both directions are proved — `encode(decode(b)) == b` and
+`decode(encode(i)) == i` — and the register table is the single source of truth
+for numbering, so the directions cannot drift. A corrupted or truncated buffer
+refuses rather than reading past the end. `libsla` remains available for
+instructions outside the minimal spec, and its results are labelled as coming
+from elsewhere.
+
+## Browser support
+
+The build targets `es2019`, so the page parses on engines without class fields
+or top-level await. `browser_check.py` loads the built page in headless Chromium
+and asserts nine properties, including that the panels mount and the console is
+clean:
+
+```
+python3 browser_check.py   → 9/9 pass
+```
+
+The harness serves the build under Vite's `base` prefix. Serving `docs/` at a
+server root makes every asset 404 — the asset URLs are absolute — and the page
+then renders as static HTML with no JavaScript. That failure is silent, which is
+why the check exists.
+
+## The run counter, and the half that refuses
+
+- **`runs.local`** is measured: `~/.hwt/runs/` on the host, `localStorage` in the
+  page. Every run writes a record the induction can read later, so counts feed
+  training data.
+- **`runs.global`** is refused on static hosting, with the exact reason: GitHub
+  Pages cannot write its own counter. The page offers an export so a visitor's
+  count can be merged by hand, and a merged count is labelled
+  `runs.global.source` as a manual transfer rather than a live figure.
+
+## Live presets
+
+The preset buttons feed the repositories this work is tested against:
+`STATUS-Z/helloworldtree`, `STATUS-Z/omarchy-fit-delta`, `STATUS-Z/darkfiniyn`,
+and `morluto/rea`. The buttons in `index.html` name the same URLs the preset list
+feeds.
+
 
 # Hello World Tree
 
@@ -233,8 +291,6 @@ Browser-side HOS alignment: job-capped concurrency, file/byte ceilings, and time
 large remote trees cannot freeze the renderer.
 
 ---
-
-<div align="center">
 
 **[status-z.github.io/helloworldtree](https://status-z.github.io/helloworldtree/)**
 

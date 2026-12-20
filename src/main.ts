@@ -31,6 +31,7 @@ import { renderAttractorPanel } from "./attractor-panel";
 import { renderMonoidPanel } from "./monoid-panel";
 import { renderRefusalPanel } from "./refusal-panel";
 import { renderRunsPanel } from "./runs-panel";
+import { renderTwinPanel } from "./twin-panel";
 import { renderSleighPanel } from "./sleigh-panel";
 import { renderReconstructPanel } from "./reconstruct-panel";
 import { renderSpanTree } from "./span-tree";
@@ -314,6 +315,7 @@ function mountBundlePanels(bundle: Record<string, unknown>, banner: string | nul
     checkpoints?: Parameters<typeof renderCheckpoints>[0];
     interrupts?: Array<Parameters<typeof renderInterrupt>[0]>;
     g?: { v?: GateRow[] };
+    twin?: Parameters<typeof renderTwinPanel>[0];
   };
 
   if (b.detect) add("detection", renderDetectPanel(b.detect));
@@ -345,9 +347,15 @@ function mountBundlePanels(bundle: Record<string, unknown>, banner: string | nul
     );
   }
   if (b.g?.v) add("gate table", renderGateTable(b.g.v));
+
+  // Readiness markers: a browser check reads these to tell "mounted nothing"
+  // apart from "never ran", which are different bugs.
+  document.documentElement.dataset.panels = String(host.children.length);
   // The run counter is always shown: the local count is real, and the global
   // refusal is the honest state on static hosting.
   add("runs", renderRunsPanel((b as { runs?: Parameters<typeof renderRunsPanel>[0] }).runs ?? []));
+  const twin = (b as { twin?: Parameters<typeof renderTwinPanel>[0] }).twin;
+  if (twin) add("twin channel", renderTwinPanel(twin));
 }
 
 async function main(): Promise<void> {
@@ -371,6 +379,7 @@ async function main(): Promise<void> {
     bundleMode = loaded.mode;
     document.documentElement.dataset.bundleMode = loaded.mode;
 
+    document.documentElement.dataset.bundleLoad = "ok";
     const fromBundle = vesselFromBundle(loaded.bundle);
     if (fromBundle) renderer.setVessel(fromBundle);
 
@@ -383,6 +392,8 @@ async function main(): Promise<void> {
       loaded.mode === "live" ? "live" : DEMO_BANNER,
     );
   } catch (err) {
+    document.documentElement.dataset.bundleLoad = "failed";
+    document.documentElement.dataset.bundleError = String(err).slice(0, 200);
     console.warn("[vessel] bundle unavailable:", err);
     setStatus("no bundle · skeleton only", "a vessel, not yet filled");
   }
