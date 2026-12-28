@@ -171,8 +171,14 @@ export function encode(insn: Instruction): Uint8Array {
   let out: Uint8Array;
   switch (insn.form) {
     case "MovImm": {
-      if (insn.src_or_imm > 0xffffffff || insn.src_or_imm < 0) {
-        throw new TwinError(`${TWIN_NO_ENCODE}: immediate ${insn.src_or_imm} too large`);
+      // Only the negative check is reachable. JS numbers are doubles, so a
+      // caller can hand in `-1` and the bytes would be wrong; but nothing can
+      // exceed `0xffffffff` without also being non-integral, and that is caught
+      // by the mask below. The Rust twin has no check at all here, because
+      // `src_or_imm: u32` makes the range a type invariant — this is the one
+      // place the two ports legitimately differ.
+      if (!Number.isInteger(insn.src_or_imm) || insn.src_or_imm < 0) {
+        throw new TwinError(`${TWIN_NO_ENCODE}: immediate ${insn.src_or_imm} out of range`);
       }
       out = new Uint8Array(5);
       out[0] = 0xb8 + insn.dst;

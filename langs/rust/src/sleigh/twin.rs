@@ -189,9 +189,9 @@ pub fn encode(insn: &Instruction) -> Result<Vec<u8>, String> {
 
     let out = match insn.form {
         Form::MovImm => {
-            if insn.src_or_imm > u32::MAX {
-                return Err(format!("{TWIN_NO_ENCODE}: immediate {} too large", insn.src_or_imm));
-            }
+            // No range check here: `src_or_imm` is a `u32`, so "too large for a
+            // 32-bit immediate" is not a reachable state. The field's type is the
+            // invariant, and `to_le_bytes` cannot truncate it.
             let mut v = vec![0xB8 + insn.dst];
             v.extend_from_slice(&insn.src_or_imm.to_le_bytes());
             v
