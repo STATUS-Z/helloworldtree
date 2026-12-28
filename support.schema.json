@@ -4,7 +4,14 @@
   "title": "Hello World Tree support relation",
   "description": "A target is admitted only when its required provider is compiled in and its parser reaches the declared route depth. Otherwise the row is a named refusal.",
   "type": "object",
-  "required": ["schema", "generated", "families", "providers", "targets", "architectures"],
+  "required": [
+    "schema",
+    "generated",
+    "families",
+    "providers",
+    "targets",
+    "architectures"
+  ],
   "x-hwt-math": {
     "admit_support": {
       "op": "and",
@@ -15,20 +22,43 @@
             {
               "op": "and",
               "args": [
-                {"op": "eq", "left": "row.evidence", "right": "measured"},
-                {"op": "gte", "left": "row.value", "right": 0}
+                {
+                  "op": "eq",
+                  "left": "row.evidence",
+                  "right": "measured"
+                },
+                {
+                  "op": "gte",
+                  "left": "row.value",
+                  "right": 0
+                }
               ]
             },
             {
               "op": "and",
               "args": [
-                {"op": "eq", "left": "row.evidence", "right": "refusal"},
-                {"op": "gt", "left": {"op": "len", "arg": "row.reason"}, "right": 0}
+                {
+                  "op": "eq",
+                  "left": "row.evidence",
+                  "right": "refusal"
+                },
+                {
+                  "op": "gt",
+                  "left": {
+                    "op": "len",
+                    "arg": "row.reason"
+                  },
+                  "right": 0
+                }
               ]
             }
           ]
         },
-        {"op": "gte", "left": "row.route_depth", "right": 0}
+        {
+          "op": "gte",
+          "left": "row.route_depth",
+          "right": 0
+        }
       ]
     },
     "coverage": {
@@ -44,22 +74,75 @@
       "op": "eq",
       "left": "provider.compiled",
       "right": true
+    },
+    "provider_attests": {
+      "op": "eq",
+      "left": "row.provider_attestation",
+      "right": "provider.attestation"
+    },
+    "returns_consistent": {
+      "op": "and",
+      "args": [
+        {
+          "op": "gte",
+          "left": {
+            "op": "len",
+            "arg": "row.returns"
+          },
+          "right": 1
+        },
+        {
+          "op": "eq",
+          "left": "row.returns_suffix",
+          "right": "provider.attestation"
+        }
+      ]
     }
   },
   "properties": {
-    "schema": {"const": 1},
-    "generated": {"type": "string"},
-    "families": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "schema": {
+      "const": 1
+    },
+    "generated": {
+      "type": "string"
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "providers": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "required": ["kind", "compiled"],
+        "required": [
+          "kind",
+          "compiled",
+          "attestation"
+        ],
         "properties": {
-          "kind": {"enum": ["static", "disassembler", "format"]},
-          "compiled": {"type": "boolean"},
-          "crate": {"type": "string"},
-          "limits": {"type": "string"}
+          "kind": {
+            "enum": [
+              "static",
+              "disassembler",
+              "format"
+            ]
+          },
+          "compiled": {
+            "type": "boolean"
+          },
+          "crate": {
+            "type": "string"
+          },
+          "limits": {
+            "type": "string"
+          },
+          "attestation": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
@@ -67,23 +150,63 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "family", "provider", "route_depth"],
+        "required": [
+          "id",
+          "family",
+          "provider",
+          "route_depth"
+        ],
         "properties": {
-          "id": {"type": "string", "minLength": 1},
-          "family": {"type": "string", "minLength": 1},
-          "label": {"type": "string"},
-          "provider": {"type": "string", "minLength": 1},
-          "route_depth": {"type": "integer", "minimum": 0, "maximum": 4},
-          "extensions": {"type": "array", "items": {"type": "string"}},
-          "magic_hex": {"type": "array", "items": {"type": "string"}},
-          "returns": {"type": "string"},
-          "limits": {"type": "string"}
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "route_depth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "magic_hex": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "returns": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limits": {
+            "type": "string"
+          }
         }
       }
     },
     "architectures": {
       "type": "object",
-      "additionalProperties": {"type": "array", "items": {"type": "string"}}
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
     }
   }
 }

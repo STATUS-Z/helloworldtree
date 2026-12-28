@@ -43,12 +43,12 @@ parses every reachable chunk with acorn at that floor and separately bans the
 constructs that do break older engines (`??=`, `||=`, `&&=`, class fields, static
 blocks, `Object.hasOwn`).
 
-`browser_check.py` loads the built page and asserts thirteen properties across
+`browser_check.py` loads the built page and asserts fifteen properties across
 **two engines** — Chromium via DOM dump, Gecko via geckodriver:
 
 ```
-python3 browser_check.py                      → 13/13 pass
-python3 browser_check.py --url <deployed-url> → 13/13 pass
+python3 browser_check.py                      → 15/15 pass
+python3 browser_check.py --url <deployed-url> → 15/15 pass
 ```
 
 It checks that the panels mount, that the twin ran in both directions, that the
@@ -91,6 +91,16 @@ carries the admission predicate under `x-hwt-math`, so the rule is data:
 > A support row is admissible only when it is measured with a nonnegative
 > value, or refused with a nonempty reason. A demo row is never admissible.
 
+**A target may not promise more than its provider does.** Every provider declares
+an `attestation` — one sentence naming what it can actually establish — and every
+target's `returns` must end with its provider's attestation. This is not
+decoration: 70 of the 89 targets route to `hwt-static`, whose whole analysis is
+"the head is non-empty", and before the rule existed they claimed things like
+"tables, columns, indexes, views, triggers, selected rows" that nothing in the
+binary produces. The registry now reports `support.registry.returns_consistent`
+against `returns_total`, so a target added with a generous `returns` shows up as
+a falling count instead of an unnoticed overclaim.
+
 Resolution mirrors REA's selection rule: filter by `supports`, sort by id, and
 refuse with `selection_required` when more than one candidate qualifies. A
 provider left out of the build refuses with `provider_not_compiled`; a target no
@@ -99,7 +109,12 @@ cannot parse the bytes refuses with `parse_refused` and the parser's own
 message. `hwt-wasm` is deliberately absent from `default` so that first refusal
 is exercised on every ordinary build.
 
-The quarter rides in the bundle as `support: {rows, coverage, registry}`.
+The quarter rides in the bundle as `support: {rows, coverage, registry}` and is
+rendered by `src/support-panel.ts`, so a visitor sees one row per detected target
+— measured at a route depth, or refused by name — under a coverage line saying
+how many of the 89 known targets this corpus actually reached. On this repository
+that is six targets: five routed, and `native-binary` refused, because the corpus
+has no native binary for the twin to parse. The refusal is the honest row.
 
 ## Live presets
 

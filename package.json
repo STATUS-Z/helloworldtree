@@ -6,7 +6,7 @@
   "description": "Artifact in, proof out. A vessel that renders what a system is rather than what it claims.",
   "scripts": {
     "dev": "vite",
-    "build": "python3 bake_presets.py && vite build && npm run copy-demo",
+    "build": "python3 bake_presets.py && vite build && npm run copy-demo && node scripts/prune_chunks.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist node_modules/.vite",
     "copy-demo": "mkdir -p docs/assets && cp public/assets/demo-bundle.json docs/assets/demo-bundle.json",

@@ -29,17 +29,22 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "public" / "assets" / "preset-index.json"
 
 #: repo -> local checkout. The checkout is only read for its file list.
+#: A repo with no local checkout is resolved through the API at build time
+#: instead, which costs one request and only happens on the build machine.
 SOURCES = {
     "STATUS-Z/helloworldtree": Path("/home/zanta/Work/helloworldtree"),
     "STATUS-Z/omarchy-fit": Path("/home/zanta/Work/omarchy-fit-delta"),
     "STATUS-Z/darkfiniyn": Path("/home/zanta/Work/darkfinity"),
     "morluto/rea": Path("/home/zanta/Work/rea-src"),
+    # No local checkout: resolved through the API at build time.
+    "torvalds/linux": Path("/nonexistent/linux"),
 }
 
 #: Extensions the vessel can actually ingest. Mirrors `LANG_BY_EXT` in
@@ -87,11 +92,60 @@ def default_branch(repo: Path) -> str:
     return "main"
 
 
+def api_files(repo: str) -> tuple[str, list[str]] | None:
+    """List a repository through the API when there is no local checkout.
+
+    One request on the build machine, which is the right place to spend it: the
+    page would otherwise burn a visitor's shared quota on a repository the build
+    already knew about. Returns `(branch, paths)` or None when the API refuses.
+
+    The tree is truncated for large repositories (`torvalds/linux` reports 71,340
+    files and `truncated: true`), which is fine — the page reads at most 48.
+    """
+    import urllib.request
+
+    try:
+        meta = json.loads(
+            urllib.request.urlopen(
+                f"https://api.github.com/repos/{repo}", timeout=30
+            ).read()
+        )
+        branch = meta.get("default_branch") or "main"
+        tree = json.loads(
+            urllib.request.urlopen(
+                f"https://api.github.com/repos/{repo}/git/trees/"
+                f"{urllib.parse.quote(branch)}?recursive=1",
+                timeout=60,
+            ).read()
+        )
+    except Exception as exc:
+        print(f"skip {repo}: API unavailable ({exc})", file=sys.stderr)
+        return None
+
+    paths = [
+        item["path"]
+        for item in tree.get("tree", [])
+        if item.get("type") == "blob"
+        and Path(item["path"]).suffix.lower() in EXTENSIONS
+        and not any(s in item["path"] for s in SKIP)
+    ]
+    # The API does not give sizes in the tree listing, so order by path depth then
+    # name: shallow, short paths are the ones a reader recognises.
+    paths.sort(key=lambda p: (p.count("/"), len(p), p))
+    return branch, paths
+
+
 def main() -> int:
     index: dict[str, dict[str, object]] = {}
     for repo, path in SOURCES.items():
         if not path.is_dir():
-            print(f"skip {repo}: {path} not present", file=sys.stderr)
+            resolved = api_files(repo)
+            if resolved is None:
+                continue
+            branch, files = resolved
+            kept = files[:MAX_FILES]
+            index[repo] = {"branch": branch, "files": kept, "total": len(files)}
+            print(f"{repo}: {len(kept)} of {len(files)} files via API (branch {branch})")
             continue
         files = [
             f

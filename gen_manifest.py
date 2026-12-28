@@ -1013,6 +1013,53 @@ add("string", id="BU.registry.targets", path="support.json", value='"targets"',
 add("string", id="BU.registry.arch", path="support.json", value='"architectures"',
     section="BU")
 
+# --- BV. the attestation contract ------------------------------------------
+#
+# A target may not promise more than its provider does. 70 of 89 targets route to
+# hwt-static, whose whole analysis is "the head is non-empty", and before this
+# rule they claimed extraction that nothing in the binary performs.
+add("string", id="BV.attest_field", path="support.json", value='"attestation"',
+    section="BV")
+add("string", id="BV.attest_fn", path="langs/rust/src/support/mod.rs",
+    value="pub fn returns_consistent", section="BV")
+add("string", id="BV.attest_row", path="langs/rust/src/support/mod.rs",
+    value="support.registry.returns_consistent", section="BV")
+add("string", id="BV.attest_math", path="support.schema.json",
+    value="returns_consistent", section="BV")
+
+# --- BW. the preset feed ---------------------------------------------------
+#
+# The presets are the one interaction that does real work, and the path that
+# broke twice. `preset_check.py` clicks a button and waits for `live ·`.
+add("file", id="BW.preset_check", path="preset_check.py", section="BW")
+add("string", id="BW.preset_gate", path="verify_full.py", value="web.preset_feed",
+    section="BW")
+add("string", id="BW.linux_preset", path="src/remote-feed.ts", value="torvalds/linux",
+    section="BW")
+add("string", id="BW.api_bake", path="bake_presets.py", value="def api_files",
+    section="BW")
+
+# --- BX. build hygiene -----------------------------------------------------
+#
+# 441 of 498 chunks in docs/assets were orphaned builds that got committed and
+# served. The prune runs after every build so the next one cannot inherit them.
+add("file", id="BX.prune", path="scripts/prune_chunks.mjs", section="BX")
+add("string", id="BX.prune_build", path="package.json", value="prune_chunks.mjs",
+    section="BX")
+
+# --- BY. the support panel ------------------------------------------------
+#
+# The quarter shipped present-in-the-bundle and unrendered, which no bundle
+# check catches. The panel and the check that asserts it are the evidence that
+# the feature is visible to a visitor.
+add("file", id="BY.support_panel", path="src/support-panel.ts", section="BY")
+add("string", id="BY.panel_mount", path="src/main.ts",
+    value="renderSupportPanel", section="BY")
+add("string", id="BY.panel_check", path="browser_check.py",
+    value="support surface rendered", section="BY")
+add("string", id="BY.demo_quarter", path="docs/assets/demo-bundle.json",
+    value='"support"', section="BY")
+
 # The provider dependencies, so a build cannot quietly drop one.
 for dep in ("object", "zip", "tar", "flate2", "gimli", "wasmparser"):
     add("string", id=f"A.dep.{dep}", path="langs/rust/Cargo.toml", value=dep,

@@ -32,6 +32,7 @@ import { renderMonoidPanel } from "./monoid-panel";
 import { renderRefusalPanel } from "./refusal-panel";
 import { renderRunsPanel } from "./runs-panel";
 import { renderTwinPanel } from "./twin-panel";
+import { renderSupportPanel } from "./support-panel";
 import { renderSleighPanel } from "./sleigh-panel";
 import { renderReconstructPanel } from "./reconstruct-panel";
 import { renderSpanTree } from "./span-tree";
@@ -356,6 +357,11 @@ function mountBundlePanels(bundle: Record<string, unknown>, banner: string | nul
   add("runs", renderRunsPanel((b as { runs?: Parameters<typeof renderRunsPanel>[0] }).runs ?? []));
   const twin = (b as { twin?: Parameters<typeof renderTwinPanel>[0] }).twin;
   if (twin) add("twin channel", renderTwinPanel(twin));
+  const support = (b as { support?: Parameters<typeof renderSupportPanel>[0] }).support;
+  if (support) {
+    const panel = renderSupportPanel(support);
+    if (panel) add("support", panel);
+  }
 }
 
 async function main(): Promise<void> {

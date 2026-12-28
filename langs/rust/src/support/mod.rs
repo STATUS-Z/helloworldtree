@@ -46,6 +46,15 @@ pub struct ProviderSpec {
     pub crate_name: String,
     #[serde(default)]
     pub limits: String,
+    /// What this provider can actually attest, in one sentence.
+    ///
+    /// A target's `returns` must end with this string. That is what keeps the
+    /// registry from promising analysis the provider does not perform: 70 of the
+    /// 89 targets route to `hwt-static`, whose whole analysis is "the head is
+    /// non-empty", and before this field they claimed things like "tables,
+    /// columns, indexes" that nothing in the binary produces.
+    #[serde(default)]
+    pub attestation: String,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -147,6 +156,17 @@ fn head_of(path: &str, n: usize) -> Vec<u8> {
     buf
 }
 
+/// True when a target's `returns` is consistent with what its provider attests.
+///
+/// The registry is data, and data drifts: someone adds a target, writes a
+/// generous `returns`, and nothing notices because the provider still returns
+/// "measured". This makes the mismatch observable instead of aspirational.
+pub fn returns_consistent(target: &Target, spec: &ProviderSpec) -> bool {
+    !target.returns.is_empty()
+        && !spec.attestation.is_empty()
+        && target.returns.ends_with(&spec.attestation)
+}
+
 /// Build the quarter for a set of paths.
 ///
 /// One row per distinct target, so a corpus with four thousand `.c` files does
@@ -183,6 +203,28 @@ pub fn quarter(paths: &[String]) -> Quarter {
         GateRow::measured("support.registry.families", reg.families.len() as f64),
         GateRow::measured("support.registry.providers", reg.providers.len() as f64),
     ];
+
+    // Every target's `returns` must end with its provider's attestation. Counted
+    // rather than asserted so the number is visible: a drop here means the
+    // registry started promising more than the binary does.
+    let consistent = reg
+        .targets
+        .iter()
+        .filter(|t| {
+            reg.providers
+                .get(&t.provider)
+                .map(|s| returns_consistent(t, s))
+                .unwrap_or(false)
+        })
+        .count();
+    registry_rows.push(GateRow::measured(
+        "support.registry.returns_consistent",
+        consistent as f64,
+    ));
+    registry_rows.push(GateRow::measured(
+        "support.registry.returns_total",
+        reg.targets.len() as f64,
+    ));
 
     for (name, list) in &reg.architectures {
         registry_rows.push(GateRow::measured(

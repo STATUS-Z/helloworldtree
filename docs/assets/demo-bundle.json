@@ -577,5 +577,133 @@
         "reason": null
       }
     ]
+  },
+  "support": {
+    "rows": [
+      {
+        "claim": "support.route.ar-archive",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.route.evm-bytecode",
+        "value": 2.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.route.javascript-electron",
+        "value": 2.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.route.mega-drive-rom",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.route.native-binary",
+        "value": null,
+        "evidence": "refusal",
+        "reason": "support.parse_refused: native-binary sleigh: twin: bytes do not parse as a known form: opcode 0x7f outside the minimal spec"
+      },
+      {
+        "claim": "support.route.website",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "support.coverage.registry",
+        "value": 89.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.coverage.detected",
+        "value": 6.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.coverage.admitted",
+        "value": 6.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.coverage.refused",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "registry": [
+      {
+        "claim": "support.registry.schema",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.targets",
+        "value": 89.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.families",
+        "value": 10.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.providers",
+        "value": 6.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.returns_consistent",
+        "value": 89.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.returns_total",
+        "value": 89.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.architectures.hwt-gimli",
+        "value": 4.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.architectures.hwt-object",
+        "value": 7.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.architectures.hwt-sleigh",
+        "value": 2.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.architectures.hwt-wasm",
+        "value": 2.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
   }
 }

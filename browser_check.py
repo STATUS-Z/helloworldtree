@@ -578,6 +578,17 @@ def _check(binary: str, url: str, httpd, headful: bool) -> int:
         )
     )
 
+    # The support quarter is in the bundle; this asserts the page actually shows
+    # it. It shipped present-but-unrendered once, which no bundle check catches.
+    support_rows = dom.count("support__row")
+    checks.append(
+        (
+            "support surface rendered",
+            support_rows > 0,
+            f"{support_rows} route row(s)" if support_rows else "no support panel",
+        )
+    )
+
     checks.append(
         (
             "no console errors",

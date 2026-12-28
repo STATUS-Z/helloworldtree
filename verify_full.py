@@ -491,6 +491,7 @@ def _run_web_checks() -> list[Result]:
         ("web.twin_parity", [sys.executable, "twin_parity.py"]),
         ("web.parse_gate", ["node", "scripts/parse_gate.mjs"]),
         ("web.browser_render", [sys.executable, "browser_check.py"]),
+        ("web.preset_feed", [sys.executable, "preset_check.py"]),
     ]
     out: list[Result] = []
     for name, cmd in checks:
