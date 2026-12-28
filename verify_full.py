@@ -488,6 +488,7 @@ def _run_web_checks() -> list[Result]:
     import subprocess
 
     checks = [
+        ("web.manifest", [sys.executable, "verify_manifest.py"]),
         ("web.twin_parity", [sys.executable, "twin_parity.py"]),
         ("web.parse_gate", ["node", "scripts/parse_gate.mjs"]),
         ("web.browser_render", [sys.executable, "browser_check.py"]),

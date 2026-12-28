@@ -5414,7 +5414,7 @@
       "kind": "string",
       "id": "CE.version",
       "path": "pyproject.toml",
-      "value": "version = \"1.0.9\"",
+      "value": "version = \"1.0.10\"",
       "section": "CE"
     },
     {
