@@ -1,6 +1,6 @@
 # Hello World Tree
 
-**Stable 1.0.3.** The vessel is complete and operational: every claim is a gate
+**Stable 1.0.4.** The vessel is complete and operational: every claim is a gate
 row in `gates/status.json`, every artifact is an item in `MANIFEST.json`, and
 both are re-runnable.
 
@@ -93,13 +93,23 @@ carries the admission predicate under `x-hwt-math`, so the rule is data:
 
 **A target may not promise more than its provider does.** Every provider declares
 an `attestation` — one sentence naming what it can actually establish — and every
-target's `returns` must end with its provider's attestation. This is not
-decoration: 70 of the 89 targets route to `hwt-static`, whose whole analysis is
-"the head is non-empty", and before the rule existed they claimed things like
-"tables, columns, indexes, views, triggers, selected rows" that nothing in the
-binary produces. The registry now reports `support.registry.returns_consistent`
-against `returns_total`, so a target added with a generous `returns` shows up as
-a falling count instead of an unnoticed overclaim.
+target's `returns` must **equal** its provider's attestation, enforced by
+`returns_consistent` in `support.schema.json`.
+
+This is not decoration. 70 of the 89 targets route to `hwt-static`, whose whole
+analysis is "the head is non-empty", and before the rule existed they claimed
+things like "tables, columns, indexes, views, triggers, selected rows" that
+nothing in the binary produces. The rule was first written as a suffix check and
+that was too weak: `"tables, columns, ...; identified by extension"` still ends
+with the attestation, so the overclaim survived. Equality closes it.
+
+The detail is not lost — it moved to `catalogue`, which records what a deep
+engine *would* return and is rendered behind a disclosure labelled "not
+measured". One field was doing two jobs, and that is why it could only be
+overclaimed or vacuous. The registry reports
+`support.registry.returns_consistent` against `returns_total`, so a target added
+with a generous `returns` shows up as a falling count instead of an unnoticed
+overclaim.
 
 Resolution mirrors REA's selection rule: filter by `supports`, sort by id, and
 refuse with `selection_required` when more than one candidate qualifies. A

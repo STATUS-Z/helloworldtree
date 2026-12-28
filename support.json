@@ -64,8 +64,9 @@
       "label": "Desktop installations",
       "provider": "hwt-static",
       "route_depth": 1,
-      "returns": "Desktop installations: identified by extension or magic; contents not parsed",
-      "limits": "bounded directory and header inspection"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "bounded directory and header inspection",
+      "catalogue": "runtime candidates, component markers, next probes"
     },
     {
       "id": "native-binary",
@@ -80,8 +81,9 @@
         "feedfacf",
         "cffaedfe"
       ],
-      "returns": "Native binaries: leading bytes parse as a twin-channel instruction form",
-      "limits": "minimal x86 spec; pseudocode requires an embedded decompiler and is refused by name"
+      "returns": "leading bytes parse as a twin-channel instruction form",
+      "limits": "minimal x86 spec; pseudocode requires an embedded decompiler and is refused by name",
+      "catalogue": "decoded instructions, symbols, strings, references"
     },
     {
       "id": "offline-elf-layout",
@@ -92,8 +94,9 @@
       "magic_hex": [
         "7f454c46"
       ],
-      "returns": "Offline ELF layout: container parses as ELF, PE or Mach-O; sections not walked",
-      "limits": "static only"
+      "returns": "container parses as ELF, PE or Mach-O; sections not walked",
+      "limits": "static only",
+      "catalogue": "sections, segments, original symbols and relocations, hardening flags"
     },
     {
       "id": "go-binary",
@@ -101,8 +104,9 @@
       "label": "Go binaries",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "Go binaries: identified by extension or magic; contents not parsed",
-      "limits": "static header search"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static header search",
+      "catalogue": "compiler version, modules, replacements, build settings"
     },
     {
       "id": "gpu-code-object",
@@ -110,8 +114,9 @@
       "label": "GPU code objects",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "GPU code objects: identified by extension or magic; contents not parsed",
-      "limits": "static only"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static only",
+      "catalogue": "CUDA, HIP, AMDGPU targets and ABI; kernel declarations; retained PTX"
     },
     {
       "id": "model-artifact",
@@ -119,8 +124,9 @@
       "label": "Model artifacts",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "Model artifacts: identified by extension or magic; contents not parsed",
-      "limits": "never unpickled"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "never unpickled",
+      "catalogue": "GGUF, safetensors, PyTorch and pickle declarations, tensors, totals"
     },
     {
       "id": "il2cpp-metadata",
@@ -128,8 +134,9 @@
       "label": "IL2CPP metadata",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "IL2CPP metadata: identified by extension or magic; contents not parsed",
-      "limits": "versions 24, 27, 29, 31, 39; version 108 partial only"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "versions 24, 27, 29, 31, 39; version 108 partial only",
+      "catalogue": "assembly images, type and method names, index ranges"
     },
     {
       "id": "godot-pck",
@@ -137,8 +144,9 @@
       "label": "Godot PCK",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "Godot PCK: identified by extension or magic; contents not parsed",
-      "limits": "formats 1 through 4"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "formats 1 through 4",
+      "catalogue": "archive inventory, extraction, header and directory facts"
     },
     {
       "id": "qt-resource",
@@ -146,8 +154,9 @@
       "label": "Qt resources",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "Qt resources: identified by extension or magic; contents not parsed",
-      "limits": "built-in static reader"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "built-in static reader",
+      "catalogue": "QML, images and files listed and extracted"
     },
     {
       "id": "flash-swf",
@@ -160,8 +169,9 @@
         "435753",
         "5a5753"
       ],
-      "returns": "Flash SWF files: identified by extension or magic; contents not parsed",
-      "limits": "static reader"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static reader",
+      "catalogue": "headers, tag counts, script blocks, inferred ActionScript"
     },
     {
       "id": "amiga-hunk",
@@ -172,8 +182,9 @@
       "magic_hex": [
         "000003f3"
       ],
-      "returns": "Amiga Hunk executables: identified by extension or magic; contents not parsed",
-      "limits": "static Hunk parsing"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static Hunk parsing",
+      "catalogue": "hunk list, memory flags, relocations, symbols, code and data ranges"
     },
     {
       "id": "jar-war-ear",
@@ -184,8 +195,9 @@
       "magic_hex": [
         "504b0304"
       ],
-      "returns": "JAR, WAR and EAR: container opens as ZIP or tar; members not extracted",
-      "limits": "no JDK, no class loading"
+      "returns": "container opens as ZIP or tar; members not extracted",
+      "limits": "no JDK, no class loading",
+      "catalogue": "stored entries by occurrence, including nested archives"
     },
     {
       "id": "java-runtime-image",
@@ -193,8 +205,9 @@
       "label": "Java runtime images",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "Java runtime images: identified by extension or magic; contents not parsed",
-      "limits": "jimage 1.x"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "jimage 1.x",
+      "catalogue": "module names, resource inventory, extraction"
     },
     {
       "id": "tar-archive",
@@ -207,8 +220,9 @@
         ".tgz",
         ".tar.gz"
       ],
-      "returns": "tar archives: container opens as ZIP or tar; members not extracted",
-      "limits": "ustar, pax and GNU headers; gzip members"
+      "returns": "container opens as ZIP or tar; members not extracted",
+      "limits": "ustar, pax and GNU headers; gzip members",
+      "catalogue": "member inventory and extraction"
     },
     {
       "id": "ar-archive",
@@ -219,8 +233,9 @@
       "magic_hex": [
         "213c617263683e0a"
       ],
-      "returns": "Unix ar archives: identified by extension or magic; contents not parsed",
-      "limits": "static reader"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static reader",
+      "catalogue": "GNU and BSD member inventory, thin references, extraction"
     },
     {
       "id": "dotnet-resource-set",
@@ -228,8 +243,9 @@
       "label": ".NET resource sets",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": ".NET resource sets: identified by extension or magic; contents not parsed",
-      "limits": "static reader"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static reader",
+      "catalogue": "named strings, byte arrays, streams, primitives, serialized object types"
     },
     {
       "id": "protobuf-descriptor",
@@ -237,8 +253,9 @@
       "label": "Protobuf descriptors",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "Protobuf descriptors: identified by extension or magic; contents not parsed",
-      "limits": "static CIL reading"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static CIL reading",
+      "catalogue": "FileDescriptorProtos as FileDescriptorSet"
     },
     {
       "id": "dotnet-feature-inventory",
@@ -246,8 +263,9 @@
       "label": ".NET feature inventory",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": ".NET feature inventory: identified by extension or magic; contents not parsed",
-      "limits": "static CIL reading"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static CIL reading",
+      "catalogue": "enums, constant enum arguments, GUID literals, CIL sites"
     },
     {
       "id": "wpf-baml",
@@ -255,8 +273,9 @@
       "label": "WPF BAML documents",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "WPF BAML documents: identified by extension or magic; contents not parsed",
-      "limits": "static reader"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static reader",
+      "catalogue": "element tree, names, keys, connection IDs, property values, bindings"
     },
     {
       "id": "dotnet-assembly-resource",
@@ -264,8 +283,9 @@
       "label": ".NET assembly resources",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": ".NET assembly resources: identified by extension or magic; contents not parsed",
-      "limits": "static reader"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static reader",
+      "catalogue": "manifest resources listed and extracted"
     },
     {
       "id": "switch-nso-nro",
@@ -277,8 +297,9 @@
         "4e534f30",
         "4e524f30"
       ],
-      "returns": "Switch NSO and NRO: identified by extension or magic; contents not parsed",
-      "limits": "LZ4 segments decompressed; static header parsing"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "LZ4 segments decompressed; static header parsing",
+      "catalogue": "module id, segment layout and hashes, icon, NACP, RomFS ranges"
     },
     {
       "id": "gpu-asset-header",
@@ -291,8 +312,9 @@
         "676c5446",
         "ab4b5458"
       ],
-      "returns": "GPU asset headers: identified by extension or magic; contents not parsed",
-      "limits": "payloads not decoded"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "payloads not decoded",
+      "catalogue": "DDS, GLB, KTX and KTX2 header facts and declared regions"
     },
     {
       "id": "media-asset-header",
@@ -305,8 +327,9 @@
         "52494646",
         "42494b69"
       ],
-      "returns": "Media asset headers: identified by extension or magic; contents not parsed",
-      "limits": "payloads not decoded"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "payloads not decoded",
+      "catalogue": "Ogg Opus, RIFF and XMA2, Bink 2, Vulkan pipeline-cache header facts"
     },
     {
       "id": "gameboy-rom",
@@ -314,8 +337,9 @@
       "label": "Game Boy ROMs",
       "provider": "hwt-static",
       "route_depth": 1,
-      "returns": "Game Boy ROMs: identified by extension or magic; contents not parsed",
-      "limits": "nothing executed"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "nothing executed",
+      "catalogue": "cartridge header, logo match, cartridge type, declared sizes, checksums"
     },
     {
       "id": "gba-rom",
@@ -323,8 +347,9 @@
       "label": "Game Boy Advance ROMs",
       "provider": "hwt-static",
       "route_depth": 1,
-      "returns": "Game Boy Advance ROMs: identified by extension or magic; contents not parsed",
-      "limits": "nothing executed"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "nothing executed",
+      "catalogue": "entry branch, logo match, title and codes, complement check, multiboot fields"
     },
     {
       "id": "nds-rom",
@@ -332,8 +357,9 @@
       "label": "Nintendo DS ROMs",
       "provider": "hwt-static",
       "route_depth": 1,
-      "returns": "Nintendo DS ROMs: identified by extension or magic; contents not parsed",
-      "limits": "nothing decrypted"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "nothing decrypted",
+      "catalogue": "cartridge header, ARM9 and ARM7 load facts, overlay tables, FNT and FAT ranges"
     },
     {
       "id": "image4-container",
@@ -341,8 +367,9 @@
       "label": "Image4 containers",
       "provider": "hwt-static",
       "route_depth": 1,
-      "returns": "Image4 containers: identified by extension or magic; contents not parsed",
-      "limits": "static DER parsing; nothing decrypted"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static DER parsing; nothing decrypted",
+      "catalogue": "IM4P type, compression, keybag presence; IM4M properties and digests"
     },
     {
       "id": "romfs-image",
@@ -353,8 +380,9 @@
       "magic_hex": [
         "2d726f6d3166732d"
       ],
-      "returns": "Linux romfs images: identified by extension or magic; contents not parsed",
-      "limits": "offline reader; nothing mounted"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "offline reader; nothing mounted",
+      "catalogue": "superblock and header checksums, directory tree, symlinks, file ranges"
     },
     {
       "id": "ext-image",
@@ -365,8 +393,9 @@
       "magic_hex": [
         "53ef"
       ],
-      "returns": "ext2, ext3 and ext4 images: identified by extension or magic; contents not parsed",
-      "limits": "offline reader; nothing mounted"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "offline reader; nothing mounted",
+      "catalogue": "superblock facts, directory tree, owners, permissions, symlinks, file content"
     },
     {
       "id": "erofs-image",
@@ -377,8 +406,9 @@
       "magic_hex": [
         "e2e1f5e0"
       ],
-      "returns": "EROFS images: identified by extension or magic; contents not parsed",
-      "limits": "LZ4, DEFLATE and Zstandard decoded; offline reader"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "LZ4, DEFLATE and Zstandard decoded; offline reader",
+      "catalogue": "superblock facts, directory tree, permissions, symlinks, file content"
     },
     {
       "id": "pef-container",
@@ -389,8 +419,9 @@
       "magic_hex": [
         "4a6f792170656666"
       ],
-      "returns": "Classic Mac OS PEF: identified by extension or magic; contents not parsed",
-      "limits": "nothing executed"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "nothing executed",
+      "catalogue": "container header, section table, CFM imports and exports, stored section bytes"
     },
     {
       "id": "metatrader-program",
@@ -402,8 +433,9 @@
         ".ex4",
         ".ex5"
       ],
-      "returns": "MetaTrader programs: identified by extension or magic; contents not parsed",
-      "limits": "nothing decrypted"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "nothing decrypted",
+      "catalogue": "program type, build, copyright, link, version properties, resource table"
     },
     {
       "id": "java-card-cap",
@@ -414,8 +446,9 @@
       "extensions": [
         ".cap"
       ],
-      "returns": "Java Card CAP files: identified by extension or magic; contents not parsed",
-      "limits": "bytecode not decoded"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "bytecode not decoded",
+      "catalogue": "package and applet AIDs, versions, component sizes"
     },
     {
       "id": "renpy-archive",
@@ -426,8 +459,9 @@
       "extensions": [
         ".rpa"
       ],
-      "returns": "Ren'Py archives: identified by extension or magic; contents not parsed",
-      "limits": "pickle not executed"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "pickle not executed",
+      "catalogue": "version 2.0 and 3.0 indexes, member ranges"
     },
     {
       "id": "n64-rom",
@@ -438,8 +472,9 @@
       "magic_hex": [
         "80371240"
       ],
-      "returns": "Nintendo 64 ROMs: identified by extension or magic; contents not parsed",
-      "limits": "nothing executed"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "nothing executed",
+      "catalogue": "cartridge header, CIC and IPL3 variant, CRC pair, big-endian program"
     },
     {
       "id": "mega-drive-rom",
@@ -452,8 +487,9 @@
         ".gen",
         ".smd"
       ],
-      "returns": "Sega Mega Drive ROMs: identified by extension or magic; contents not parsed",
-      "limits": "SMD dumps de-interleaved"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "SMD dumps de-interleaved",
+      "catalogue": "vector table, header fields, declared and computed checksum, ROM and RAM ranges"
     },
     {
       "id": "minecraft-region",
@@ -465,8 +501,9 @@
         ".mca",
         ".mcr"
       ],
-      "returns": "Minecraft region files: identified by extension or magic; contents not parsed",
-      "limits": "nothing decompressed; NBT not decoded"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "nothing decompressed; NBT not decoded",
+      "catalogue": "chunk locations, timestamps, stored chunk payloads"
     },
     {
       "id": "lua-chunk",
@@ -477,8 +514,9 @@
       "magic_hex": [
         "1b4c7561"
       ],
-      "returns": "Lua precompiled chunks: identified by extension or magic; contents not parsed",
-      "limits": "nothing disassembled or run"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "nothing disassembled or run",
+      "catalogue": "headers and extractable instruction arrays per prototype"
     },
     {
       "id": "psx-exe",
@@ -489,8 +527,9 @@
       "magic_hex": [
         "50535820455845"
       ],
-      "returns": "PlayStation executables: identified by extension or magic; contents not parsed",
-      "limits": "nothing executed"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "nothing executed",
+      "catalogue": "initial PC, GP and SP, text, data and BSS ranges, region marker, size agreement"
     },
     {
       "id": "uniffi-library",
@@ -498,8 +537,9 @@
       "label": "UniFFI libraries",
       "provider": "hwt-object",
       "route_depth": 2,
-      "returns": "UniFFI libraries: container parses as ELF, PE or Mach-O; sections not walked",
-      "limits": "static PE and ELF export reading"
+      "returns": "container parses as ELF, PE or Mach-O; sections not walked",
+      "limits": "static PE and ELF export reading",
+      "catalogue": "namespaces, objects, constructors, methods, functions, callback interfaces, contract version, checksums"
     },
     {
       "id": "rust-binary",
@@ -507,8 +547,9 @@
       "label": "Rust binaries",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "Rust binaries: identified by extension or magic; contents not parsed",
-      "limits": "static ELF, PE, Mach-O and WASM inspection"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static ELF, PE, Mach-O and WASM inspection",
+      "catalogue": "cargo-auditable crate names, versions, sources, dependency edges"
     },
     {
       "id": "labview-rsrc",
@@ -521,8 +562,9 @@
         ".lvclass",
         ".vi"
       ],
-      "returns": "LabVIEW artifacts: identified by extension or magic; contents not parsed",
-      "limits": "static RSRC parsing"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static RSRC parsing",
+      "catalogue": "RSRC header, LabVIEW version, block inventory, section coding"
     },
     {
       "id": "pe-certificate",
@@ -533,8 +575,9 @@
       "magic_hex": [
         "4d5a"
       ],
-      "returns": "PE certificates: container parses as ELF, PE or Mach-O; sections not walked",
-      "limits": "static PE inspection; signatures not verified"
+      "returns": "container parses as ELF, PE or Mach-O; sections not walked",
+      "limits": "static PE inspection; signatures not verified",
+      "catalogue": "Authenticode entries, PKCS#7 signer and X.509 identity fields"
     },
     {
       "id": "pe-import",
@@ -545,8 +588,9 @@
       "magic_hex": [
         "4d5a"
       ],
-      "returns": "PE imports: container parses as ELF, PE or Mach-O; sections not walked",
-      "limits": "static PE inspection"
+      "returns": "container parses as ELF, PE or Mach-O; sections not walked",
+      "limits": "static PE inspection",
+      "catalogue": "import and delay-load DLL names, ordinals, IAT RVAs, pefile import hash"
     },
     {
       "id": "cpp-class",
@@ -554,8 +598,9 @@
       "label": "C++ classes",
       "provider": "hwt-object",
       "route_depth": 2,
-      "returns": "C++ classes: container parses as ELF, PE or Mach-O; sections not walked",
-      "limits": "static PE and ELF inspection"
+      "returns": "container parses as ELF, PE or Mach-O; sections not walked",
+      "limits": "static PE and ELF inspection",
+      "catalogue": "class names, bases, vftables, virtual functions, MFC records, Serialize functions"
     },
     {
       "id": "windows-shortcut",
@@ -566,8 +611,9 @@
       "magic_hex": [
         "4c000000"
       ],
-      "returns": "Windows shortcuts: identified by extension or magic; contents not parsed",
-      "limits": "static LNK inspection"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static LNK inspection",
+      "catalogue": "target, arguments, working directory, ExtraData, Tracker droid facts"
     },
     {
       "id": "windows-prefetch",
@@ -578,8 +624,9 @@
       "magic_hex": [
         "53434341"
       ],
-      "returns": "Windows Prefetch: identified by extension or magic; contents not parsed",
-      "limits": "v17 and v23 headers only; timestamp, volumes and read-ahead lists not decoded"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "v17 and v23 headers only; timestamp, volumes and read-ahead lists not decoded",
+      "catalogue": "executable name, name hash, declared and observed size, run count, last-run presence"
     },
     {
       "id": "elf-note",
@@ -590,8 +637,9 @@
       "magic_hex": [
         "7f454c46"
       ],
-      "returns": "ELF notes: container parses as ELF, PE or Mach-O; sections not walked",
-      "limits": "static ELF inspection"
+      "returns": "container parses as ELF, PE or Mach-O; sections not walked",
+      "limits": "static ELF inspection",
+      "catalogue": "PT_NOTE and SHT_NOTE owners, types, supported metadata"
     },
     {
       "id": "dwarf-unit",
@@ -599,8 +647,9 @@
       "label": "DWARF compile units",
       "provider": "hwt-gimli",
       "route_depth": 2,
-      "returns": "DWARF compile units: DWARF sections load; units not enumerated",
-      "limits": "static ELF, Mach-O and PE inspection"
+      "returns": "DWARF sections load; units not enumerated",
+      "limits": "static ELF, Mach-O and PE inspection",
+      "catalogue": "compile-unit name, directory, producer, language, dwo_name"
     },
     {
       "id": "delphi-map",
@@ -611,8 +660,9 @@
       "extensions": [
         ".map"
       ],
-      "returns": "Delphi MAP files: identified by extension or magic; contents not parsed",
-      "limits": "static UTF-8 MAP inspection"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static UTF-8 MAP inspection",
+      "catalogue": "public symbols, aliases, source lines, detailed segments"
     },
     {
       "id": "native-toolchain",
@@ -620,8 +670,9 @@
       "label": "Native toolchains",
       "provider": "hwt-static",
       "route_depth": 1,
-      "returns": "Native toolchains: identified by extension or magic; contents not parsed",
-      "limits": "static ELF, PE and Mach-O search"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static ELF, PE and Mach-O search",
+      "catalogue": "Nim, Zig, Haskell, OCaml, D and Fortran runtime markers with offsets, verdict, confidence, version"
     },
     {
       "id": "elf-dependency",
@@ -632,8 +683,9 @@
       "magic_hex": [
         "7f454c46"
       ],
-      "returns": "ELF dependencies: container parses as ELF, PE or Mach-O; sections not walked",
-      "limits": "static ELF inspection"
+      "returns": "container parses as ELF, PE or Mach-O; sections not walked",
+      "limits": "static ELF inspection",
+      "catalogue": "DT_NEEDED, SONAME, RPATH, RUNPATH, GNU versions, undefined imports"
     },
     {
       "id": "binary-hardening",
@@ -641,8 +693,9 @@
       "label": "Binary hardening",
       "provider": "hwt-object",
       "route_depth": 1,
-      "returns": "Binary hardening: container parses as ELF, PE or Mach-O; sections not walked",
-      "limits": "static header inspection"
+      "returns": "container parses as ELF, PE or Mach-O; sections not walked",
+      "limits": "static header inspection",
+      "catalogue": "PIE, NX, RELRO, CFG and related header flags for ELF, PE and Mach-O"
     },
     {
       "id": "apple-ips",
@@ -653,8 +706,9 @@
       "extensions": [
         ".ips"
       ],
-      "returns": "Apple IPS crashes: identified by extension or magic; contents not parsed",
-      "limits": "static JSON inspection"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static JSON inspection",
+      "catalogue": "metadata, threads, images, registers, documented crash classes"
     },
     {
       "id": "apple-privacy-manifest",
@@ -665,8 +719,9 @@
       "extensions": [
         "PrivacyInfo.xcprivacy"
       ],
-      "returns": "Apple privacy manifests: identified by extension or magic; contents not parsed",
-      "limits": "static plist and Mach-O parsing"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static plist and Mach-O parsing",
+      "catalogue": "keys, values, locations, required-reason API imports without declarations"
     },
     {
       "id": "apple-provisioning",
@@ -677,8 +732,9 @@
       "extensions": [
         ".mobileprovision"
       ],
-      "returns": "Apple provisioning: identified by extension or magic; contents not parsed",
-      "limits": "static CMS, plist and Mach-O parsing; signatures not verified"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static CMS, plist and Mach-O parsing; signatures not verified",
+      "catalogue": "profile signer, expiry, devices, certificates, entitlement allowlist, comparison with signed entitlements"
     },
     {
       "id": "linux-kernel-module",
@@ -689,8 +745,9 @@
       "magic_hex": [
         "7f454c46"
       ],
-      "returns": "Linux kernel modules: container parses as ELF, PE or Mach-O; sections not walked",
-      "limits": "static ELF inspection"
+      "returns": "container parses as ELF, PE or Mach-O; sections not walked",
+      "limits": "static ELF inspection",
+      "catalogue": ".modinfo, version CRCs, exported strings, CRC table ranges and digests, this_module, signature"
     },
     {
       "id": "erlang-beam",
@@ -701,8 +758,9 @@
       "magic_hex": [
         "464f5241"
       ],
-      "returns": "Erlang BEAM: identified by extension or magic; contents not parsed",
-      "limits": "static BEAM inspection"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static BEAM inspection",
+      "catalogue": "IFF chunks, atoms, exports, imports, lambdas, Code header"
     },
     {
       "id": "deb-package",
@@ -713,8 +771,9 @@
       "magic_hex": [
         "213c617263683e0a"
       ],
-      "returns": "Debian packages: container opens as ZIP or tar; members not extracted",
-      "limits": "static inspection"
+      "returns": "container opens as ZIP or tar; members not extracted",
+      "limits": "static inspection",
+      "catalogue": "ar members, control identity and relationships, maintainer-script presence, data inventory"
     },
     {
       "id": "nuget-package",
@@ -725,8 +784,9 @@
       "magic_hex": [
         "504b0304"
       ],
-      "returns": "NuGet packages: container opens as ZIP or tar; members not extracted",
-      "limits": "static inspection"
+      "returns": "container opens as ZIP or tar; members not extracted",
+      "limits": "static inspection",
+      "catalogue": "package identity, dependency groups, license, repository, ZIP contents"
     },
     {
       "id": "vsix-package",
@@ -737,8 +797,9 @@
       "magic_hex": [
         "504b0304"
       ],
-      "returns": "VS Code extensions: container opens as ZIP or tar; members not extracted",
-      "limits": "static inspection"
+      "returns": "container opens as ZIP or tar; members not extracted",
+      "limits": "static inspection",
+      "catalogue": "identity from both manifests, activation, contributes, native and WASM members, ZIP inventory"
     },
     {
       "id": "oci-layout",
@@ -746,8 +807,9 @@
       "label": "OCI image layouts",
       "provider": "hwt-static",
       "route_depth": 1,
-      "returns": "OCI image layouts: identified by extension or magic; contents not parsed",
-      "limits": "static directory inspection"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static directory inspection",
+      "catalogue": "layout version, index entries, image config, layers, blob digest verification"
     },
     {
       "id": "wasm-artifact",
@@ -758,8 +820,9 @@
       "magic_hex": [
         "0061736d"
       ],
-      "returns": "WASM artifact: module validates; sections not decoded",
-      "limits": "static only; no execution"
+      "returns": "module validates; sections not decoded",
+      "limits": "static only; no execution",
+      "catalogue": "validation, sections, import and export forms, decoded WAT"
     },
     {
       "id": "yara-match",
@@ -771,8 +834,9 @@
         ".yar",
         ".yara"
       ],
-      "returns": "YARA rule matches: identified by extension or magic; contents not parsed",
-      "limits": "internal matcher; no external yara"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "internal matcher; no external yara",
+      "catalogue": "matching rules, tags, metadata, string offsets"
     },
     {
       "id": "evm-bytecode",
@@ -784,8 +848,9 @@
         ".hex",
         ".bin"
       ],
-      "returns": "EVM bytecode: identified by extension or magic; contents not parsed",
-      "limits": "static only"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static only",
+      "catalogue": "dispatch selectors, byte offsets, inferred arguments, mutability"
     },
     {
       "id": "sqlite-database",
@@ -796,8 +861,9 @@
       "magic_hex": [
         "53514c69746520666f726d6174203300"
       ],
-      "returns": "SQLite databases: identified by extension or magic; contents not parsed",
-      "limits": "enabled only when the bundled feature is compiled"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "enabled only when the bundled feature is compiled",
+      "catalogue": "tables, columns, indexes, views, triggers, selected rows"
     },
     {
       "id": "kubernetes-audit-log",
@@ -809,8 +875,9 @@
         ".jsonl",
         ".log"
       ],
-      "returns": "Kubernetes audit logs: identified by extension or magic; contents not parsed",
-      "limits": "static JSON-lines reader; no cluster contact"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static JSON-lines reader; no cluster contact",
+      "catalogue": "line, stage and verb totals, bounded request sample joined by auditID"
     },
     {
       "id": "windows-event-log",
@@ -821,8 +888,9 @@
       "magic_hex": [
         "456c6646696c6500"
       ],
-      "returns": "Windows event logs: identified by extension or magic; contents not parsed",
-      "limits": "static EVTX reader"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static EVTX reader",
+      "catalogue": "record inventory with chunk, offset, EventRecordID, timestamps"
     },
     {
       "id": "pcap-capture",
@@ -834,8 +902,9 @@
         "d4c3b2a1",
         "a1b2c3d4"
       ],
-      "returns": "Recorded packets: identified by extension or magic; contents not parsed",
-      "limits": "static packet parsing; no live capture"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static packet parsing; no live capture",
+      "catalogue": "endpoints, DNS, TLS SNI, protocol distribution, HTTP requests"
     },
     {
       "id": "har-capture",
@@ -847,8 +916,9 @@
         ".har",
         ".saz"
       ],
-      "returns": "Saved network captures: identified by extension or magic; contents not parsed",
-      "limits": "static only"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static only",
+      "catalogue": "requests, responses, exposed payloads, source locations"
     },
     {
       "id": "process-behavior",
@@ -856,8 +926,9 @@
       "label": "Process behavior",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "Process behavior: identified by extension or magic; contents not parsed",
-      "limits": "bounded observation; no remote host"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "bounded observation; no remote host",
+      "catalogue": "terminal output, interactions, exit and filesystem observations, run comparisons"
     },
     {
       "id": "running-program",
@@ -865,8 +936,9 @@
       "label": "Running programs",
       "provider": "hwt-static",
       "route_depth": 3,
-      "returns": "Running programs: identified by extension or magic; contents not parsed",
-      "limits": "in-process observation only; no external debugger"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "in-process observation only; no external debugger",
+      "catalogue": "memory and registers at breakpoints, messages, saved memory ranges"
     },
     {
       "id": "pyinstaller",
@@ -877,8 +949,9 @@
       "magic_hex": [
         "4d5a"
       ],
-      "returns": "PyInstaller executables: identified by extension or magic; contents not parsed",
-      "limits": "static only"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static only",
+      "catalogue": "CArchive members, Python version, entry scripts, extracted bytecode"
     },
     {
       "id": "deno-compile",
@@ -886,8 +959,9 @@
       "label": "Deno compile binaries",
       "provider": "hwt-static",
       "route_depth": 1,
-      "returns": "Deno compile binaries: identified by extension or magic; contents not parsed",
-      "limits": "static only"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static only",
+      "catalogue": "virtual files, entry point, recorded options, npm snapshot length"
     },
     {
       "id": "dotnet-assembly",
@@ -898,8 +972,9 @@
       "magic_hex": [
         "4d5a"
       ],
-      "returns": ".NET assemblies: identified by extension or magic; contents not parsed",
-      "limits": "static only; no runtime"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static only; no runtime",
+      "catalogue": "metadata, CIL instructions, declared native dependencies, build comparisons"
     },
     {
       "id": "dotnet-trace",
@@ -910,8 +985,9 @@
       "extensions": [
         ".nettrace"
       ],
-      "returns": "Saved .NET traces: identified by extension or magic; contents not parsed",
-      "limits": "NetTrace versions 4 and 5"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "NetTrace versions 4 and 5",
+      "catalogue": "event identities, counts by provider, event headers, lost-event counts"
     },
     {
       "id": "linux-crash",
@@ -919,8 +995,9 @@
       "label": "Recorded Linux crashes",
       "provider": "hwt-static",
       "route_depth": 3,
-      "returns": "Recorded Linux crashes: identified by extension or magic; contents not parsed",
-      "limits": "static crash note parsing; no ptrace"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static crash note parsing; no ptrace",
+      "catalogue": "raw notes, thread registers and signals, optional mapping candidates"
     },
     {
       "id": "javascript-electron",
@@ -934,8 +1011,9 @@
         ".cjs",
         ".asar"
       ],
-      "returns": "JavaScript and Electron: identified by extension or magic; contents not parsed",
-      "limits": "static analysis; no browser"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static analysis; no browser",
+      "catalogue": "modules, imports, source maps, routes, IPC, native add-ons"
     },
     {
       "id": "website",
@@ -947,8 +1025,9 @@
         ".html",
         ".htm"
       ],
-      "returns": "Websites: identified by extension or magic; contents not parsed",
-      "limits": "static HTML and script inventory; no live browser"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static HTML and script inventory; no live browser",
+      "catalogue": "page structure, scripts, network observations, screenshots"
     },
     {
       "id": "android-apk",
@@ -959,8 +1038,9 @@
       "magic_hex": [
         "504b0304"
       ],
-      "returns": "Android APK containers: container opens as ZIP or tar; members not extracted",
-      "limits": "container and manifest facts only; no JADX, no Java"
+      "returns": "container opens as ZIP or tar; members not extracted",
+      "limits": "container and manifest facts only; no JADX, no Java",
+      "catalogue": "manifest, resources, DEX inventory, signature blocks"
     },
     {
       "id": "apk-signature",
@@ -971,8 +1051,9 @@
       "magic_hex": [
         "504b0304"
       ],
-      "returns": "APK signatures: identified by extension or magic; contents not parsed",
-      "limits": "static only"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static only",
+      "catalogue": "v1, v2, v3 and v3.1 signers, certificate fingerprints, key rotation, digest self-consistency"
     },
     {
       "id": "android-resource",
@@ -983,8 +1064,9 @@
       "magic_hex": [
         "504b0304"
       ],
-      "returns": "Android resources: identified by extension or magic; contents not parsed",
-      "limits": "internal resource decoder; no Apktool"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "internal resource decoder; no Apktool",
+      "catalogue": "decoded manifest, string tables, locales, version facts"
     },
     {
       "id": "android-device",
@@ -992,8 +1074,9 @@
       "label": "Android devices",
       "provider": "hwt-static",
       "route_depth": 2,
-      "returns": "Android devices: identified by extension or magic; contents not parsed",
-      "limits": "no adb; device enumeration is refused unless a local transport is compiled"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "no adb; device enumeration is refused unless a local transport is compiled",
+      "catalogue": "devices, packages, processes, logs, dumps, screen captures, file transfers"
     },
     {
       "id": "flutter-app",
@@ -1004,8 +1087,9 @@
       "magic_hex": [
         "504b0304"
       ],
-      "returns": "Flutter apps: identified by extension or magic; contents not parsed",
-      "limits": "static APK parsing"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "static APK parsing",
+      "catalogue": "Dart snapshot hash, per-ABI library digests, engine build provenance"
     },
     {
       "id": "harmony-package",
@@ -1018,8 +1102,9 @@
         ".hsp",
         ".app"
       ],
-      "returns": "HarmonyOS packages: container opens as ZIP or tar; members not extracted",
-      "limits": "static ZIP reader"
+      "returns": "container opens as ZIP or tar; members not extracted",
+      "limits": "static ZIP reader",
+      "catalogue": "package identification and component inventory"
     },
     {
       "id": "jvm-class",
@@ -1030,8 +1115,9 @@
       "magic_hex": [
         "cafebabe"
       ],
-      "returns": "JVM class files: identified by extension or magic; contents not parsed",
-      "limits": "raw access flags kept; classes not loaded; no JDK required"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "raw access flags kept; classes not loaded; no JDK required",
+      "catalogue": "SHA-256, internal name, class-file version, access flags, declaration counts, constant-pool identity"
     },
     {
       "id": "jvm-member",
@@ -1042,8 +1128,9 @@
       "magic_hex": [
         "cafebabe"
       ],
-      "returns": "JVM members: identified by extension or magic; contents not parsed",
-      "limits": "inspection only; no class loading"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "inspection only; no class loading",
+      "catalogue": "field and method declarations, descriptors, access flags"
     },
     {
       "id": "jeb-project",
@@ -1054,8 +1141,9 @@
       "extensions": [
         ".jeb"
       ],
-      "returns": "JEB projects: identified by extension or magic; contents not parsed",
-      "limits": "internal project reader; no JEB client"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "internal project reader; no JEB client",
+      "catalogue": "project units, artifact digests, type and method pseudo-code"
     },
     {
       "id": "firmware-image",
@@ -1068,8 +1156,9 @@
         ".img",
         ".fw"
       ],
-      "returns": "Firmware images: identified by extension or magic; contents not parsed",
-      "limits": "bounded scan; no Binwalk, no Unblob"
+      "returns": "identified by extension or magic; contents not parsed",
+      "limits": "bounded scan; no Binwalk, no Unblob",
+      "catalogue": "region scan, magic offsets, extracted candidate ranges"
     }
   ],
   "architectures": {

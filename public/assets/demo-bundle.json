@@ -704,6 +704,364 @@
         "evidence": "measured",
         "reason": null
       }
+    ],
+    "catalogue": [
+      {
+        "id": "desktop-installation",
+        "catalogue": "runtime candidates, component markers, next probes"
+      },
+      {
+        "id": "native-binary",
+        "catalogue": "decoded instructions, symbols, strings, references"
+      },
+      {
+        "id": "offline-elf-layout",
+        "catalogue": "sections, segments, original symbols and relocations, hardening flags"
+      },
+      {
+        "id": "go-binary",
+        "catalogue": "compiler version, modules, replacements, build settings"
+      },
+      {
+        "id": "gpu-code-object",
+        "catalogue": "CUDA, HIP, AMDGPU targets and ABI; kernel declarations; retained PTX"
+      },
+      {
+        "id": "model-artifact",
+        "catalogue": "GGUF, safetensors, PyTorch and pickle declarations, tensors, totals"
+      },
+      {
+        "id": "il2cpp-metadata",
+        "catalogue": "assembly images, type and method names, index ranges"
+      },
+      {
+        "id": "godot-pck",
+        "catalogue": "archive inventory, extraction, header and directory facts"
+      },
+      {
+        "id": "qt-resource",
+        "catalogue": "QML, images and files listed and extracted"
+      },
+      {
+        "id": "flash-swf",
+        "catalogue": "headers, tag counts, script blocks, inferred ActionScript"
+      },
+      {
+        "id": "amiga-hunk",
+        "catalogue": "hunk list, memory flags, relocations, symbols, code and data ranges"
+      },
+      {
+        "id": "jar-war-ear",
+        "catalogue": "stored entries by occurrence, including nested archives"
+      },
+      {
+        "id": "java-runtime-image",
+        "catalogue": "module names, resource inventory, extraction"
+      },
+      {
+        "id": "tar-archive",
+        "catalogue": "member inventory and extraction"
+      },
+      {
+        "id": "ar-archive",
+        "catalogue": "GNU and BSD member inventory, thin references, extraction"
+      },
+      {
+        "id": "dotnet-resource-set",
+        "catalogue": "named strings, byte arrays, streams, primitives, serialized object types"
+      },
+      {
+        "id": "protobuf-descriptor",
+        "catalogue": "FileDescriptorProtos as FileDescriptorSet"
+      },
+      {
+        "id": "dotnet-feature-inventory",
+        "catalogue": "enums, constant enum arguments, GUID literals, CIL sites"
+      },
+      {
+        "id": "wpf-baml",
+        "catalogue": "element tree, names, keys, connection IDs, property values, bindings"
+      },
+      {
+        "id": "dotnet-assembly-resource",
+        "catalogue": "manifest resources listed and extracted"
+      },
+      {
+        "id": "switch-nso-nro",
+        "catalogue": "module id, segment layout and hashes, icon, NACP, RomFS ranges"
+      },
+      {
+        "id": "gpu-asset-header",
+        "catalogue": "DDS, GLB, KTX and KTX2 header facts and declared regions"
+      },
+      {
+        "id": "media-asset-header",
+        "catalogue": "Ogg Opus, RIFF and XMA2, Bink 2, Vulkan pipeline-cache header facts"
+      },
+      {
+        "id": "gameboy-rom",
+        "catalogue": "cartridge header, logo match, cartridge type, declared sizes, checksums"
+      },
+      {
+        "id": "gba-rom",
+        "catalogue": "entry branch, logo match, title and codes, complement check, multiboot fields"
+      },
+      {
+        "id": "nds-rom",
+        "catalogue": "cartridge header, ARM9 and ARM7 load facts, overlay tables, FNT and FAT ranges"
+      },
+      {
+        "id": "image4-container",
+        "catalogue": "IM4P type, compression, keybag presence; IM4M properties and digests"
+      },
+      {
+        "id": "romfs-image",
+        "catalogue": "superblock and header checksums, directory tree, symlinks, file ranges"
+      },
+      {
+        "id": "ext-image",
+        "catalogue": "superblock facts, directory tree, owners, permissions, symlinks, file content"
+      },
+      {
+        "id": "erofs-image",
+        "catalogue": "superblock facts, directory tree, permissions, symlinks, file content"
+      },
+      {
+        "id": "pef-container",
+        "catalogue": "container header, section table, CFM imports and exports, stored section bytes"
+      },
+      {
+        "id": "metatrader-program",
+        "catalogue": "program type, build, copyright, link, version properties, resource table"
+      },
+      {
+        "id": "java-card-cap",
+        "catalogue": "package and applet AIDs, versions, component sizes"
+      },
+      {
+        "id": "renpy-archive",
+        "catalogue": "version 2.0 and 3.0 indexes, member ranges"
+      },
+      {
+        "id": "n64-rom",
+        "catalogue": "cartridge header, CIC and IPL3 variant, CRC pair, big-endian program"
+      },
+      {
+        "id": "mega-drive-rom",
+        "catalogue": "vector table, header fields, declared and computed checksum, ROM and RAM ranges"
+      },
+      {
+        "id": "minecraft-region",
+        "catalogue": "chunk locations, timestamps, stored chunk payloads"
+      },
+      {
+        "id": "lua-chunk",
+        "catalogue": "headers and extractable instruction arrays per prototype"
+      },
+      {
+        "id": "psx-exe",
+        "catalogue": "initial PC, GP and SP, text, data and BSS ranges, region marker, size agreement"
+      },
+      {
+        "id": "uniffi-library",
+        "catalogue": "namespaces, objects, constructors, methods, functions, callback interfaces, contract version, checksums"
+      },
+      {
+        "id": "rust-binary",
+        "catalogue": "cargo-auditable crate names, versions, sources, dependency edges"
+      },
+      {
+        "id": "labview-rsrc",
+        "catalogue": "RSRC header, LabVIEW version, block inventory, section coding"
+      },
+      {
+        "id": "pe-certificate",
+        "catalogue": "Authenticode entries, PKCS#7 signer and X.509 identity fields"
+      },
+      {
+        "id": "pe-import",
+        "catalogue": "import and delay-load DLL names, ordinals, IAT RVAs, pefile import hash"
+      },
+      {
+        "id": "cpp-class",
+        "catalogue": "class names, bases, vftables, virtual functions, MFC records, Serialize functions"
+      },
+      {
+        "id": "windows-shortcut",
+        "catalogue": "target, arguments, working directory, ExtraData, Tracker droid facts"
+      },
+      {
+        "id": "windows-prefetch",
+        "catalogue": "executable name, name hash, declared and observed size, run count, last-run presence"
+      },
+      {
+        "id": "elf-note",
+        "catalogue": "PT_NOTE and SHT_NOTE owners, types, supported metadata"
+      },
+      {
+        "id": "dwarf-unit",
+        "catalogue": "compile-unit name, directory, producer, language, dwo_name"
+      },
+      {
+        "id": "delphi-map",
+        "catalogue": "public symbols, aliases, source lines, detailed segments"
+      },
+      {
+        "id": "native-toolchain",
+        "catalogue": "Nim, Zig, Haskell, OCaml, D and Fortran runtime markers with offsets, verdict, confidence, version"
+      },
+      {
+        "id": "elf-dependency",
+        "catalogue": "DT_NEEDED, SONAME, RPATH, RUNPATH, GNU versions, undefined imports"
+      },
+      {
+        "id": "binary-hardening",
+        "catalogue": "PIE, NX, RELRO, CFG and related header flags for ELF, PE and Mach-O"
+      },
+      {
+        "id": "apple-ips",
+        "catalogue": "metadata, threads, images, registers, documented crash classes"
+      },
+      {
+        "id": "apple-privacy-manifest",
+        "catalogue": "keys, values, locations, required-reason API imports without declarations"
+      },
+      {
+        "id": "apple-provisioning",
+        "catalogue": "profile signer, expiry, devices, certificates, entitlement allowlist, comparison with signed entitlements"
+      },
+      {
+        "id": "linux-kernel-module",
+        "catalogue": ".modinfo, version CRCs, exported strings, CRC table ranges and digests, this_module, signature"
+      },
+      {
+        "id": "erlang-beam",
+        "catalogue": "IFF chunks, atoms, exports, imports, lambdas, Code header"
+      },
+      {
+        "id": "deb-package",
+        "catalogue": "ar members, control identity and relationships, maintainer-script presence, data inventory"
+      },
+      {
+        "id": "nuget-package",
+        "catalogue": "package identity, dependency groups, license, repository, ZIP contents"
+      },
+      {
+        "id": "vsix-package",
+        "catalogue": "identity from both manifests, activation, contributes, native and WASM members, ZIP inventory"
+      },
+      {
+        "id": "oci-layout",
+        "catalogue": "layout version, index entries, image config, layers, blob digest verification"
+      },
+      {
+        "id": "wasm-artifact",
+        "catalogue": "validation, sections, import and export forms, decoded WAT"
+      },
+      {
+        "id": "yara-match",
+        "catalogue": "matching rules, tags, metadata, string offsets"
+      },
+      {
+        "id": "evm-bytecode",
+        "catalogue": "dispatch selectors, byte offsets, inferred arguments, mutability"
+      },
+      {
+        "id": "sqlite-database",
+        "catalogue": "tables, columns, indexes, views, triggers, selected rows"
+      },
+      {
+        "id": "kubernetes-audit-log",
+        "catalogue": "line, stage and verb totals, bounded request sample joined by auditID"
+      },
+      {
+        "id": "windows-event-log",
+        "catalogue": "record inventory with chunk, offset, EventRecordID, timestamps"
+      },
+      {
+        "id": "pcap-capture",
+        "catalogue": "endpoints, DNS, TLS SNI, protocol distribution, HTTP requests"
+      },
+      {
+        "id": "har-capture",
+        "catalogue": "requests, responses, exposed payloads, source locations"
+      },
+      {
+        "id": "process-behavior",
+        "catalogue": "terminal output, interactions, exit and filesystem observations, run comparisons"
+      },
+      {
+        "id": "running-program",
+        "catalogue": "memory and registers at breakpoints, messages, saved memory ranges"
+      },
+      {
+        "id": "pyinstaller",
+        "catalogue": "CArchive members, Python version, entry scripts, extracted bytecode"
+      },
+      {
+        "id": "deno-compile",
+        "catalogue": "virtual files, entry point, recorded options, npm snapshot length"
+      },
+      {
+        "id": "dotnet-assembly",
+        "catalogue": "metadata, CIL instructions, declared native dependencies, build comparisons"
+      },
+      {
+        "id": "dotnet-trace",
+        "catalogue": "event identities, counts by provider, event headers, lost-event counts"
+      },
+      {
+        "id": "linux-crash",
+        "catalogue": "raw notes, thread registers and signals, optional mapping candidates"
+      },
+      {
+        "id": "javascript-electron",
+        "catalogue": "modules, imports, source maps, routes, IPC, native add-ons"
+      },
+      {
+        "id": "website",
+        "catalogue": "page structure, scripts, network observations, screenshots"
+      },
+      {
+        "id": "android-apk",
+        "catalogue": "manifest, resources, DEX inventory, signature blocks"
+      },
+      {
+        "id": "apk-signature",
+        "catalogue": "v1, v2, v3 and v3.1 signers, certificate fingerprints, key rotation, digest self-consistency"
+      },
+      {
+        "id": "android-resource",
+        "catalogue": "decoded manifest, string tables, locales, version facts"
+      },
+      {
+        "id": "android-device",
+        "catalogue": "devices, packages, processes, logs, dumps, screen captures, file transfers"
+      },
+      {
+        "id": "flutter-app",
+        "catalogue": "Dart snapshot hash, per-ABI library digests, engine build provenance"
+      },
+      {
+        "id": "harmony-package",
+        "catalogue": "package identification and component inventory"
+      },
+      {
+        "id": "jvm-class",
+        "catalogue": "SHA-256, internal name, class-file version, access flags, declaration counts, constant-pool identity"
+      },
+      {
+        "id": "jvm-member",
+        "catalogue": "field and method declarations, descriptors, access flags"
+      },
+      {
+        "id": "jeb-project",
+        "catalogue": "project units, artifact digests, type and method pseudo-code"
+      },
+      {
+        "id": "firmware-image",
+        "catalogue": "region scan, magic offsets, extracted candidate ranges"
+      }
     ]
   }
 }

@@ -20,10 +20,17 @@ export interface SupportRow {
   reason: string | null;
 }
 
+export interface SupportCatalogueEntry {
+  id: string;
+  catalogue: string;
+}
+
 export interface SupportQuarter {
   rows?: SupportRow[];
   coverage?: SupportRow[];
   registry?: SupportRow[];
+  /** What a deep engine would return. Never counted as support. */
+  catalogue?: SupportCatalogueEntry[];
 }
 
 /** `support.route.native-binary` → `native-binary`. */
@@ -76,6 +83,25 @@ export function renderSupportPanel(q: SupportQuarter): HTMLElement | null {
 
     row.append(name, depth);
     wrap.append(row);
+  }
+
+  // The catalogue is what a deep engine would return, and it is not what
+  // happened. It sits behind a disclosure so a reader can see the target's
+  // intended depth without mistaking it for a measurement.
+  const catalogue = q.catalogue ?? [];
+  if (catalogue.length > 0) {
+    const det = document.createElement("details");
+    det.className = "support__catalogue";
+    const sum = document.createElement("summary");
+    sum.textContent = `catalogue · ${catalogue.length} target(s), not measured`;
+    det.append(sum);
+    for (const c of catalogue) {
+      const line = document.createElement("div");
+      line.className = "support__cat-row";
+      line.textContent = `${c.id} — ${c.catalogue}`;
+      det.append(line);
+    }
+    wrap.append(det);
   }
 
   // Coverage: detected out of registry is the number that says how much of the

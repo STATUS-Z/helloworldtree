@@ -951,7 +951,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.3\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.4\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 
@@ -1026,6 +1026,15 @@ add("string", id="BV.attest_row", path="langs/rust/src/support/mod.rs",
     value="support.registry.returns_consistent", section="BV")
 add("string", id="BV.attest_math", path="support.schema.json",
     value="returns_consistent", section="BV")
+# One field doing two jobs could only be overclaimed or vacuous. `returns` is now
+# exactly what the provider establishes (schema-enforced equality); `catalogue`
+# is what a deep engine would give, labelled and never counted.
+add("string", id="BV.catalogue", path="support.json", value='"catalogue"',
+    section="BV")
+add("string", id="BV.catalogue_panel", path="src/support-panel.ts",
+    value="support__catalogue", section="BV")
+add("string", id="BV.equality", path="langs/rust/src/support/mod.rs",
+    value="target.returns == spec.attestation", section="BV")
 
 # --- BW. the preset feed ---------------------------------------------------
 #

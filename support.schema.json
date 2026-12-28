@@ -81,22 +81,9 @@
       "right": "provider.attestation"
     },
     "returns_consistent": {
-      "op": "and",
-      "args": [
-        {
-          "op": "gte",
-          "left": {
-            "op": "len",
-            "arg": "row.returns"
-          },
-          "right": 1
-        },
-        {
-          "op": "eq",
-          "left": "row.returns_suffix",
-          "right": "provider.attestation"
-        }
-      ]
+      "op": "eq",
+      "left": "row.returns",
+      "right": "provider.attestation"
     }
   },
   "properties": {
@@ -191,10 +178,15 @@
           },
           "returns": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "What the named provider actually establishes. Must equal the provider's attestation."
           },
           "limits": {
             "type": "string"
+          },
+          "catalogue": {
+            "type": "string",
+            "description": "What a deep engine would return for this target. Informational only: nothing in this binary produces it, and it is never counted as support."
           }
         }
       }

@@ -71,6 +71,13 @@ pub struct Target {
     pub magic_hex: Vec<String>,
     #[serde(default)]
     pub returns: String,
+    /// What a deep engine would return. Informational: nothing in this binary
+    /// produces it, and it is never counted as support. Kept separate from
+    /// `returns` because one field doing both jobs could only be overclaimed or
+    /// vacuous, and 70 targets' worth of "tables, columns, indexes" was the
+    /// former.
+    #[serde(default)]
+    pub catalogue: String,
     #[serde(default)]
     pub limits: String,
 }
@@ -164,7 +171,7 @@ fn head_of(path: &str, n: usize) -> Vec<u8> {
 pub fn returns_consistent(target: &Target, spec: &ProviderSpec) -> bool {
     !target.returns.is_empty()
         && !spec.attestation.is_empty()
-        && target.returns.ends_with(&spec.attestation)
+        && target.returns == spec.attestation
 }
 
 /// Build the quarter for a set of paths.

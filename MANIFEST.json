@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "total": 738,
-  "auditable": 723,
+  "total": 741,
+  "auditable": 726,
   "untouched": 15,
   "sections": 70,
   "items": [
@@ -5361,7 +5361,7 @@
       "kind": "string",
       "id": "CE.version",
       "path": "pyproject.toml",
-      "value": "version = \"1.0.3\"",
+      "value": "version = \"1.0.4\"",
       "section": "CE"
     },
     {
@@ -5609,13 +5609,37 @@
     },
     {
       "n": 718,
+      "kind": "string",
+      "id": "BV.catalogue",
+      "path": "support.json",
+      "value": "\"catalogue\"",
+      "section": "BV"
+    },
+    {
+      "n": 719,
+      "kind": "string",
+      "id": "BV.catalogue_panel",
+      "path": "src/support-panel.ts",
+      "value": "support__catalogue",
+      "section": "BV"
+    },
+    {
+      "n": 720,
+      "kind": "string",
+      "id": "BV.equality",
+      "path": "langs/rust/src/support/mod.rs",
+      "value": "target.returns == spec.attestation",
+      "section": "BV"
+    },
+    {
+      "n": 721,
       "kind": "file",
       "id": "BW.preset_check",
       "path": "preset_check.py",
       "section": "BW"
     },
     {
-      "n": 719,
+      "n": 722,
       "kind": "string",
       "id": "BW.preset_gate",
       "path": "verify_full.py",
@@ -5623,7 +5647,7 @@
       "section": "BW"
     },
     {
-      "n": 720,
+      "n": 723,
       "kind": "string",
       "id": "BW.linux_preset",
       "path": "src/remote-feed.ts",
@@ -5631,7 +5655,7 @@
       "section": "BW"
     },
     {
-      "n": 721,
+      "n": 724,
       "kind": "string",
       "id": "BW.api_bake",
       "path": "bake_presets.py",
@@ -5639,14 +5663,14 @@
       "section": "BW"
     },
     {
-      "n": 722,
+      "n": 725,
       "kind": "file",
       "id": "BX.prune",
       "path": "scripts/prune_chunks.mjs",
       "section": "BX"
     },
     {
-      "n": 723,
+      "n": 726,
       "kind": "string",
       "id": "BX.prune_build",
       "path": "package.json",
@@ -5654,14 +5678,14 @@
       "section": "BX"
     },
     {
-      "n": 724,
+      "n": 727,
       "kind": "file",
       "id": "BY.support_panel",
       "path": "src/support-panel.ts",
       "section": "BY"
     },
     {
-      "n": 725,
+      "n": 728,
       "kind": "string",
       "id": "BY.panel_mount",
       "path": "src/main.ts",
@@ -5669,7 +5693,7 @@
       "section": "BY"
     },
     {
-      "n": 726,
+      "n": 729,
       "kind": "string",
       "id": "BY.panel_check",
       "path": "browser_check.py",
@@ -5677,7 +5701,7 @@
       "section": "BY"
     },
     {
-      "n": 727,
+      "n": 730,
       "kind": "string",
       "id": "BY.demo_quarter",
       "path": "docs/assets/demo-bundle.json",
@@ -5685,7 +5709,7 @@
       "section": "BY"
     },
     {
-      "n": 728,
+      "n": 731,
       "kind": "string",
       "id": "A.dep.object",
       "path": "langs/rust/Cargo.toml",
@@ -5693,7 +5717,7 @@
       "section": "A"
     },
     {
-      "n": 729,
+      "n": 732,
       "kind": "string",
       "id": "A.dep.zip",
       "path": "langs/rust/Cargo.toml",
@@ -5701,7 +5725,7 @@
       "section": "A"
     },
     {
-      "n": 730,
+      "n": 733,
       "kind": "string",
       "id": "A.dep.tar",
       "path": "langs/rust/Cargo.toml",
@@ -5709,7 +5733,7 @@
       "section": "A"
     },
     {
-      "n": 731,
+      "n": 734,
       "kind": "string",
       "id": "A.dep.flate2",
       "path": "langs/rust/Cargo.toml",
@@ -5717,7 +5741,7 @@
       "section": "A"
     },
     {
-      "n": 732,
+      "n": 735,
       "kind": "string",
       "id": "A.dep.gimli",
       "path": "langs/rust/Cargo.toml",
@@ -5725,7 +5749,7 @@
       "section": "A"
     },
     {
-      "n": 733,
+      "n": 736,
       "kind": "string",
       "id": "A.dep.wasmparser",
       "path": "langs/rust/Cargo.toml",
@@ -5733,7 +5757,7 @@
       "section": "A"
     },
     {
-      "n": 734,
+      "n": 737,
       "kind": "string",
       "id": "A.feature.support-object",
       "path": "langs/rust/Cargo.toml",
@@ -5741,7 +5765,7 @@
       "section": "A"
     },
     {
-      "n": 735,
+      "n": 738,
       "kind": "string",
       "id": "A.feature.support-archive",
       "path": "langs/rust/Cargo.toml",
@@ -5749,7 +5773,7 @@
       "section": "A"
     },
     {
-      "n": 736,
+      "n": 739,
       "kind": "string",
       "id": "A.feature.support-gimli",
       "path": "langs/rust/Cargo.toml",
@@ -5757,7 +5781,7 @@
       "section": "A"
     },
     {
-      "n": 737,
+      "n": 740,
       "kind": "string",
       "id": "A.feature.support-wasm",
       "path": "langs/rust/Cargo.toml",
@@ -5765,7 +5789,7 @@
       "section": "A"
     },
     {
-      "n": 738,
+      "n": 741,
       "kind": "string",
       "id": "A.feature.support-sleigh",
       "path": "langs/rust/Cargo.toml",
