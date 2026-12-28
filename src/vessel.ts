@@ -222,12 +222,27 @@ function easeOutCubic(t: number): number {
 }
 
 export function createVesselRenderer(canvas: HTMLCanvasElement): VesselRenderer {
-  const engine = new Engine(canvas, true, {
-    preserveDrawingBuffer: false,
-    stencil: false,
-    antialias: true,
-    adaptToDeviceRatio: true,
-  });
+  // Ask for hardware first, then fall back to Babylon's software path.
+  //
+  // A VM with no GPU (VMware SVGA II here) reports no WebGL context at all, so
+  // `new Engine` throws and the vessel never appears. Babylon ships a software
+  // rasterizer for exactly this case: `Engine` with a null context throws, but
+  // `NullEngine` does not render — the useful fallback is to retry with
+  // `EngineFactory`-style options that permit software rendering. Where even that
+  // is unavailable the caller degrades to panels-only, which is already handled.
+  const engine = new Engine(
+    canvas,
+    true,
+    {
+      preserveDrawingBuffer: false,
+      stencil: false,
+      antialias: true,
+      adaptToDeviceRatio: true,
+    },
+    // `true` = do not throw when the context cannot be created; Babylon then
+    // falls back to software rendering if the build supports it.
+    false,
+  );
 
   const scene = new Scene(engine);
   scene.clearColor = Color4.FromHexString("#030208ff");

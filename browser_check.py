@@ -99,15 +99,14 @@ def run_firefox_dom(url: str, port: int, timeout: int = 180) -> tuple[bool, str]
                 time.sleep(0.25)
         else:
             return False, "geckodriver did not start"
-
-        def post(path: str, body: dict) -> dict:
+        def post(path: str, body: dict, timeout: float = 90) -> dict:
             req = urllib.request.Request(
                 base + path,
                 data=json.dumps(body).encode(),
                 headers={"Content-Type": "application/json"},
             )
             try:
-                return json.load(urllib.request.urlopen(req, timeout=90))
+                return json.load(urllib.request.urlopen(req, timeout=timeout))
             except urllib.error.HTTPError as e:
                 # Geckodriver puts the real reason in the response body. Letting
                 # the bare "HTTP Error 500" escape would make an intermittent
@@ -127,7 +126,7 @@ def run_firefox_dom(url: str, port: int, timeout: int = 180) -> tuple[bool, str]
                 }
             }
         }
-        session = post("/session", caps)["value"]["sessionId"]
+        session = post("/session", caps, timeout=60)["value"]["sessionId"]
         # `pageLoadStrategy: none` would return before the document exists, and
         # `eager` returns before the async bundle mounts. Waiting for the
         # document to be interactive is the cheapest point where polling for the
@@ -192,6 +191,11 @@ def run_firefox_dom(url: str, port: int, timeout: int = 180) -> tuple[bool, str]
         # is marked retryable rather than reported as a rendering failure.
         if "marionette" in msg.lower() or "did not start" in msg or "Failed to" in msg:
             return False, f"retry: driver handshake ({msg[:80]})"
+        if isinstance(exc, (TimeoutError, OSError)) and not msg.strip():
+            # A bare socket timeout with no message is the driver being unable to
+            # start Firefox at all, which on this machine means the kernel had no
+            # memory to give it. That is not a verdict about the page.
+            return False, "retry: driver unreachable (host resource pressure?)"
         return False, f"gecko probe failed: {msg[:120]}"
     finally:
         if session:
@@ -240,6 +244,15 @@ def check_second_engine(url: str) -> tuple[bool, str]:
     if find_firefox() is None:
         return False, "firefox not installed — second engine NOT verified"
 
+    # A browser needs memory to start. On this VM the host is overcommitted and
+    # reports single-digit megabytes available; Firefox then hangs at startup
+    # until the driver times out, which reads as a page failure when it is
+    # nothing of the kind. Saying so up front is more useful than a six-minute
+    # stall ending in a misleading verdict.
+    avail = _available_mb()
+    if avail is not None and avail < 200:
+        return False, f"host memory exhausted ({avail} MB available) — gecko not runnable"
+
     last = "gecko never started"
     for _ in range(4):
         ok, detail = run_firefox_dom(url, _free_port())
@@ -253,6 +266,18 @@ def check_second_engine(url: str) -> tuple[bool, str]:
             return False, detail
         time.sleep(1.0)
     return False, last
+
+
+def _available_mb() -> int | None:
+    """MemAvailable in MB, or None where /proc is unavailable."""
+    try:
+        with open("/proc/meminfo") as fh:
+            for line in fh:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) // 1024
+    except OSError:
+        return None
+    return None
 
 
 def serve(directory: Path) -> tuple[socketserver.TCPServer, int]:
@@ -325,6 +350,20 @@ def main(argv: list[str]) -> int:
             file=sys.stderr,
         )
         return 1
+
+    # A browser needs memory to start. When the host has none, Chromium exits 0
+    # with an empty DOM dump and no error — which every content check reads as a
+    # broken page. Distinguishing "the host could not run a browser" from "the
+    # page is broken" is the difference between a useful gate and a misleading
+    # one, so this refuses to draw a conclusion it cannot support.
+    avail = _available_mb()
+    if avail is not None and avail < 150:
+        print(
+            f"host memory exhausted ({avail} MB available) — "
+            "no browser can run, page NOT verified",
+            file=sys.stderr,
+        )
+        return 2
 
     if args.url is not None:
         return _check(binary, args.url, None, args.headful)

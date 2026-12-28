@@ -435,17 +435,16 @@ async function main(): Promise<void> {
     if (renderer) await renderer.morphTo(v, { durationMs: MORPH_MS, via: skeleton });
   };
 
-  setStatus("loading remote presets…", "HOS job-cap · network feed");
-  const presets = await loadPresetVessels((msg) => setStatus(msg, "remote · no local bake"));
-
+  // Preset vessels the visitor has actually asked for, and the cycle over them.
+  // Declared before `feedPreset` because that function closes over both; a later
+  // `const` would be in the temporal dead zone if the chip were clicked during
+  // module evaluation.
+  const presets: RemoteVessel[] = [];
   let cycleSignal = { stopped: false };
-  let cycleTask =
-    presets.length && renderer
-      ? runCycle(renderer, skeleton, presets, cycleSignal)
-      : Promise.resolve();
+  let cycleTask: Promise<void> = Promise.resolve();
 
   const restartCycle = (feeds: RemoteVessel[]): void => {
-    if (!renderer) return;
+    if (!renderer || !feeds.length) return;
     const r = renderer;
     cycleSignal.stopped = true;
     window.setTimeout(() => {
@@ -453,6 +452,75 @@ async function main(): Promise<void> {
       cycleTask = runCycle(r, skeleton, feeds, cycleSignal);
     }, 40);
   };
+
+  /**
+   * Feed a preset repository directly.
+   *
+   * A preset names a repository, so there is nothing to ask: the tree mode is the
+   * only sensible one. Sharing `consume` meant opening the forge modal and
+   * waiting for a click that a preset chip never promised, which made the buttons
+   * look dead.
+   */
+  const feedPreset = async (url: string): Promise<void> => {
+    cycleSignal.stopped = true;
+    const target = detectTarget(url);
+    if (target.kind !== "github" && target.kind !== "gitlab") {
+      setUserStatus(`unrecognized preset · ${url}`, "preset");
+      return;
+    }
+    try {
+      setUserStatus(`feeding · ${url}`, "preset · repository");
+      const vessel = await feedRemote(target, "repository", DEFAULT_JOB_CAP, (p) => {
+        const frac = p.total && p.done != null ? ` ${p.done}/${p.total}` : "";
+        setUserStatus(`${p.phase}${frac}`, "preset · repository");
+      });
+      setUserStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
+      await morphTo(vessel);
+      setUserStatus(
+        `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
+        `${vessel.meta.mode} · ${vessel.meta.fed}`,
+      );
+      // Remember it so replay has something to cycle over. Only vessels the
+      // visitor actually asked for are kept; nothing is fetched speculatively.
+      const existing = presets.findIndex((p) => p.meta.fed === vessel.meta.fed);
+      if (existing === -1) presets.push(vessel);
+      else presets[existing] = vessel;
+      if (presets.length > 1) restartCycle(presets);
+    } catch (err) {
+      setUserStatus(`preset unavailable · ${url}`, String(err).slice(0, 120));
+      console.warn("[feed] preset failed", err);
+    }
+  };
+
+  // Presets are fetched on demand, one at a time.
+  //
+  // This used to be `await loadPresetVessels(...)` ahead of every listener
+  // below: four repositories over a rate-limited network took minutes, and until
+  // they finished the intake box, the preset chips, and the replay button had no
+  // handlers at all. Making it background-only fixed the dead buttons and then
+  // starved the page — 596 files across four repositories left the main thread
+  // too busy to answer a WebDriver probe, which is a fair proxy for a visitor
+  // trying to type.
+  //
+  // The portable build induces one vessel on request; the web build now does the
+  // same. A preset chip feeds exactly that repository, and the cycle only runs
+  // over vessels that have actually been loaded.
+
+  // A user-initiated feed owns the status line. Background preset loading must
+  // not overwrite it, or clicking a chip appears to do nothing while four
+  // repositories quietly report their own progress over the top.
+  let userOwnsStatus = false;
+  const setUserStatus = (text: string, note?: string): void => {
+    userOwnsStatus = true;
+    setStatus(text, note);
+  };
+  const setBackgroundStatus = (text: string, note?: string): void => {
+    if (!userOwnsStatus) setStatus(text, note);
+  };
+
+  setBackgroundStatus("presets · feed a repository", "HOS job-cap · on demand");
+
+  setBackgroundStatus("presets · feed a repository", "HOS job-cap · on demand");
 
   if (renderer) {
     const r = renderer;
@@ -474,18 +542,18 @@ async function main(): Promise<void> {
       cycleSignal.stopped = true;
 
       if (file) {
-        setStatus(`reading ${file.name}`, "local file");
-        const vessel = await feedFile(file, DEFAULT_JOB_CAP, (p) => setStatus(p.phase, "file"));
-        setStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
+        setUserStatus(`reading ${file.name}`, "local file");
+        const vessel = await feedFile(file, DEFAULT_JOB_CAP, (p) => setUserStatus(p.phase, "file"));
+        setUserStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
         await morphTo(vessel);
-        setStatus(
+        setUserStatus(
           `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
           `${vessel.meta.mode} · ${vessel.meta.fed}`,
         );
       } else {
         const target = detectTarget(raw);
         if (target.kind === "unknown") {
-          setStatus("unrecognized target", "url, github, gitlab, or file");
+          setUserStatus("unrecognized target", "url, github, gitlab, or file");
           return;
         }
         let mode: FeedMode = "webpage";
@@ -502,27 +570,27 @@ async function main(): Promise<void> {
         }
 
         if (mode === "growth") {
-          setStatus(`feeding growth · ${raw}`, "first → last");
+          setUserStatus(`feeding growth · ${raw}`, "first → last");
           const sequence = await feedGrowth(target, DEFAULT_JOB_CAP, (p) => {
             const frac = p.total && p.done != null ? ` ${p.done}/${p.total}` : "";
-            setStatus(`${p.phase}${frac}`, "growth");
+            setUserStatus(`${p.phase}${frac}`, "growth");
           });
           const growthSignal = { stopped: false };
           if (renderer) await playGrowth(renderer, skeleton, sequence, growthSignal);
           const last = sequence.vessels[sequence.vessels.length - 1];
-          setStatus(
+          setUserStatus(
             `growth complete · ${sequence.label} · ${sequence.commits.length} samples`,
             last ? last.meta.fed : sequence.fed,
           );
         } else {
-          setStatus(`feeding · ${raw}`, mode);
+          setUserStatus(`feeding · ${raw}`, mode);
           const vessel = await feedRemote(target, mode, DEFAULT_JOB_CAP, (p) => {
             const frac = p.total && p.done != null ? ` ${p.done}/${p.total}` : "";
-            setStatus(`${p.phase}${frac}`, mode);
+            setUserStatus(`${p.phase}${frac}`, mode);
           });
-          setStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
+          setUserStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
           await morphTo(vessel);
-          setStatus(
+          setUserStatus(
             `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
             `${vessel.meta.mode} · ${vessel.meta.fed}`,
           );
@@ -564,10 +632,18 @@ async function main(): Promise<void> {
   });
 
   // Preset chips: jump to that remote immediately.
+  //
+  // `consume` asks a forge URL which mode to use, which opens a modal and waits
+  // for a click. That is right for a typed URL — the reader may want the tree,
+  // the growth history, or the rendered page — but wrong for a preset chip,
+  // which names a repository and nothing else. Routing presets through `consume`
+  // left the page sitting on a modal with the status line unchanged, which looks
+  // exactly like a broken button. Presets feed the repository directly.
   document.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const url = btn.dataset.preset;
-      if (url) void consume(url);
+      if (!url) return;
+      void feedPreset(url);
     });
   });
 

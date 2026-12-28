@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://status-z.github.io/helloworldtree/support.schema.json",
+  "title": "Hello World Tree support relation",
+  "description": "A target is admitted only when its required provider is compiled in and its parser reaches the declared route depth. Otherwise the row is a named refusal.",
+  "type": "object",
+  "required": ["schema", "generated", "families", "providers", "targets", "architectures"],
+  "x-hwt-math": {
+    "admit_support": {
+      "op": "and",
+      "args": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {"op": "eq", "left": "row.evidence", "right": "measured"},
+                {"op": "gte", "left": "row.value", "right": 0}
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {"op": "eq", "left": "row.evidence", "right": "refusal"},
+                {"op": "gt", "left": {"op": "len", "arg": "row.reason"}, "right": 0}
+              ]
+            }
+          ]
+        },
+        {"op": "gte", "left": "row.route_depth", "right": 0}
+      ]
+    },
+    "coverage": {
+      "op": "div",
+      "left": "admitted",
+      "right": "total"
+    },
+    "route_max": {
+      "op": "max",
+      "arg": "row.route_depth"
+    },
+    "provider_available": {
+      "op": "eq",
+      "left": "provider.compiled",
+      "right": true
+    }
+  },
+  "properties": {
+    "schema": {"const": 1},
+    "generated": {"type": "string"},
+    "families": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "providers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["kind", "compiled"],
+        "properties": {
+          "kind": {"enum": ["static", "disassembler", "format"]},
+          "compiled": {"type": "boolean"},
+          "crate": {"type": "string"},
+          "limits": {"type": "string"}
+        }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "family", "provider", "route_depth"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "family": {"type": "string", "minLength": 1},
+          "label": {"type": "string"},
+          "provider": {"type": "string", "minLength": 1},
+          "route_depth": {"type": "integer", "minimum": 0, "maximum": 4},
+          "extensions": {"type": "array", "items": {"type": "string"}},
+          "magic_hex": {"type": "array", "items": {"type": "string"}},
+          "returns": {"type": "string"},
+          "limits": {"type": "string"}
+        }
+      }
+    },
+    "architectures": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}

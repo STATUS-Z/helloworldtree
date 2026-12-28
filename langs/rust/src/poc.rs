@@ -639,10 +639,45 @@ pub fn py_twin_round_trip(bytes: Vec<u8>, address: u64) -> PyObject {
     })
 }
 
+/// The support quarter: REA target classes as HWT gate rows.
+///
+/// Rust classifies; Python only supplies paths. A path that cannot be read
+/// produces an empty head, which the static provider turns into a named refusal
+/// rather than a silent omission.
+#[pyfunction]
+pub fn py_support_quarter(paths: Vec<String>) -> PyObject {
+    let q = crate::support::quarter(&paths);
+    Python::with_gil(|py| {
+        let d = PyDict::new(py);
+        let rows = PyList::empty(py);
+        for r in &q.rows {
+            let _ = rows.append(row_to_dict(r));
+        }
+        let coverage = PyList::empty(py);
+        for r in &q.coverage {
+            let _ = coverage.append(row_to_dict(r));
+        }
+        let registry = PyList::empty(py);
+        for r in &q.registry {
+            let _ = registry.append(row_to_dict(r));
+        }
+        let _ = d.set_item("rows", rows);
+        let _ = d.set_item("coverage", coverage);
+        let _ = d.set_item("registry", registry);
+        d.into_any().unbind()
+    })
+}
+
+/// The compiled registry, so a caller can audit the target table without
+/// re-parsing `support.json` in another language.
+#[pyfunction]
+pub fn py_support_registry() -> String {
+    serde_json::to_string(&crate::support::registry()).unwrap_or_else(|_| "{}".to_string())
+}
+
 /// The twin's domain, as `(name, example bytes)` pairs.
 #[pyfunction]
-pub fn py_twin_forms() -> Vec<(String, Vec<u8>)> {
-    crate::sleigh::twin::forms()
+pub fn py_twin_forms() -> Vec<(String, Vec<u8>)> {    crate::sleigh::twin::forms()
         .iter()
         .map(|(n, b)| (n.to_string(), b.to_vec()))
         .collect()
@@ -654,5 +689,7 @@ pub fn register_twin(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_twin_encode, m)?)?;
     m.add_function(wrap_pyfunction!(py_twin_round_trip, m)?)?;
     m.add_function(wrap_pyfunction!(py_twin_forms, m)?)?;
+    m.add_function(wrap_pyfunction!(py_support_quarter, m)?)?;
+    m.add_function(wrap_pyfunction!(py_support_registry, m)?)?;
     Ok(())
 }

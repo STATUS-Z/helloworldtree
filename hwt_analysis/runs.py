@@ -125,8 +125,15 @@ def rows(surface: str = "local-dev") -> list[dict[str, Any]]:
         }
     ]
 
-    exported = runs_dir().parent / "runs-export.json"
-    if exported.exists():
+    # Accept both names. The page downloads `hwt-runs-export.json`; older notes
+    # and hand-made files use `runs-export.json`. Requiring a rename would make
+    # the documented transfer silently fail — the merge would never fire and
+    # `runs.global.source` would never appear, which is exactly the bug this
+    # covers.
+    for name in ("hwt-runs-export.json", "runs-export.json"):
+        exported = runs_dir().parent / name
+        if not exported.exists():
+            continue
         try:
             data = json.loads(exported.read_text())
             count = data.get("hosted_runs")

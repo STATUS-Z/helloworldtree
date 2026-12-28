@@ -59,7 +59,7 @@ for mod in (
 ):
     add("file", id=f"B.{mod}", path=f"langs/rust/src/{mod}.rs", section="B")
 
-for mod in ("mod", "decode", "lift", "encode", "pcode"):
+for mod in ("mod", "decode", "lift", "encode", "pcode", "twin"):
     add("file", id=f"B.sleigh.{mod}", path=f"langs/rust/src/sleigh/{mod}.rs",
         section="B")
 
@@ -73,7 +73,7 @@ add("string", id="C.hos.hard", path="langs/rust/src/hos.rs",
     value="hard `tau_2`", section="C")
 
 for mod in ("gate", "npc", "deadline", "align", "nas", "bundle", "vpower",
-            "detect", "reconstruct", "attractor", "monoid", "refuse"):
+            "detect", "reconstruct", "attractor", "monoid", "refuse", "support"):
     add("string", id=f"C.lib.{mod}", path="langs/rust/src/lib.rs",
         value=f"pub mod {mod};", section="C")
 
@@ -884,12 +884,47 @@ add("string", id="CB2.parity_ts", path="twin_parity.py", value="def ts_side",
     section="CB2")
 
 # --- CC. live presets ----------------------------------------------------
-for repo in ("STATUS-Z/helloworldtree", "STATUS-Z/omarchy-fit-delta",
+#
+# `omarchy-fit`, not `omarchy-fit-delta`: the latter never existed on GitHub and
+# every preset feed answered 404 until `bake_presets.py` surfaced it by failing
+# to find a local checkout for that remote.
+for repo in ("STATUS-Z/helloworldtree", "STATUS-Z/omarchy-fit",
              "STATUS-Z/darkfiniyn", "morluto/rea"):
     add("string", id=f"CC.{repo.replace('/', '.')}", path="src/remote-feed.ts",
         value=repo, section="CC")
     add("string", id=f"CC.btn.{repo.replace('/', '.')}", path="index.html",
         value=repo, section="CC")
+
+# The baked path index. The page can read any file it knows the path of and
+# cannot discover paths without the API, so the paths are baked at build time
+# from the local checkouts and the bytes still come from the network.
+add("file", id="CC.bake", path="bake_presets.py", section="CC")
+add("string", id="CC.bake_out", path="bake_presets.py", value="preset-index.json",
+    section="CC")
+add("string", id="CC.index_load", path="src/remote-feed.ts", value="loadPresetIndex",
+    section="CC")
+add("string", id="CC.index_use", path="src/remote-feed.ts", value="baked index",
+    section="CC")
+
+# The tarball fallback, and the reason it exists rather than being assumed:
+# codeload sends `access-control-allow-origin: render.githubusercontent.com`, so
+# a page cannot read it. Kept as a last resort that fails honestly.
+add("file", id="CC.tarball", path="src/tarball.ts", section="CC")
+add("string", id="CC.tar_gz", path="src/tarball.ts", value="DecompressionStream",
+    section="CC")
+add("string", id="CC.tar_ceil", path="src/remote-feed.ts", value="ARCHIVE_CEILING",
+    section="CC")
+
+# Presets must not block the page. Eagerly awaiting four repository feeds ahead of
+# every event listener left the intake box and the chips with no handlers for
+# minutes, and backgrounding them starved the main thread instead. They are now
+# fetched on demand, one per click.
+add("string", id="CC.on_demand", path="src/main.ts", value="presets · feed a repository",
+    section="CC")
+add("string", id="CC.feed_preset", path="src/main.ts", value="const feedPreset",
+    section="CC")
+add("string", id="CC.status_owner", path="src/main.ts", value="userOwnsStatus",
+    section="CC")
 
 # --- CD. the counter as training data ------------------------------------
 add("string", id="CD.export", path="hwt_analysis/runs.py", value="runs-export.json",
@@ -912,6 +947,73 @@ add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
 add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.1\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
+
+# --- BU. Support surface ---------------------------------------------------
+#
+# The REA-derived relation: a provider boundary, a selection rule, and a named
+# refusal. Every provider is compiled in — no process, no socket, no download —
+# so availability is a compile-time fact rather than an environment probe.
+add("file", id="BU.support_schema", path="support.schema.json", section="BU")
+add("file", id="BU.support_json", path="support.json", section="BU")
+add("file", id="BU.support_mod", path="langs/rust/src/support/mod.rs", section="BU")
+add("file", id="BU.support_row", path="langs/rust/src/support/row.rs", section="BU")
+add("file", id="BU.support_providers", path="langs/rust/src/support/providers.rs",
+    section="BU")
+add("symbol", id="BU.support_quarter", path="langs/rust/src/support/mod.rs",
+    value="pub fn quarter(paths: &[String]) -> Quarter", section="BU")
+add("symbol", id="BU.support_adm", path="langs/rust/src/support/row.rs",
+    value="pub fn adm_support(row: &GateRow) -> bool", section="BU")
+add("signature", id="BU.py_support_quarter", path="langs/rust/src/poc.rs",
+    value="pub fn py_support_quarter(paths: Vec<String>) -> PyObject", section="BU")
+add("signature", id="BU.bundle_support", path="langs/rust/src/bundle.rs",
+    value="pub support: SupportQuarter", section="BU")
+add("string", id="BU.schema_ref", path="bundle.schema.json",
+    value='"support": { "$ref": "#/$defs/support" }', section="BU")
+add("string", id="BU.bundle_key", path="hwt_analysis/bundle_build.py",
+    value='"support": support_q', section="BU")
+
+# The provider boundary itself: the trait, the resolution rule, and the five
+# refusal names a caller can receive instead of a fabricated measurement.
+for sym in ("pub trait Provider", "pub fn resolve", "support.provider_not_compiled",
+            "support.provider_unavailable", "support.selection_required",
+            "support.parse_refused"):
+    add("string", id=f"BU.sym.{sym.split()[-1].replace('.', '_')}",
+        path="langs/rust/src/support/providers.rs", value=sym, section="BU")
+
+# The admission invariant, as data: a row is admissible only when measured with a
+# nonnegative value, or refused with a nonempty reason.
+add("string", id="BU.math.admit", path="support.schema.json", value="admit_support",
+    section="BU")
+add("string", id="BU.math.coverage", path="support.schema.json", value="coverage",
+    section="BU")
+
+# Every provider must be compiled in and none may reach the network or spawn a
+# process. These are the structural guarantees that make the surface self-hosted.
+add("absent", id="BU.no_http", path="langs/rust/src/support/providers.rs",
+    pattern="reqwest", section="BU")
+add("absent", id="BU.no_subprocess", path="langs/rust/src/support/providers.rs",
+    pattern="Command::new", section="BU")
+add("absent", id="BU.no_socket", path="langs/rust/src/support/providers.rs",
+    pattern="TcpStream", section="BU")
+
+# The registry's shape, pinned so a target cannot silently lose its provider.
+add("string", id="BU.registry.families", path="support.json", value='"families"',
+    section="BU")
+add("string", id="BU.registry.providers", path="support.json", value='"providers"',
+    section="BU")
+add("string", id="BU.registry.targets", path="support.json", value='"targets"',
+    section="BU")
+add("string", id="BU.registry.arch", path="support.json", value='"architectures"',
+    section="BU")
+
+# The provider dependencies, so a build cannot quietly drop one.
+for dep in ("object", "zip", "tar", "flate2", "gimli", "wasmparser"):
+    add("string", id=f"A.dep.{dep}", path="langs/rust/Cargo.toml", value=dep,
+        section="A")
+for feat in ("support-object", "support-archive", "support-gimli", "support-wasm",
+             "support-sleigh"):
+    add("string", id=f"A.feature.{feat}", path="langs/rust/Cargo.toml",
+        value=f"{feat} =", section="A")
 
 
 def main() -> int:
