@@ -501,14 +501,17 @@ def _run_web_checks() -> list[Result]:
             ok = proc.returncode == 0
             tail = (proc.stdout or proc.stderr).strip().splitlines()
             detail = tail[-1] if tail else f"exit {proc.returncode}"
-            if not ok:
+            # Exit 2 means the tool could not run at all — no browser, no host
+            # memory. That is not a verdict about the code, and reporting it as a
+            # failure would blame the page for the machine. It stays a failure
+            # for the release gate (an unverified surface must not ship green)
+            # but the reason says which it is.
+            if proc.returncode == 2:
+                detail = f"UNVERIFIED: {detail}"
+            if not ok and proc.returncode != 2:
                 # Name the failing sub-check. "12/13 pass" alone sends the reader
                 # to rerun the tool by hand to find out what broke.
-                bad = [
-                    ln.strip()
-                    for ln in tail
-                    if "FAIL" in ln and "pass" not in ln
-                ]
+                bad = [ln.strip() for ln in tail if "FAIL" in ln and "pass" not in ln]
                 if bad:
                     detail = f"{detail} [{'; '.join(bad[:2])}]"
             out.append(Result(name, ok, detail))

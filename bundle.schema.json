@@ -26,8 +26,18 @@
     "reconstruct": { "$ref": "#/$defs/reconstruct" },
     "attractor": { "$ref": "#/$defs/attractor" },
     "refusal": { "$ref": "#/$defs/refusal" },
+    "support": {
+      "type": "object",
+      "required": ["rows", "coverage", "registry"],
+      "properties": {
+        "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "coverage": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "registry": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      }
+    },
     "monoid": { "$ref": "#/$defs/monoid" },
     "sem": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+    "support": { "$ref": "#/$defs/support" },
     "checkpoints": { "type": "array", "items": { "$ref": "#/$defs/checkpoint" } },
     "interrupts": { "type": "array", "items": { "$ref": "#/$defs/interrupt" } }
   },

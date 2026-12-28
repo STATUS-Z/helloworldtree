@@ -149,6 +149,41 @@ def _run_with_deadline_impl(corpus: str, tau_2_ms: int) -> list[dict[str, Any]]:
 _run_with_deadline = wrap_pyo3_call("pyo3.run_with_deadline", _run_with_deadline_impl)
 
 
+def _support_quarter(corpus: str) -> dict[str, Any]:
+    """The support surface. Rust classifies; Python only supplies paths.
+
+    A path list is the entire input because the classification — extension, then
+    magic — lives in `langs/rust/src/support/`. Doing it here would be a second
+    implementation of the registry, and the two would drift.
+    """
+    try:
+        import hwt_hos  # type: ignore
+
+        paths = [str(p) for p in sorted(Path(corpus).rglob("*")) if p.is_file()][:512]
+        q = hwt_hos.py_support_quarter(paths)
+        return {
+            "rows": list(q.get("rows", [])),
+            "coverage": list(q.get("coverage", [])),
+            "registry": list(q.get("registry", [])),
+        }
+    except Exception as exc:
+        # A missing binding is a refusal with the reason, not an empty quarter:
+        # an empty quarter would read as "nothing to support", which is a
+        # different and false claim.
+        return {
+            "rows": [
+                _row(
+                    "support.registry",
+                    None,
+                    "refusal",
+                    f"py_support_quarter unavailable: {exc}",
+                )
+            ],
+            "coverage": [],
+            "registry": [],
+        }
+
+
 def _later_quarters() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Detect, monoid, and refusal quarters.
 
@@ -237,6 +272,9 @@ def build(
     # The run counter: local measured, global refused with its reason.
     counter_rows = runs_mod.rows(surface="portable")
 
+    # The support surface: one route row per detected target.
+    support_q = _support_quarter(corpus)
+
     bundle: dict[str, Any] = {
         "schema": 1,
         "mode": "live",
@@ -295,6 +333,7 @@ def build(
         ],
         "sem": sem_rows,
         "runs": counter_rows,
+        "support": support_q,
         "detect": detect_q,
         "reconstruct": rec_q,
         "attractor": att_q,

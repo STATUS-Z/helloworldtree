@@ -133,6 +133,22 @@ def check_count(item: dict) -> tuple[bool, str]:
     return n >= need, f"{n} >= {need}" if n >= need else f"{n} < {need} required"
 
 
+def check_absent(item: dict) -> tuple[bool, str]:
+    """Assert a pattern does *not* appear.
+
+    `count` only enforces a floor, so it cannot express "no HTTP client in the
+    provider boundary" — the one guarantee that makes the support surface
+    self-hosted. Without an absence check that claim would be a comment.
+    """
+    text = read(ROOT / item["path"])
+    if text is None:
+        return False, f"missing {item['path']}"
+    n = text.count(item["pattern"])
+    if n == 0:
+        return True, "absent"
+    return False, f"found {n} occurrence(s) of {item['pattern']!r}"
+
+
 def check_untouched(item: dict) -> tuple[bool, str]:
     """The path must exist and be unmodified relative to the base commit."""
     p = ROOT / item["path"]
@@ -164,6 +180,7 @@ CHECKERS = {
     "command": check_command,
     "endpoint": check_endpoint,
     "count": check_count,
+    "absent": check_absent,
     "untouched": check_untouched,
 }
 

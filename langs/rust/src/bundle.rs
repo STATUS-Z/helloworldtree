@@ -159,6 +159,14 @@ pub struct MonoidQuarter {
     pub o_opacity: Vec<GateRow>,
 }
 
+/// `support` — the REA-derived support surface.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct SupportQuarter {
+    pub rows: Vec<GateRow>,
+    pub coverage: Vec<GateRow>,
+    pub registry: Vec<GateRow>,
+}
+
 /// `B*_t`.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Bundle {
@@ -201,6 +209,9 @@ pub struct Bundle {
     /// When it was generated.
     #[serde(default)]
     pub generated_at: Option<String>,
+    /// The support surface: one route row per detected target.
+    #[serde(default)]
+    pub support: SupportQuarter,
 }
 
 /// The serializable form of `NpcSet`.
@@ -288,6 +299,9 @@ impl Bundle {
         rows.extend(&self.monoid.o_opacity);
         rows.extend(&self.sem);
         rows.extend(&self.runs);
+        rows.extend(&self.support.rows);
+        rows.extend(&self.support.coverage);
+        rows.extend(&self.support.registry);
         rows
     }
 

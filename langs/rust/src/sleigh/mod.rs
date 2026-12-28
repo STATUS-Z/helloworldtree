@@ -6,7 +6,8 @@
 //!
 //! The module is behind the `sleigh` feature so a build without the crate still
 //! produces a vessel — with a refusal row, which is the delivered state in that
-//! case.
+//! case. `twin` itself is pure `std`, but `encode` and `lift` are written against
+//! `decode`, so the whole module shares the gate.
 
 pub mod decode;
 pub mod encode;

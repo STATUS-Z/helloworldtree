@@ -20,6 +20,7 @@ pub mod nas;
 pub mod npc;
 pub mod reconstruct;
 pub mod refuse;
+pub mod support;
 pub mod vessel;
 pub mod vpower;
 
@@ -50,6 +51,10 @@ pub use hos::{
 pub use monoid::{
     aggregate_C, closure_check, compose, compose_assoc, darkfini, opacity_O, Chain, MonoidCheck,
     OPERATORS,
+};
+pub use support::{
+    detect as support_detect, quarter as support_quarter, registry as support_registry,
+    Quarter as SupportQuarter, Registry as SupportRegistry, Target as SupportTarget,
 };
 pub use nas::{
     admissible, best, fitness, inadmissible_reason, Constraints, Genome, Outcome,
