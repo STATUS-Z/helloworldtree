@@ -18,35 +18,35 @@
       "kind": "static",
       "compiled": true,
       "crate": "std",
-      "limits": "bounded header and magic inspection; nothing executed",
+      "limits": "reads up to 64 bytes; nothing is parsed and nothing is executed",
       "attestation": "identified by extension or magic; contents not parsed"
     },
     "hwt-sleigh": {
       "kind": "disassembler",
       "compiled": true,
       "crate": "libsla + sleigh-config",
-      "limits": "x86 minimal spec; broader forms require a compiled feature",
+      "limits": "only the three twin-channel forms; any other opcode refuses by name",
       "attestation": "leading bytes parse as a twin-channel instruction form"
     },
     "hwt-object": {
       "kind": "format",
       "compiled": true,
       "crate": "object",
-      "limits": "ELF, PE, Mach-O header and section facts; no dynamic analysis",
+      "limits": "parses the container header only; sections, symbols and relocations are not walked",
       "attestation": "container parses as ELF, PE or Mach-O; sections not walked"
     },
     "hwt-gimli": {
       "kind": "format",
       "compiled": true,
       "crate": "gimli",
-      "limits": "DWARF compile-unit and line facts",
+      "limits": "loads DWARF sections only; units and line tables are not enumerated",
       "attestation": "DWARF sections load; units not enumerated"
     },
     "hwt-archive": {
       "kind": "format",
       "compiled": true,
       "crate": "zip + tar + flate2",
-      "limits": "ZIP, JAR, WAR, EAR, NuGet, VSIX, tar inventory and extraction; no class loading",
+      "limits": "opens the ZIP or tar container only; members are not listed or extracted",
       "attestation": "container opens as ZIP or tar; members not extracted"
     },
     "hwt-wasm": {

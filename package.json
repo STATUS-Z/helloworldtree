@@ -1,12 +1,12 @@
 {
   "name": "helloworldtree",
   "private": true,
-  "version": "1.0.4",
+  "version": "1.0.5",
   "type": "module",
   "description": "Artifact in, proof out. A vessel that renders what a system is rather than what it claims.",
   "scripts": {
     "dev": "vite",
-    "build": "python3 bake_presets.py && vite build && npm run copy-demo && node scripts/prune_chunks.mjs",
+    "build": "python3 bake_presets.py && vite build && npm run copy-demo && python3 sync_demo_support.py && node scripts/prune_chunks.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist node_modules/.vite",
     "copy-demo": "mkdir -p docs/assets && cp public/assets/demo-bundle.json docs/assets/demo-bundle.json",

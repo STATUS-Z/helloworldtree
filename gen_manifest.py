@@ -951,7 +951,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.4\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.5\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 
@@ -1068,6 +1068,17 @@ add("string", id="BY.panel_check", path="browser_check.py",
     value="support surface rendered", section="BY")
 add("string", id="BY.demo_quarter", path="docs/assets/demo-bundle.json",
     value='"support"', section="BY")
+
+# --- BZ. the demo bundle's one derived section ----------------------------
+#
+# The bundle is a curated artifact; its `support` quarter is derived from
+# support.json and the Rust surface. Hand-maintaining it guaranteed drift, and
+# rewriting every `returns` plus adding `catalogue` both required hand edits.
+add("file", id="BZ.sync", path="sync_demo_support.py", section="BZ")
+add("string", id="BZ.sync_build", path="package.json", value="sync_demo_support.py",
+    section="BZ")
+add("string", id="BZ.limits_math", path="support.schema.json",
+    value="limits_consistent", section="BZ")
 
 # The provider dependencies, so a build cannot quietly drop one.
 for dep in ("object", "zip", "tar", "flate2", "gimli", "wasmparser"):

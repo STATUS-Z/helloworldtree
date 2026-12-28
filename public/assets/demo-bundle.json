@@ -581,18 +581,6 @@
   "support": {
     "rows": [
       {
-        "claim": "support.route.ar-archive",
-        "value": 1.0,
-        "evidence": "measured",
-        "reason": null
-      },
-      {
-        "claim": "support.route.evm-bytecode",
-        "value": 2.0,
-        "evidence": "measured",
-        "reason": null
-      },
-      {
         "claim": "support.route.javascript-electron",
         "value": 2.0,
         "evidence": "measured",
@@ -626,13 +614,13 @@
       },
       {
         "claim": "support.coverage.detected",
-        "value": 6.0,
+        "value": 4.0,
         "evidence": "measured",
         "reason": null
       },
       {
         "claim": "support.coverage.admitted",
-        "value": 6.0,
+        "value": 4.0,
         "evidence": "measured",
         "reason": null
       },

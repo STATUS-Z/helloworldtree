@@ -84,6 +84,27 @@
       "op": "eq",
       "left": "row.returns",
       "right": "provider.attestation"
+    },
+    "limits_consistent": {
+      "op": "and",
+      "args": [
+        {
+          "op": "gte",
+          "left": {
+            "op": "len",
+            "arg": "provider.limits"
+          },
+          "right": 1
+        },
+        {
+          "op": "gte",
+          "left": {
+            "op": "count_negation",
+            "arg": "provider.limits"
+          },
+          "right": 1
+        }
+      ]
     }
   },
   "properties": {
@@ -107,7 +128,8 @@
         "required": [
           "kind",
           "compiled",
-          "attestation"
+          "attestation",
+          "limits"
         ],
         "properties": {
           "kind": {

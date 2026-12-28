@@ -1,6 +1,6 @@
 # Hello World Tree
 
-**Stable 1.0.4.** The vessel is complete and operational: every claim is a gate
+**Stable 1.0.5.** The vessel is complete and operational: every claim is a gate
 row in `gates/status.json`, every artifact is an item in `MANIFEST.json`, and
 both are re-runnable.
 

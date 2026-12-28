@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "total": 741,
-  "auditable": 726,
+  "total": 744,
+  "auditable": 729,
   "untouched": 15,
-  "sections": 70,
+  "sections": 71,
   "items": [
     {
       "n": 1,
@@ -5361,7 +5361,7 @@
       "kind": "string",
       "id": "CE.version",
       "path": "pyproject.toml",
-      "value": "version = \"1.0.4\"",
+      "value": "version = \"1.0.5\"",
       "section": "CE"
     },
     {
@@ -5710,6 +5710,29 @@
     },
     {
       "n": 731,
+      "kind": "file",
+      "id": "BZ.sync",
+      "path": "sync_demo_support.py",
+      "section": "BZ"
+    },
+    {
+      "n": 732,
+      "kind": "string",
+      "id": "BZ.sync_build",
+      "path": "package.json",
+      "value": "sync_demo_support.py",
+      "section": "BZ"
+    },
+    {
+      "n": 733,
+      "kind": "string",
+      "id": "BZ.limits_math",
+      "path": "support.schema.json",
+      "value": "limits_consistent",
+      "section": "BZ"
+    },
+    {
+      "n": 734,
       "kind": "string",
       "id": "A.dep.object",
       "path": "langs/rust/Cargo.toml",
@@ -5717,7 +5740,7 @@
       "section": "A"
     },
     {
-      "n": 732,
+      "n": 735,
       "kind": "string",
       "id": "A.dep.zip",
       "path": "langs/rust/Cargo.toml",
@@ -5725,7 +5748,7 @@
       "section": "A"
     },
     {
-      "n": 733,
+      "n": 736,
       "kind": "string",
       "id": "A.dep.tar",
       "path": "langs/rust/Cargo.toml",
@@ -5733,7 +5756,7 @@
       "section": "A"
     },
     {
-      "n": 734,
+      "n": 737,
       "kind": "string",
       "id": "A.dep.flate2",
       "path": "langs/rust/Cargo.toml",
@@ -5741,7 +5764,7 @@
       "section": "A"
     },
     {
-      "n": 735,
+      "n": 738,
       "kind": "string",
       "id": "A.dep.gimli",
       "path": "langs/rust/Cargo.toml",
@@ -5749,7 +5772,7 @@
       "section": "A"
     },
     {
-      "n": 736,
+      "n": 739,
       "kind": "string",
       "id": "A.dep.wasmparser",
       "path": "langs/rust/Cargo.toml",
@@ -5757,7 +5780,7 @@
       "section": "A"
     },
     {
-      "n": 737,
+      "n": 740,
       "kind": "string",
       "id": "A.feature.support-object",
       "path": "langs/rust/Cargo.toml",
@@ -5765,7 +5788,7 @@
       "section": "A"
     },
     {
-      "n": 738,
+      "n": 741,
       "kind": "string",
       "id": "A.feature.support-archive",
       "path": "langs/rust/Cargo.toml",
@@ -5773,7 +5796,7 @@
       "section": "A"
     },
     {
-      "n": 739,
+      "n": 742,
       "kind": "string",
       "id": "A.feature.support-gimli",
       "path": "langs/rust/Cargo.toml",
@@ -5781,7 +5804,7 @@
       "section": "A"
     },
     {
-      "n": 740,
+      "n": 743,
       "kind": "string",
       "id": "A.feature.support-wasm",
       "path": "langs/rust/Cargo.toml",
@@ -5789,7 +5812,7 @@
       "section": "A"
     },
     {
-      "n": 741,
+      "n": 744,
       "kind": "string",
       "id": "A.feature.support-sleigh",
       "path": "langs/rust/Cargo.toml",
