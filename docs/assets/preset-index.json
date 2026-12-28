@@ -35,10 +35,12 @@
       "langs/rust/src/lib.rs",
       "langs/rust/src/hos.rs",
       "langs/rust/src/sleigh/mod.rs",
+      "scripts/prune_chunks.mjs",
       "hwt_analysis/induction.py",
       "langs/rust/src/align.rs",
       "src/twin-panel.ts",
       "src/mode.ts",
+      "src/support-panel.ts",
       "langs/rust/src/deadline.rs",
       "langs/rust/src/attractor.rs",
       "hwt_analysis/nas_driver.py",
@@ -61,6 +63,7 @@
       "langs/rust/src/nas.rs",
       "langs/ruby/vessel.rb",
       "hwt_analysis/runs.py",
+      "preset_check.py",
       "langs/bash/vessel.sh",
       "langs/rust/src/sleigh/decode.rs",
       "langs/lua/vessel.lua",
@@ -87,8 +90,8 @@
       "hwt_analysis/bundle_build.py",
       "langs/rust/src/sleigh/twin.rs",
       "public/assets/demo-bundle.json",
-      "README.md",
       "bundle.json",
+      "README.md",
       "src/remote-feed.ts",
       "langs/rust/src/vessel.rs",
       "src/vessel.ts",
@@ -102,7 +105,7 @@
       "gen_manifest.py",
       "MANIFEST.json"
     ],
-    "total": 99
+    "total": 102
   },
   "STATUS-Z/omarchy-fit": {
     "branch": "main",

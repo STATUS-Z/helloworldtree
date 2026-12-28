@@ -951,7 +951,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.2\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.3\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 

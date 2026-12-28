@@ -1,7 +1,7 @@
 {
   "name": "helloworldtree",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "description": "Artifact in, proof out. A vessel that renders what a system is rather than what it claims.",
   "scripts": {
