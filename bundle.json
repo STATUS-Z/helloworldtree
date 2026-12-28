@@ -17,13 +17,13 @@
       },
       {
         "claim": "registry.unclaimed",
-        "value": 21.0,
+        "value": 36.0,
         "evidence": "measured",
         "reason": null
       },
       {
         "claim": "registry.elapsed_ms",
-        "value": 0.9140199999999999,
+        "value": 3.282633,
         "evidence": "measured",
         "reason": null
       },
@@ -47,13 +47,13 @@
       },
       {
         "claim": "induction.files_seen",
-        "value": 21.0,
+        "value": 0.0,
         "evidence": "measured",
         "reason": null
       },
       {
         "claim": "induction.files_claimed",
-        "value": 21.0,
+        "value": 0.0,
         "evidence": "measured",
         "reason": null
       },
@@ -163,175 +163,48 @@
   "t": {
     "spans": [
       {
-        "id": "152fabec19f6",
+        "id": "71473a0fa64c",
         "parent_id": null,
         "name": "pyo3.run_with_deadline",
         "run_type": "pyo3",
-        "start_ms": 49211507.364241,
-        "end_ms": 49211643.72039,
-        "inputs": {
-          "args": [
-            "src",
-            12
-          ],
-          "kwargs": {}
-        },
-        "outputs": {
-          "result": [
-            {
-              "claim": "align.kind_closure",
-              "value": 1.0,
-              "evidence": "measured",
-              "reason": null
-            },
-            {
-              "claim": "registry.claimed",
-              "value": 0.0,
-              "evidence": "measured",
-              "reason": null
-            },
-            {
-              "claim": "registry.unclaimed",
-              "value": 21.0,
-              "evidence": "measured",
-              "reason": null
-            },
-            {
-              "claim": "registry.elapsed_ms",
-              "value": 0.9140199999999999,
-              "evidence": "measured",
-              "reason": null
-            },
-            {
-              "claim": "deadline.tau_2_ms",
-              "value": 12.0,
-              "evidence": "measured",
-              "reason": null
-            },
-            {
-              "claim": "rust.claimed",
-              "value": 0.0,
-              "evidence": "measured",
-              "reason": null
-            },
-            {
-              "claim": "rust.misses",
-              "value": 0.0,
-              "evidence": "measured",
-              "reason": null
-            }
-          ]
-        },
+        "start_ms": 2827579.3091760003,
+        "end_ms": 2828228.3631189996,
         "error": null
       },
       {
-        "id": "b4d84ae5587a",
+        "id": "d1d9f2de0957",
         "parent_id": null,
         "name": "induction.run",
         "run_type": "chain",
-        "start_ms": 49211643.759154,
-        "end_ms": 49211649.966575995,
-        "inputs": {
-          "args": [
-            "src"
-          ],
-          "kwargs": {
-            "tau_2_ms": 12
-          }
-        },
-        "outputs": {
-          "result": "InductionResult(files_seen=21, files_claimed=21, misses=[], rows=[{'claim': 'induction.files_seen', 'value': 21.0, 'evidence': 'measured', 'reason': None}, {'claim': 'induction.files_claimed', 'value'"
-        },
+        "start_ms": 2828228.413127,
+        "end_ms": 2829049.531565,
         "error": null
       },
       {
-        "id": "194d31216681",
+        "id": "29e436404ef9",
         "parent_id": null,
         "name": "nas.search",
         "run_type": "chain",
-        "start_ms": 49211650.019904,
-        "end_ms": 49211650.326604,
-        "inputs": {
-          "args": [
-            [
-              "python",
-              "typescript",
-              "rust",
-              "sleigh"
-            ]
-          ],
-          "kwargs": {
-            "tau_2_ms": 12,
-            "h": 48,
-            "acc_0": 0.5
-          }
-        },
-        "outputs": {
-          "result": "NasResult(best=Candidate(active=['python'], priorities=[0], granularity=100, slice_ms=12, e_log=0.1, latency_ms=12.0, accuracy=1.0, fitness=0.9, admissible=True), evaluated=15, rows=[{'claim': 'nas.ev"
-        },
+        "start_ms": 2829049.58552,
+        "end_ms": 2829050.0688070003,
         "error": null
       },
       {
-        "id": "5bf2f82d9ad4",
+        "id": "b009588953a0",
         "parent_id": null,
         "name": "reconstruct.run",
         "run_type": "reconstruct",
-        "start_ms": 49213476.720437996,
-        "end_ms": 49213477.117668,
-        "inputs": {
-          "args": [
-            [
-              "p",
-              "x",
-              "y",
-              "s"
-            ],
-            [
-              [
-                "p",
-                "x"
-              ],
-              [
-                "p",
-                "y"
-              ],
-              [
-                "x",
-                "s"
-              ],
-              [
-                "y",
-                "s"
-              ]
-            ],
-            [
-              [
-                "u",
-                "v"
-              ]
-            ]
-          ],
-          "kwargs": {}
-        },
-        "outputs": {
-          "result": "ReconstructResult(e_obs=[('p', 'x'), ('p', 'y'), ('x', 's'), ('y', 's')], e_gen=[('u', 'v')], superstates=[('super:x+y', 'p', 's')], rows=[{'claim': 'reconstruct.union', 'value': 5.0, 'evidence': 'mea"
-        },
+        "start_ms": 2830056.166216,
+        "end_ms": 2830056.628844,
         "error": null
       },
       {
-        "id": "7eb380ad5daf",
+        "id": "7d7716928b4d",
         "parent_id": null,
         "name": "attractor.run",
         "run_type": "attractor",
-        "start_ms": 49213477.147578,
-        "end_ms": 49213477.227078,
-        "inputs": {
-          "args": [],
-          "kwargs": {}
-        },
-        "outputs": {
-          "result": "AttractorResult(iterates=20, converged=True, dead=False, activity=9.5367431640625e-07, rows=[{'claim': 'attractor.iterates', 'value': 20.0, 'evidence': 'measured', 'reason': None}, {'claim': 'attracto"
-        },
+        "start_ms": 2830056.6568489997,
+        "end_ms": 2830056.74032,
         "error": null
       }
     ],
@@ -371,13 +244,13 @@
     "induction": [
       {
         "claim": "induction.files_seen",
-        "value": 21.0,
+        "value": 0.0,
         "evidence": "measured",
         "reason": null
       },
       {
         "claim": "induction.files_claimed",
-        "value": 21.0,
+        "value": 0.0,
         "evidence": "measured",
         "reason": null
       },
@@ -425,58 +298,6 @@
       }
     ]
   },
-  "checkpoints": [
-    {
-      "id": "1",
-      "label": "induction-1",
-      "state": {
-        "files_seen": 21
-      }
-    },
-    {
-      "id": "2",
-      "label": "induction-2",
-      "state": {
-        "files_seen": 21
-      }
-    },
-    {
-      "id": "3",
-      "label": "induction-3",
-      "state": {
-        "files_seen": 21
-      }
-    },
-    {
-      "id": "4",
-      "label": "induction-4",
-      "state": {
-        "files_seen": 21
-      }
-    },
-    {
-      "id": "5",
-      "label": "induction-5",
-      "state": {
-        "files_seen": 21
-      }
-    }
-  ],
-  "interrupts": [],
-  "sem": [
-    {
-      "claim": "sem.decode",
-      "value": 2.0,
-      "evidence": "measured",
-      "reason": null
-    },
-    {
-      "claim": "sem.encode",
-      "value": null,
-      "evidence": "refusal",
-      "reason": "encode: inverse not yet exact"
-    }
-  ],
   "detect": {
     "score": 0.0,
     "class": "NONE",
@@ -484,7 +305,7 @@
     "weights": {},
     "root": "/home/zanta/Work/helloworldtree",
     "gate_row": {
-      "claim": "detect.class",
+      "claim": "detect.route",
       "value": 0.0,
       "evidence": "measured",
       "reason": null
@@ -620,180 +441,211 @@
       }
     ]
   },
-  "vessel": "hwt_analysis.bundle_build:build",
-  "generated_at": "2026-12-20T13:12:09.539803Z",
+  "sem": [
+    {
+      "claim": "sem.decode",
+      "value": 2.0,
+      "evidence": "measured",
+      "reason": null
+    },
+    {
+      "claim": "sem.encode",
+      "value": null,
+      "evidence": "refusal",
+      "reason": "encode: inverse not yet exact"
+    }
+  ],
+  "runs": [
+    {
+      "claim": "runs.local",
+      "value": 2.0,
+      "evidence": "measured",
+      "reason": null
+    },
+    {
+      "claim": "runs.global",
+      "value": null,
+      "evidence": "refusal",
+      "reason": "runs.global: static hosting cannot write its own counter; no writable endpoint exists on GitHub Pages"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "1",
+      "label": "induction-1",
+      "state": {
+        "files_seen": 0
+      }
+    },
+    {
+      "id": "2",
+      "label": "induction-2",
+      "state": {
+        "files_seen": 0
+      }
+    },
+    {
+      "id": "3",
+      "label": "induction-3",
+      "state": {
+        "files_seen": 0
+      }
+    },
+    {
+      "id": "4",
+      "label": "induction-4",
+      "state": {
+        "files_seen": 0
+      }
+    },
+    {
+      "id": "5",
+      "label": "induction-5",
+      "state": {
+        "files_seen": 0
+      }
+    }
+  ],
+  "interrupts": [],
+  "banner": null,
+  "vessel": null,
+  "generated_at": null,
+  "support": {
+    "rows": [],
+    "coverage": [
+      {
+        "claim": "support.coverage.registry",
+        "value": 89.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.coverage.detected",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.coverage.admitted",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.coverage.refused",
+        "value": 0.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ],
+    "registry": [
+      {
+        "claim": "support.registry.schema",
+        "value": 1.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.targets",
+        "value": 89.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.families",
+        "value": 10.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.providers",
+        "value": 6.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.returns_consistent",
+        "value": 89.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.registry.returns_total",
+        "value": 89.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.architectures.hwt-gimli",
+        "value": 4.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.architectures.hwt-object",
+        "value": 7.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.architectures.hwt-sleigh",
+        "value": 2.0,
+        "evidence": "measured",
+        "reason": null
+      },
+      {
+        "claim": "support.architectures.hwt-wasm",
+        "value": 2.0,
+        "evidence": "measured",
+        "reason": null
+      }
+    ]
+  },
   "gate": [],
   "spans": [
     {
-      "id": "152fabec19f6",
+      "id": "71473a0fa64c",
       "parent_id": null,
       "name": "pyo3.run_with_deadline",
       "run_type": "pyo3",
-      "start_ms": 49211507.364241,
-      "end_ms": 49211643.72039,
-      "inputs": {
-        "args": [
-          "src",
-          12
-        ],
-        "kwargs": {}
-      },
-      "outputs": {
-        "result": [
-          {
-            "claim": "align.kind_closure",
-            "value": 1.0,
-            "evidence": "measured",
-            "reason": null
-          },
-          {
-            "claim": "registry.claimed",
-            "value": 0.0,
-            "evidence": "measured",
-            "reason": null
-          },
-          {
-            "claim": "registry.unclaimed",
-            "value": 21.0,
-            "evidence": "measured",
-            "reason": null
-          },
-          {
-            "claim": "registry.elapsed_ms",
-            "value": 0.9140199999999999,
-            "evidence": "measured",
-            "reason": null
-          },
-          {
-            "claim": "deadline.tau_2_ms",
-            "value": 12.0,
-            "evidence": "measured",
-            "reason": null
-          },
-          {
-            "claim": "rust.claimed",
-            "value": 0.0,
-            "evidence": "measured",
-            "reason": null
-          },
-          {
-            "claim": "rust.misses",
-            "value": 0.0,
-            "evidence": "measured",
-            "reason": null
-          }
-        ]
-      },
+      "start_ms": 2827579.3091760003,
+      "end_ms": 2828228.3631189996,
       "error": null
     },
     {
-      "id": "b4d84ae5587a",
+      "id": "d1d9f2de0957",
       "parent_id": null,
       "name": "induction.run",
       "run_type": "chain",
-      "start_ms": 49211643.759154,
-      "end_ms": 49211649.966575995,
-      "inputs": {
-        "args": [
-          "src"
-        ],
-        "kwargs": {
-          "tau_2_ms": 12
-        }
-      },
-      "outputs": {
-        "result": "InductionResult(files_seen=21, files_claimed=21, misses=[], rows=[{'claim': 'induction.files_seen', 'value': 21.0, 'evidence': 'measured', 'reason': None}, {'claim': 'induction.files_claimed', 'value'"
-      },
+      "start_ms": 2828228.413127,
+      "end_ms": 2829049.531565,
       "error": null
     },
     {
-      "id": "194d31216681",
+      "id": "29e436404ef9",
       "parent_id": null,
       "name": "nas.search",
       "run_type": "chain",
-      "start_ms": 49211650.019904,
-      "end_ms": 49211650.326604,
-      "inputs": {
-        "args": [
-          [
-            "python",
-            "typescript",
-            "rust",
-            "sleigh"
-          ]
-        ],
-        "kwargs": {
-          "tau_2_ms": 12,
-          "h": 48,
-          "acc_0": 0.5
-        }
-      },
-      "outputs": {
-        "result": "NasResult(best=Candidate(active=['python'], priorities=[0], granularity=100, slice_ms=12, e_log=0.1, latency_ms=12.0, accuracy=1.0, fitness=0.9, admissible=True), evaluated=15, rows=[{'claim': 'nas.ev"
-      },
+      "start_ms": 2829049.58552,
+      "end_ms": 2829050.0688070003,
       "error": null
     },
     {
-      "id": "5bf2f82d9ad4",
+      "id": "b009588953a0",
       "parent_id": null,
       "name": "reconstruct.run",
       "run_type": "reconstruct",
-      "start_ms": 49213476.720437996,
-      "end_ms": 49213477.117668,
-      "inputs": {
-        "args": [
-          [
-            "p",
-            "x",
-            "y",
-            "s"
-          ],
-          [
-            [
-              "p",
-              "x"
-            ],
-            [
-              "p",
-              "y"
-            ],
-            [
-              "x",
-              "s"
-            ],
-            [
-              "y",
-              "s"
-            ]
-          ],
-          [
-            [
-              "u",
-              "v"
-            ]
-          ]
-        ],
-        "kwargs": {}
-      },
-      "outputs": {
-        "result": "ReconstructResult(e_obs=[('p', 'x'), ('p', 'y'), ('x', 's'), ('y', 's')], e_gen=[('u', 'v')], superstates=[('super:x+y', 'p', 's')], rows=[{'claim': 'reconstruct.union', 'value': 5.0, 'evidence': 'mea"
-      },
+      "start_ms": 2830056.166216,
+      "end_ms": 2830056.628844,
       "error": null
     },
     {
-      "id": "7eb380ad5daf",
+      "id": "7d7716928b4d",
       "parent_id": null,
       "name": "attractor.run",
       "run_type": "attractor",
-      "start_ms": 49213477.147578,
-      "end_ms": 49213477.227078,
-      "inputs": {
-        "args": [],
-        "kwargs": {}
-      },
-      "outputs": {
-        "result": "AttractorResult(iterates=20, converged=True, dead=False, activity=9.5367431640625e-07, rows=[{'claim': 'attractor.iterates', 'value': 20.0, 'evidence': 'measured', 'reason': None}, {'claim': 'attracto"
-      },
+      "start_ms": 2830056.6568489997,
+      "end_ms": 2830056.74032,
       "error": null
     }
   ]

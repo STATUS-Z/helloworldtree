@@ -1,6 +1,6 @@
 # Hello World Tree
 
-**Stable 1.0.8.** The vessel is complete and operational: every claim is a gate
+**Stable 1.0.9.** The vessel is complete and operational: every claim is a gate
 row in `gates/status.json`, every artifact is an item in `MANIFEST.json`, and
 both are re-runnable.
 
@@ -343,8 +343,11 @@ npm run build    # → docs/
 The page renders the registry with no service running. The analysis service is optional by design: a
 fresh clone should be readable without starting a process, and only analysis results should require one.
 
-The service listens on loopback between ports **8930–8933**, bound to `127.0.0.1` and never `0.0.0.0`. A
-tool that reads source code must not be reachable from the network.
+The service listens on **`127.0.0.1:2024`** by default, bound to loopback and
+never `0.0.0.0`. A tool that reads source code must not be reachable from the
+network. The page probes that port first, then `8930`–`8933` for a service
+started on an alternate one; the two lists must stay in step, and the manifest
+pins both literals so a change on one side fails the gate.
 
 ## Status
 

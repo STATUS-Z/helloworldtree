@@ -22,7 +22,13 @@ import {
 } from "./remote-feed";
 import { feedGrowth, type GrowthSequence } from "./growth";
 import { DEFAULT_JOB_CAP } from "./hos-schedule";
-import { DEMO_BANNER, isLocalhost, loadBundle, renderBanner } from "./mode";
+import {
+  DEMO_BANNER,
+  isLocalhost,
+  loadBundle,
+  renderBanner,
+  SERVICE_PORTS,
+} from "./mode";
 import { renderGateTable, type GateRow } from "./gate";
 import { renderNpcPanel } from "./npc-panel";
 import { renderVpowerPanel } from "./vpower-panel";
@@ -39,7 +45,6 @@ import { renderSpanTree } from "./span-tree";
 import { renderCheckpoints } from "./checkpoint";
 import { renderInterrupt } from "./interrupt";
 
-const SERVICE_PORTS = [8930, 8931, 8932, 8933] as const;
 const HOLD_MS = 4800;
 const MORPH_MS = 4800;
 const GROWTH_MORPH_MS = 2800;

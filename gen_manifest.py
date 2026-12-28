@@ -792,6 +792,24 @@ add("file", id="CA.panel", path="src/twin-panel.ts", section="CA")
 add("signature", id="CA.render", path="src/twin-panel.ts",
     value="export function renderTwinPanel", section="CA")
 add("symbol", id="CA.wired", path="src/main.ts", value="renderTwinPanel", section="CA")
+# The page and the CLI must agree on the service port. They did not once: the
+# page probed 8930-8933 and `hwt dev` bound 2024, so live mode was unreachable
+# and nothing caught it because each side was internally consistent.
+add("string", id="CA.port_cli", path="hwt_cli/cli.py", value="DEFAULT_PORT = 2024",
+    section="CA")
+# One list drives both discovery and the fetch. There were two, so breaking the
+# probe list left live mode working and a mutation test passed when it should not.
+add("string", id="CB3.ports", path="src/mode.ts",
+    value="export const SERVICE_PORTS = [2024", section="CB3")
+add("string", id="CB3.loopback", path="src/mode.ts",
+    value="SERVICE_PORTS[0]", section="CB3")
+add("file", id="CB3.live_check", path="live_check.py", section="CB3")
+add("string", id="CB3.live_gate", path="verify_full.py", value="web.live_mode",
+    section="CB3")
+add("endpoint", id="CB3.status", value="/status", section="CB3")
+add("endpoint", id="CB3.bundle", value="/bundle", section="CB3")
+add("string", id="CB3.cors", path="hwt_api/server.py", value="allow_origin_regex",
+    section="CB3")
 add("string", id="CA.demo", path="public/assets/demo-bundle.json",
     value='"twin"', section="CA")
 
@@ -951,7 +969,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.8\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.9\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 

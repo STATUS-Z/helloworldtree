@@ -32,10 +32,16 @@ BUNDLE_PATH = Path(__file__).resolve().parents[1] / "bundle.json"
 app = FastAPI(title="hwt dev", version="0.1.0")
 
 # The Pages build never calls this server, but a local browser at a different
-# port does. Loopback only.
+# port does. Loopback only — a tool that reads source code must not be reachable
+# from the network.
+#
+# `allow_origins` was pinned to Vite's dev port 5173, which meant the *built*
+# page — served by anything else, including this repo's own `browser_check.py`
+# on an ephemeral port — could not read a single response. A regex over loopback
+# origins covers every local port without opening the server to the network.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -50,6 +56,40 @@ def _bundle() -> dict[str, Any]:
             "note": "no bundle.json yet; run the induction to produce one",
         }
     return json.loads(BUNDLE_PATH.read_text())
+
+
+@app.get("/status")
+def status() -> dict[str, Any]:
+    """The liveness probe `findService()` looks for.
+
+    Without this the page probed `/status`, got 404, and concluded no service
+    was running — so `hwt dev` started a server that live mode could never find,
+    no matter which port it bound. The shape is deliberately small: the page
+    only needs to know something is there and which mode it is in.
+    """
+    return {
+        "ok": True,
+        "service": "hwt dev",
+        "version": app.version,
+        "mode": _bundle().get("mode", "live"),
+        "bundle": BUNDLE_PATH.exists(),
+    }
+
+
+@app.get("/bundle")
+def bundle_endpoint() -> dict[str, Any]:
+    """The whole bundle, in the shape the panels read.
+
+    `/graph` flattens `g.v` into `nodes` and drops every other quarter, which is
+    right for the vessel renderer and wrong for everything else: the panel
+    renderer reads `g`, `c`, `p`, `sem`, `runs`, `detect`, `support` and so on.
+    Live mode fetched `/graph`, got four keys, and could only ever render an
+    empty panel column — so it silently fell back to demo even with a service
+    running on the right port.
+
+    This serves the artifact itself, unflattened.
+    """
+    return _bundle()
 
 
 @app.get("/graph")

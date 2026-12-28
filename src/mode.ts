@@ -10,7 +10,20 @@
 export const DEMO_BANNER =
   "Design preview — measurements shown are examples; refusals are real.";
 
-export const LOOPBACK = "http://127.0.0.1:2024";
+/** The ports a local `hwt dev` may be on, in probe order.
+ *
+ * One list, used by both discovery and the bundle fetch. There were two before:
+ * `LOOPBACK` hardcoded port 2024 for the fetch and `SERVICE_PORTS` drove only
+ * the `data-service` label, so changing the probe list could not break live mode
+ * and a check that mutated it still passed. One list means one thing to get
+ * wrong, and the live-mode check catches it.
+ *
+ * Must include `DEFAULT_PORT` from `hwt_cli/cli.py`; the manifest pins both.
+ */
+export const SERVICE_PORTS = [2024, 8930, 8931, 8932, 8933] as const;
+
+/** The first address to try for a live bundle. */
+export const LOOPBACK = `http://127.0.0.1:${SERVICE_PORTS[0]}`;
 
 /**
  * The demo bundle's URL.
@@ -66,7 +79,10 @@ async function fetchJSON(url: string, timeoutMs = 1200): Promise<unknown> {
 export async function loadBundle(host: string = location.hostname): Promise<LoadedBundle> {
   if (isLocalhost(host)) {
     try {
-      const bundle = (await fetchJSON(`${LOOPBACK}/graph`)) as Record<string, unknown>;
+      // `/bundle`, not `/graph`. `/graph` flattens the graph quarter into
+      // `nodes`/`edges` and drops the rest, so the panels received four keys and
+      // rendered nothing — live mode looked like it had never connected.
+      const bundle = (await fetchJSON(`${LOOPBACK}/bundle`, 5000)) as Record<string, unknown>;
       return { mode: "live", bundle, banner: null };
     } catch {
       // Fall through to the demo bundle.

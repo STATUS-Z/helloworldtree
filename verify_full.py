@@ -492,6 +492,7 @@ def _run_web_checks() -> list[Result]:
         ("web.parse_gate", ["node", "scripts/parse_gate.mjs"]),
         ("web.browser_render", [sys.executable, "browser_check.py"]),
         ("web.preset_feed", [sys.executable, "preset_check.py"]),
+        ("web.live_mode", [sys.executable, "live_check.py"]),
     ]
     out: list[Result] = []
     for name, cmd in checks:
