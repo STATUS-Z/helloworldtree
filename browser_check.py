@@ -304,7 +304,13 @@ def run_browser(binary: str, url: str, headful: bool, timeout: int = 120) -> tup
         args = [
             binary,
             "--headless=new",
-            "--disable-gpu",
+            # SwiftShader rather than `--disable-gpu`: disabling the GPU leaves
+            # the page with no WebGL at all, so the vessel silently disappears
+            # and every content check still passes. Software rasterization gives
+            # a real WebGL 2.0 context on a machine with no video card, which is
+            # what makes the render check meaningful here.
+            "--use-angle=swiftshader",
+            "--enable-unsafe-swiftshader",
             "--no-sandbox",
             "--disable-dev-shm-usage",
             "--enable-logging=stderr",
@@ -556,6 +562,19 @@ def _check(binary: str, url: str, httpd, headful: bool) -> int:
             "closure summary present"
             if "forms close both directions" in dom
             else "summary absent",
+        )
+    )
+
+    # The vessel is the point of the page. A missing WebGL context makes it
+    # vanish while every panel check still passes, so the absence of the
+    # `unavailable` marker is the only DOM evidence that the renderer started.
+    checks.append(
+        (
+            "vessel renderer started",
+            'data-vessel="unavailable"' not in dom,
+            "WebGL context created"
+            if 'data-vessel="unavailable"' not in dom
+            else "no WebGL — vessel did not start",
         )
     )
 

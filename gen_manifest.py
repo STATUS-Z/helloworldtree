@@ -847,6 +847,13 @@ add("string", id="CB.webgl_optional", path="src/main.ts", value="let renderer: V
     section="CB")
 add("string", id="CB.webgl_loop", path="src/main.ts", value="if (renderer) {",
     section="CB")
+# Software rasterization, so a machine with no video card still gets a real
+# WebGL 2.0 context. `--disable-gpu` removed WebGL entirely, which made the
+# vessel vanish while every content check passed.
+add("string", id="CB.swiftshader", path="browser_check.py",
+    value="--use-angle=swiftshader", section="CB")
+add("string", id="CB.vessel_started", path="browser_check.py",
+    value="vessel renderer started", section="CB")
 
 # --- CB2. the twin runs in the page --------------------------------------
 #
