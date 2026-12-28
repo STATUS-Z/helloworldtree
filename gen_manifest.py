@@ -41,7 +41,7 @@ def add(kind: str, **kw) -> None:
 
 # --- A. Rust crate: dependencies and features ------------------------------
 
-for dep in ("serde", "serde_json", "sha2", "pyo3", "libsla", "sleigh-config"):
+for dep in ("serde", "serde_json", "pyo3", "libsla", "sleigh-config"):
     add("string", id=f"A.dep.{dep}", path="langs/rust/Cargo.toml", value=dep,
         section="A")
 
@@ -951,7 +951,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.7\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.8\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 

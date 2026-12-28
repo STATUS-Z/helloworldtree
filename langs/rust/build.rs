@@ -12,9 +12,13 @@ use std::path::Path;
 use std::process::Command;
 
 fn main() {
-    // Re-run when the specs or this script change.
-    println!("cargo:rerun-if-changed=../../sleigh/x86_minimal.slaspec");
-    println!("cargo:rerun-if-changed=../../sleigh/pcode.pspec");
+    // The specs live at `langs/sleigh/`, not the repository root. This script's
+    // CWD is `langs/rust`, so the relative path needs one `..`, not two — with
+    // two it looked for `<repo>/sleigh/`, which does not exist, and the build
+    // warned "spec missing" on every run while the files sat one directory over.
+    let spec_dir = Path::new("../sleigh");
+    println!("cargo:rerun-if-changed=../sleigh/x86_minimal.slaspec");
+    println!("cargo:rerun-if-changed=../sleigh/pcode.pspec");
     println!("cargo:rerun-if-changed=build.rs");
 
     let sleigh_enabled = std::env::var("CARGO_FEATURE_SLEIGH").is_ok();
@@ -23,7 +27,6 @@ fn main() {
         return;
     }
 
-    let spec_dir = Path::new("../../sleigh");
     let slaspec = spec_dir.join("x86_minimal.slaspec");
     if !slaspec.exists() {
         println!("cargo:warning=sleigh spec missing at {}", slaspec.display());
