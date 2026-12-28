@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "total": 759,
-  "auditable": 744,
+  "total": 761,
+  "auditable": 746,
   "untouched": 15,
-  "sections": 74,
+  "sections": 75,
   "items": [
     {
       "n": 1,
@@ -4901,20 +4901,36 @@
     {
       "n": 628,
       "kind": "string",
+      "id": "CB6.constructors",
+      "path": "src/twin.ts",
+      "value": "constructed \u00b7 ",
+      "section": "CB6"
+    },
+    {
+      "n": 629,
+      "kind": "string",
+      "id": "CB6.count",
+      "path": "browser_check.py",
+      "value": "closed >= 9",
+      "section": "CB6"
+    },
+    {
+      "n": 630,
+      "kind": "string",
       "id": "CA.demo",
       "path": "public/assets/demo-bundle.json",
       "value": "\"twin\"",
       "section": "CA"
     },
     {
-      "n": 629,
+      "n": 631,
       "kind": "file",
       "id": "CB.harness",
       "path": "browser_check.py",
       "section": "CB"
     },
     {
-      "n": 630,
+      "n": 632,
       "kind": "string",
       "id": "CB.target",
       "path": "vite.config.ts",
@@ -4922,7 +4938,7 @@
       "section": "CB"
     },
     {
-      "n": 631,
+      "n": 633,
       "kind": "string",
       "id": "CB.base",
       "path": "browser_check.py",
@@ -4930,7 +4946,7 @@
       "section": "CB"
     },
     {
-      "n": 632,
+      "n": 634,
       "kind": "string",
       "id": "CB.symlink",
       "path": "browser_check.py",
@@ -4938,7 +4954,7 @@
       "section": "CB"
     },
     {
-      "n": 633,
+      "n": 635,
       "kind": "string",
       "id": "CB.marker_load",
       "path": "src/main.ts",
@@ -4946,7 +4962,7 @@
       "section": "CB"
     },
     {
-      "n": 634,
+      "n": 636,
       "kind": "string",
       "id": "CB.marker_panels",
       "path": "src/main.ts",
@@ -4954,7 +4970,7 @@
       "section": "CB"
     },
     {
-      "n": 635,
+      "n": 637,
       "kind": "string",
       "id": "CB.base_url",
       "path": "src/mode.ts",
@@ -4962,7 +4978,7 @@
       "section": "CB"
     },
     {
-      "n": 636,
+      "n": 638,
       "kind": "string",
       "id": "CB.check.panels_mounted",
       "path": "browser_check.py",
@@ -4970,7 +4986,7 @@
       "section": "CB"
     },
     {
-      "n": 637,
+      "n": 639,
       "kind": "string",
       "id": "CB.check.bundle_loaded",
       "path": "browser_check.py",
@@ -4978,7 +4994,7 @@
       "section": "CB"
     },
     {
-      "n": 638,
+      "n": 640,
       "kind": "string",
       "id": "CB.check.run_counter_rendered",
       "path": "browser_check.py",
@@ -4986,7 +5002,7 @@
       "section": "CB"
     },
     {
-      "n": 639,
+      "n": 641,
       "kind": "string",
       "id": "CB.check.demo_banner_rendered",
       "path": "browser_check.py",
@@ -4994,7 +5010,7 @@
       "section": "CB"
     },
     {
-      "n": 640,
+      "n": 642,
       "kind": "string",
       "id": "CB.check.no_console_errors",
       "path": "browser_check.py",
@@ -5002,14 +5018,14 @@
       "section": "CB"
     },
     {
-      "n": 641,
+      "n": 643,
       "kind": "file",
       "id": "CB.parse_gate",
       "path": "scripts/parse_gate.mjs",
       "section": "CB"
     },
     {
-      "n": 642,
+      "n": 644,
       "kind": "string",
       "id": "CB.parse_floor",
       "path": "scripts/parse_gate.mjs",
@@ -5017,7 +5033,7 @@
       "section": "CB"
     },
     {
-      "n": 643,
+      "n": 645,
       "kind": "string",
       "id": "CB.ban.qq=",
       "path": "scripts/parse_gate.mjs",
@@ -5025,7 +5041,7 @@
       "section": "CB"
     },
     {
-      "n": 644,
+      "n": 646,
       "kind": "string",
       "id": "CB.ban.pp=",
       "path": "scripts/parse_gate.mjs",
@@ -5033,7 +5049,7 @@
       "section": "CB"
     },
     {
-      "n": 645,
+      "n": 647,
       "kind": "string",
       "id": "CB.ban.aa=",
       "path": "scripts/parse_gate.mjs",
@@ -5041,7 +5057,7 @@
       "section": "CB"
     },
     {
-      "n": 646,
+      "n": 648,
       "kind": "string",
       "id": "CB.gecko",
       "path": "browser_check.py",
@@ -5049,7 +5065,7 @@
       "section": "CB"
     },
     {
-      "n": 647,
+      "n": 649,
       "kind": "string",
       "id": "CB.gecko_check",
       "path": "browser_check.py",
@@ -5057,7 +5073,7 @@
       "section": "CB"
     },
     {
-      "n": 648,
+      "n": 650,
       "kind": "string",
       "id": "CB.persist",
       "path": "browser_check.py",
@@ -5065,7 +5081,7 @@
       "section": "CB"
     },
     {
-      "n": 649,
+      "n": 651,
       "kind": "string",
       "id": "CB.webgl_guard",
       "path": "src/main.ts",
@@ -5073,7 +5089,7 @@
       "section": "CB"
     },
     {
-      "n": 650,
+      "n": 652,
       "kind": "string",
       "id": "CB.webgl_optional",
       "path": "src/main.ts",
@@ -5081,7 +5097,7 @@
       "section": "CB"
     },
     {
-      "n": 651,
+      "n": 653,
       "kind": "string",
       "id": "CB.webgl_loop",
       "path": "src/main.ts",
@@ -5089,7 +5105,7 @@
       "section": "CB"
     },
     {
-      "n": 652,
+      "n": 654,
       "kind": "string",
       "id": "CB.swiftshader",
       "path": "browser_check.py",
@@ -5097,7 +5113,7 @@
       "section": "CB"
     },
     {
-      "n": 653,
+      "n": 655,
       "kind": "string",
       "id": "CB.vessel_started",
       "path": "browser_check.py",
@@ -5105,28 +5121,28 @@
       "section": "CB"
     },
     {
-      "n": 654,
+      "n": 656,
       "kind": "file",
       "id": "CB2.twin_ts",
       "path": "src/twin.ts",
       "section": "CB2"
     },
     {
-      "n": 655,
+      "n": 657,
       "kind": "file",
       "id": "CB2.parity",
       "path": "twin_parity.py",
       "section": "CB2"
     },
     {
-      "n": 656,
+      "n": 658,
       "kind": "file",
       "id": "CB2.probe",
       "path": "scripts/twin_probe.mjs",
       "section": "CB2"
     },
     {
-      "n": 657,
+      "n": 659,
       "kind": "string",
       "id": "CB2.sym.decode",
       "path": "src/twin.ts",
@@ -5134,7 +5150,7 @@
       "section": "CB2"
     },
     {
-      "n": 658,
+      "n": 660,
       "kind": "string",
       "id": "CB2.sym.encode",
       "path": "src/twin.ts",
@@ -5142,7 +5158,7 @@
       "section": "CB2"
     },
     {
-      "n": 659,
+      "n": 661,
       "kind": "string",
       "id": "CB2.sym.roundTrip",
       "path": "src/twin.ts",
@@ -5150,7 +5166,7 @@
       "section": "CB2"
     },
     {
-      "n": 660,
+      "n": 662,
       "kind": "string",
       "id": "CB2.sym.roundTripReverse",
       "path": "src/twin.ts",
@@ -5158,7 +5174,7 @@
       "section": "CB2"
     },
     {
-      "n": 661,
+      "n": 663,
       "kind": "string",
       "id": "CB2.sym.proveForms",
       "path": "src/twin.ts",
@@ -5166,7 +5182,7 @@
       "section": "CB2"
     },
     {
-      "n": 662,
+      "n": 664,
       "kind": "string",
       "id": "CB2.sym.REGISTERS",
       "path": "src/twin.ts",
@@ -5174,7 +5190,7 @@
       "section": "CB2"
     },
     {
-      "n": 663,
+      "n": 665,
       "kind": "string",
       "id": "CB2.mark.twin_no_parse",
       "path": "src/twin.ts",
@@ -5182,7 +5198,7 @@
       "section": "CB2"
     },
     {
-      "n": 664,
+      "n": 666,
       "kind": "string",
       "id": "CB2.mark.twin_no_encode",
       "path": "src/twin.ts",
@@ -5190,7 +5206,7 @@
       "section": "CB2"
     },
     {
-      "n": 665,
+      "n": 667,
       "kind": "string",
       "id": "CB2.attr.forward",
       "path": "src/twin-panel.ts",
@@ -5198,7 +5214,7 @@
       "section": "CB2"
     },
     {
-      "n": 666,
+      "n": 668,
       "kind": "string",
       "id": "CB2.attr.reverse",
       "path": "src/twin-panel.ts",
@@ -5206,7 +5222,7 @@
       "section": "CB2"
     },
     {
-      "n": 667,
+      "n": 669,
       "kind": "string",
       "id": "CB2.panel_runs",
       "path": "src/twin-panel.ts",
@@ -5214,7 +5230,7 @@
       "section": "CB2"
     },
     {
-      "n": 668,
+      "n": 670,
       "kind": "string",
       "id": "CB2.check_ran",
       "path": "browser_check.py",
@@ -5222,7 +5238,7 @@
       "section": "CB2"
     },
     {
-      "n": 669,
+      "n": 671,
       "kind": "string",
       "id": "CB2.check_closure",
       "path": "browser_check.py",
@@ -5230,7 +5246,7 @@
       "section": "CB2"
     },
     {
-      "n": 670,
+      "n": 672,
       "kind": "string",
       "id": "CB2.parity_reverse",
       "path": "src/twin.ts",
@@ -5238,7 +5254,7 @@
       "section": "CB2"
     },
     {
-      "n": 671,
+      "n": 673,
       "kind": "string",
       "id": "CB2.parity_compare",
       "path": "twin_parity.py",
@@ -5246,7 +5262,7 @@
       "section": "CB2"
     },
     {
-      "n": 672,
+      "n": 674,
       "kind": "string",
       "id": "CB2.parity_ts",
       "path": "twin_parity.py",
@@ -5254,7 +5270,7 @@
       "section": "CB2"
     },
     {
-      "n": 673,
+      "n": 675,
       "kind": "string",
       "id": "CC.STATUS-Z.helloworldtree",
       "path": "src/remote-feed.ts",
@@ -5262,7 +5278,7 @@
       "section": "CC"
     },
     {
-      "n": 674,
+      "n": 676,
       "kind": "string",
       "id": "CC.btn.STATUS-Z.helloworldtree",
       "path": "index.html",
@@ -5270,7 +5286,7 @@
       "section": "CC"
     },
     {
-      "n": 675,
+      "n": 677,
       "kind": "string",
       "id": "CC.STATUS-Z.omarchy-fit",
       "path": "src/remote-feed.ts",
@@ -5278,7 +5294,7 @@
       "section": "CC"
     },
     {
-      "n": 676,
+      "n": 678,
       "kind": "string",
       "id": "CC.btn.STATUS-Z.omarchy-fit",
       "path": "index.html",
@@ -5286,7 +5302,7 @@
       "section": "CC"
     },
     {
-      "n": 677,
+      "n": 679,
       "kind": "string",
       "id": "CC.STATUS-Z.darkfiniyn",
       "path": "src/remote-feed.ts",
@@ -5294,7 +5310,7 @@
       "section": "CC"
     },
     {
-      "n": 678,
+      "n": 680,
       "kind": "string",
       "id": "CC.btn.STATUS-Z.darkfiniyn",
       "path": "index.html",
@@ -5302,7 +5318,7 @@
       "section": "CC"
     },
     {
-      "n": 679,
+      "n": 681,
       "kind": "string",
       "id": "CC.morluto.rea",
       "path": "src/remote-feed.ts",
@@ -5310,7 +5326,7 @@
       "section": "CC"
     },
     {
-      "n": 680,
+      "n": 682,
       "kind": "string",
       "id": "CC.btn.morluto.rea",
       "path": "index.html",
@@ -5318,14 +5334,14 @@
       "section": "CC"
     },
     {
-      "n": 681,
+      "n": 683,
       "kind": "file",
       "id": "CC.bake",
       "path": "bake_presets.py",
       "section": "CC"
     },
     {
-      "n": 682,
+      "n": 684,
       "kind": "string",
       "id": "CC.bake_out",
       "path": "bake_presets.py",
@@ -5333,7 +5349,7 @@
       "section": "CC"
     },
     {
-      "n": 683,
+      "n": 685,
       "kind": "string",
       "id": "CC.index_load",
       "path": "src/remote-feed.ts",
@@ -5341,7 +5357,7 @@
       "section": "CC"
     },
     {
-      "n": 684,
+      "n": 686,
       "kind": "string",
       "id": "CC.index_use",
       "path": "src/remote-feed.ts",
@@ -5349,14 +5365,14 @@
       "section": "CC"
     },
     {
-      "n": 685,
+      "n": 687,
       "kind": "file",
       "id": "CC.tarball",
       "path": "src/tarball.ts",
       "section": "CC"
     },
     {
-      "n": 686,
+      "n": 688,
       "kind": "string",
       "id": "CC.tar_gz",
       "path": "src/tarball.ts",
@@ -5364,7 +5380,7 @@
       "section": "CC"
     },
     {
-      "n": 687,
+      "n": 689,
       "kind": "string",
       "id": "CC.tar_ceil",
       "path": "src/remote-feed.ts",
@@ -5372,7 +5388,7 @@
       "section": "CC"
     },
     {
-      "n": 688,
+      "n": 690,
       "kind": "string",
       "id": "CC.on_demand",
       "path": "src/main.ts",
@@ -5380,7 +5396,7 @@
       "section": "CC"
     },
     {
-      "n": 689,
+      "n": 691,
       "kind": "string",
       "id": "CC.feed_preset",
       "path": "src/main.ts",
@@ -5388,7 +5404,7 @@
       "section": "CC"
     },
     {
-      "n": 690,
+      "n": 692,
       "kind": "string",
       "id": "CC.status_owner",
       "path": "src/main.ts",
@@ -5396,7 +5412,7 @@
       "section": "CC"
     },
     {
-      "n": 691,
+      "n": 693,
       "kind": "string",
       "id": "CD.export",
       "path": "hwt_analysis/runs.py",
@@ -5404,7 +5420,7 @@
       "section": "CD"
     },
     {
-      "n": 692,
+      "n": 694,
       "kind": "string",
       "id": "CD.hosted",
       "path": "hwt_analysis/runs.py",
@@ -5412,7 +5428,7 @@
       "section": "CD"
     },
     {
-      "n": 693,
+      "n": 695,
       "kind": "string",
       "id": "CD.merged",
       "path": "hwt_analysis/runs.py",
@@ -5420,7 +5436,7 @@
       "section": "CD"
     },
     {
-      "n": 694,
+      "n": 696,
       "kind": "string",
       "id": "CD.manual",
       "path": "hwt_analysis/runs.py",
@@ -5428,7 +5444,7 @@
       "section": "CD"
     },
     {
-      "n": 695,
+      "n": 697,
       "kind": "string",
       "id": "CD.panel_export",
       "path": "src/runs-panel.ts",
@@ -5436,7 +5452,7 @@
       "section": "CD"
     },
     {
-      "n": 696,
+      "n": 698,
       "kind": "symbol",
       "id": "CD.summary",
       "path": "hwt_analysis/runs.py",
@@ -5444,36 +5460,36 @@
       "section": "CD"
     },
     {
-      "n": 697,
+      "n": 699,
       "kind": "endpoint",
       "id": "CD.count",
       "value": "/runs/count",
       "section": "CD"
     },
     {
-      "n": 698,
+      "n": 700,
       "kind": "endpoint",
       "id": "CD.record",
       "value": "/runs/record",
       "section": "CD"
     },
     {
-      "n": 699,
+      "n": 701,
       "kind": "file",
       "id": "CE.changelog",
       "path": "CHANGELOG.md",
       "section": "CE"
     },
     {
-      "n": 700,
+      "n": 702,
       "kind": "string",
       "id": "CE.version",
       "path": "pyproject.toml",
-      "value": "version = \"1.0.12\"",
+      "value": "version = \"1.0.13\"",
       "section": "CE"
     },
     {
-      "n": 701,
+      "n": 703,
       "kind": "string",
       "id": "CE.stable",
       "path": "README.md",
@@ -5481,42 +5497,42 @@
       "section": "CE"
     },
     {
-      "n": 702,
+      "n": 704,
       "kind": "file",
       "id": "BU.support_schema",
       "path": "support.schema.json",
       "section": "BU"
     },
     {
-      "n": 703,
+      "n": 705,
       "kind": "file",
       "id": "BU.support_json",
       "path": "support.json",
       "section": "BU"
     },
     {
-      "n": 704,
+      "n": 706,
       "kind": "file",
       "id": "BU.support_mod",
       "path": "langs/rust/src/support/mod.rs",
       "section": "BU"
     },
     {
-      "n": 705,
+      "n": 707,
       "kind": "file",
       "id": "BU.support_row",
       "path": "langs/rust/src/support/row.rs",
       "section": "BU"
     },
     {
-      "n": 706,
+      "n": 708,
       "kind": "file",
       "id": "BU.support_providers",
       "path": "langs/rust/src/support/providers.rs",
       "section": "BU"
     },
     {
-      "n": 707,
+      "n": 709,
       "kind": "symbol",
       "id": "BU.support_quarter",
       "path": "langs/rust/src/support/mod.rs",
@@ -5524,7 +5540,7 @@
       "section": "BU"
     },
     {
-      "n": 708,
+      "n": 710,
       "kind": "symbol",
       "id": "BU.support_adm",
       "path": "langs/rust/src/support/row.rs",
@@ -5532,7 +5548,7 @@
       "section": "BU"
     },
     {
-      "n": 709,
+      "n": 711,
       "kind": "signature",
       "id": "BU.py_support_quarter",
       "path": "langs/rust/src/poc.rs",
@@ -5540,7 +5556,7 @@
       "section": "BU"
     },
     {
-      "n": 710,
+      "n": 712,
       "kind": "signature",
       "id": "BU.bundle_support",
       "path": "langs/rust/src/bundle.rs",
@@ -5548,7 +5564,7 @@
       "section": "BU"
     },
     {
-      "n": 711,
+      "n": 713,
       "kind": "string",
       "id": "BU.schema_ref",
       "path": "bundle.schema.json",
@@ -5556,7 +5572,7 @@
       "section": "BU"
     },
     {
-      "n": 712,
+      "n": 714,
       "kind": "string",
       "id": "BU.bundle_key",
       "path": "hwt_analysis/bundle_build.py",
@@ -5564,7 +5580,7 @@
       "section": "BU"
     },
     {
-      "n": 713,
+      "n": 715,
       "kind": "string",
       "id": "BU.sym.Provider",
       "path": "langs/rust/src/support/providers.rs",
@@ -5572,7 +5588,7 @@
       "section": "BU"
     },
     {
-      "n": 714,
+      "n": 716,
       "kind": "string",
       "id": "BU.sym.resolve",
       "path": "langs/rust/src/support/providers.rs",
@@ -5580,7 +5596,7 @@
       "section": "BU"
     },
     {
-      "n": 715,
+      "n": 717,
       "kind": "string",
       "id": "BU.sym.support_provider_not_compiled",
       "path": "langs/rust/src/support/providers.rs",
@@ -5588,7 +5604,7 @@
       "section": "BU"
     },
     {
-      "n": 716,
+      "n": 718,
       "kind": "string",
       "id": "BU.sym.support_provider_unavailable",
       "path": "langs/rust/src/support/providers.rs",
@@ -5596,7 +5612,7 @@
       "section": "BU"
     },
     {
-      "n": 717,
+      "n": 719,
       "kind": "string",
       "id": "BU.sym.support_selection_required",
       "path": "langs/rust/src/support/providers.rs",
@@ -5604,7 +5620,7 @@
       "section": "BU"
     },
     {
-      "n": 718,
+      "n": 720,
       "kind": "string",
       "id": "BU.sym.support_parse_refused",
       "path": "langs/rust/src/support/providers.rs",
@@ -5612,7 +5628,7 @@
       "section": "BU"
     },
     {
-      "n": 719,
+      "n": 721,
       "kind": "string",
       "id": "BU.math.admit",
       "path": "support.schema.json",
@@ -5620,7 +5636,7 @@
       "section": "BU"
     },
     {
-      "n": 720,
+      "n": 722,
       "kind": "string",
       "id": "BU.math.coverage",
       "path": "support.schema.json",
@@ -5628,7 +5644,7 @@
       "section": "BU"
     },
     {
-      "n": 721,
+      "n": 723,
       "kind": "absent",
       "id": "BU.no_http",
       "path": "langs/rust/src/support/providers.rs",
@@ -5636,7 +5652,7 @@
       "section": "BU"
     },
     {
-      "n": 722,
+      "n": 724,
       "kind": "absent",
       "id": "BU.no_subprocess",
       "path": "langs/rust/src/support/providers.rs",
@@ -5644,7 +5660,7 @@
       "section": "BU"
     },
     {
-      "n": 723,
+      "n": 725,
       "kind": "absent",
       "id": "BU.no_socket",
       "path": "langs/rust/src/support/providers.rs",
@@ -5652,7 +5668,7 @@
       "section": "BU"
     },
     {
-      "n": 724,
+      "n": 726,
       "kind": "string",
       "id": "BU.registry.families",
       "path": "support.json",
@@ -5660,7 +5676,7 @@
       "section": "BU"
     },
     {
-      "n": 725,
+      "n": 727,
       "kind": "string",
       "id": "BU.registry.providers",
       "path": "support.json",
@@ -5668,7 +5684,7 @@
       "section": "BU"
     },
     {
-      "n": 726,
+      "n": 728,
       "kind": "string",
       "id": "BU.registry.targets",
       "path": "support.json",
@@ -5676,7 +5692,7 @@
       "section": "BU"
     },
     {
-      "n": 727,
+      "n": 729,
       "kind": "string",
       "id": "BU.registry.arch",
       "path": "support.json",
@@ -5684,7 +5700,7 @@
       "section": "BU"
     },
     {
-      "n": 728,
+      "n": 730,
       "kind": "string",
       "id": "BV.attest_field",
       "path": "support.json",
@@ -5692,7 +5708,7 @@
       "section": "BV"
     },
     {
-      "n": 729,
+      "n": 731,
       "kind": "string",
       "id": "BV.attest_fn",
       "path": "langs/rust/src/support/mod.rs",
@@ -5700,7 +5716,7 @@
       "section": "BV"
     },
     {
-      "n": 730,
+      "n": 732,
       "kind": "string",
       "id": "BV.attest_row",
       "path": "langs/rust/src/support/mod.rs",
@@ -5708,7 +5724,7 @@
       "section": "BV"
     },
     {
-      "n": 731,
+      "n": 733,
       "kind": "string",
       "id": "BV.attest_math",
       "path": "support.schema.json",
@@ -5716,7 +5732,7 @@
       "section": "BV"
     },
     {
-      "n": 732,
+      "n": 734,
       "kind": "string",
       "id": "BV.catalogue",
       "path": "support.json",
@@ -5724,7 +5740,7 @@
       "section": "BV"
     },
     {
-      "n": 733,
+      "n": 735,
       "kind": "string",
       "id": "BV.catalogue_panel",
       "path": "src/support-panel.ts",
@@ -5732,7 +5748,7 @@
       "section": "BV"
     },
     {
-      "n": 734,
+      "n": 736,
       "kind": "string",
       "id": "BV.equality",
       "path": "langs/rust/src/support/mod.rs",
@@ -5740,14 +5756,14 @@
       "section": "BV"
     },
     {
-      "n": 735,
+      "n": 737,
       "kind": "file",
       "id": "BW.preset_check",
       "path": "preset_check.py",
       "section": "BW"
     },
     {
-      "n": 736,
+      "n": 738,
       "kind": "string",
       "id": "BW.preset_gate",
       "path": "verify_full.py",
@@ -5755,7 +5771,7 @@
       "section": "BW"
     },
     {
-      "n": 737,
+      "n": 739,
       "kind": "string",
       "id": "BW.linux_preset",
       "path": "src/remote-feed.ts",
@@ -5763,7 +5779,7 @@
       "section": "BW"
     },
     {
-      "n": 738,
+      "n": 740,
       "kind": "string",
       "id": "BW.api_bake",
       "path": "bake_presets.py",
@@ -5771,14 +5787,14 @@
       "section": "BW"
     },
     {
-      "n": 739,
+      "n": 741,
       "kind": "file",
       "id": "BX.prune",
       "path": "scripts/prune_chunks.mjs",
       "section": "BX"
     },
     {
-      "n": 740,
+      "n": 742,
       "kind": "string",
       "id": "BX.prune_build",
       "path": "package.json",
@@ -5786,14 +5802,14 @@
       "section": "BX"
     },
     {
-      "n": 741,
+      "n": 743,
       "kind": "file",
       "id": "BY.support_panel",
       "path": "src/support-panel.ts",
       "section": "BY"
     },
     {
-      "n": 742,
+      "n": 744,
       "kind": "string",
       "id": "BY.panel_mount",
       "path": "src/main.ts",
@@ -5801,7 +5817,7 @@
       "section": "BY"
     },
     {
-      "n": 743,
+      "n": 745,
       "kind": "string",
       "id": "BY.panel_check",
       "path": "browser_check.py",
@@ -5809,7 +5825,7 @@
       "section": "BY"
     },
     {
-      "n": 744,
+      "n": 746,
       "kind": "string",
       "id": "BY.demo_quarter",
       "path": "docs/assets/demo-bundle.json",
@@ -5817,14 +5833,14 @@
       "section": "BY"
     },
     {
-      "n": 745,
+      "n": 747,
       "kind": "file",
       "id": "BZ.sync",
       "path": "sync_demo_support.py",
       "section": "BZ"
     },
     {
-      "n": 746,
+      "n": 748,
       "kind": "string",
       "id": "BZ.sync_build",
       "path": "package.json",
@@ -5832,7 +5848,7 @@
       "section": "BZ"
     },
     {
-      "n": 747,
+      "n": 749,
       "kind": "string",
       "id": "BZ.twin_sync",
       "path": "sync_demo_support.py",
@@ -5840,7 +5856,7 @@
       "section": "BZ"
     },
     {
-      "n": 748,
+      "n": 750,
       "kind": "string",
       "id": "BZ.limits_math",
       "path": "support.schema.json",
@@ -5848,7 +5864,7 @@
       "section": "BZ"
     },
     {
-      "n": 749,
+      "n": 751,
       "kind": "string",
       "id": "A.dep.object",
       "path": "langs/rust/Cargo.toml",
@@ -5856,7 +5872,7 @@
       "section": "A"
     },
     {
-      "n": 750,
+      "n": 752,
       "kind": "string",
       "id": "A.dep.zip",
       "path": "langs/rust/Cargo.toml",
@@ -5864,7 +5880,7 @@
       "section": "A"
     },
     {
-      "n": 751,
+      "n": 753,
       "kind": "string",
       "id": "A.dep.tar",
       "path": "langs/rust/Cargo.toml",
@@ -5872,7 +5888,7 @@
       "section": "A"
     },
     {
-      "n": 752,
+      "n": 754,
       "kind": "string",
       "id": "A.dep.flate2",
       "path": "langs/rust/Cargo.toml",
@@ -5880,7 +5896,7 @@
       "section": "A"
     },
     {
-      "n": 753,
+      "n": 755,
       "kind": "string",
       "id": "A.dep.gimli",
       "path": "langs/rust/Cargo.toml",
@@ -5888,7 +5904,7 @@
       "section": "A"
     },
     {
-      "n": 754,
+      "n": 756,
       "kind": "string",
       "id": "A.dep.wasmparser",
       "path": "langs/rust/Cargo.toml",
@@ -5896,7 +5912,7 @@
       "section": "A"
     },
     {
-      "n": 755,
+      "n": 757,
       "kind": "string",
       "id": "A.feature.support-object",
       "path": "langs/rust/Cargo.toml",
@@ -5904,7 +5920,7 @@
       "section": "A"
     },
     {
-      "n": 756,
+      "n": 758,
       "kind": "string",
       "id": "A.feature.support-archive",
       "path": "langs/rust/Cargo.toml",
@@ -5912,7 +5928,7 @@
       "section": "A"
     },
     {
-      "n": 757,
+      "n": 759,
       "kind": "string",
       "id": "A.feature.support-gimli",
       "path": "langs/rust/Cargo.toml",
@@ -5920,7 +5936,7 @@
       "section": "A"
     },
     {
-      "n": 758,
+      "n": 760,
       "kind": "string",
       "id": "A.feature.support-wasm",
       "path": "langs/rust/Cargo.toml",
@@ -5928,7 +5944,7 @@
       "section": "A"
     },
     {
-      "n": 759,
+      "n": 761,
       "kind": "string",
       "id": "A.feature.support-sleigh",
       "path": "langs/rust/Cargo.toml",

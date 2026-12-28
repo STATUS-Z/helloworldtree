@@ -548,10 +548,13 @@ def _check(binary: str, url: str, httpd, headful: bool) -> int:
     # hex strings and every other check would still pass.
     closed = dom.count('data-forward="true"') + dom.count("data-forward='true'")
     rev = dom.count('data-reverse="true"') + dom.count("data-reverse='true'")
+    # Nine, not three: the page proves the three grammar forms plus six
+    # constructed instructions, so a drop back to three means the reverse
+    # direction for constructed instructions stopped running.
     checks.append(
         (
             "twin ran in the page",
-            closed >= 3 and rev >= 3,
+            closed >= 9 and rev >= 9,
             f"{closed} forward, {rev} reverse closed",
         )
     )

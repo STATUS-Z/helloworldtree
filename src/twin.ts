@@ -356,5 +356,42 @@ export function proveForms(): TwinFormProof[] {
       reason,
     });
   }
+
+  // Constructed instructions, the other direction.
+  //
+  // The loop above starts from bytes, so it proves `decode(encode(i)) == i` only
+  // for instructions that came out of a decode. The Rust twin's reverse test
+  // builds instructions with `mov_imm`/`mov_reg`/`add_imm8` and checks them, and
+  // the TypeScript constructors existed for the same reason but were never
+  // called — so the reverse direction was untested for any instruction a caller
+  // would actually construct.
+  const constructed: Array<[string, Instruction]> = [
+    ["mov eax, 0x42", movImm("eax", 0x42)],
+    ["mov edi, 0xffffffff", movImm("edi", 0xffffffff)],
+    ["mov eax, ebx", movReg("eax", "ebx")],
+    ["mov ebp, esi", movReg("ebp", "esi")],
+    ["add eax, 0x1", addImm8("eax", 0x01)],
+    ["add edi, 0xff", addImm8("edi", 0xff)],
+  ];
+  for (const [label, insn] of constructed) {
+    let ok = false;
+    let why: string | null = null;
+    try {
+      roundTripReverse(insn);
+      ok = true;
+    } catch (e) {
+      why = e instanceof Error ? e.message : String(e);
+    }
+    out.push({
+      name: `constructed · ${label}`,
+      bytes: hexBytes(encode(insn)),
+      disassembly: disassembly(insn),
+      forward: ok,
+      reverse: ok,
+      evidence: "measured",
+      reason: why,
+    });
+  }
+
   return out;
 }

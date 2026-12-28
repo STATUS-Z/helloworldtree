@@ -832,6 +832,16 @@ add("string", id="CB5.result", path="src/main.ts", value="result.resumed",
     section="CB5")
 add("string", id="CB5.check", path="browser_check.py",
     value="resume reports outcome", section="CB5")
+
+# --- CB6. constructed proofs ----------------------------------------------
+#
+# The TS twin's constructors were exported and never called, so
+# `decode(encode(i)) == i` was proven only for instructions that came out of a
+# decode. The Rust twin's reverse test constructs them; the TS side now does too.
+add("string", id="CB6.constructors", path="src/twin.ts", value="constructed · ",
+    section="CB6")
+add("string", id="CB6.count", path="browser_check.py", value="closed >= 9",
+    section="CB6")
 add("string", id="CA.demo", path="public/assets/demo-bundle.json",
     value='"twin"', section="CA")
 
@@ -991,7 +1001,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.12\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.13\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 
