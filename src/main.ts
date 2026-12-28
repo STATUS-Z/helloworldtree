@@ -25,6 +25,7 @@ import { DEFAULT_JOB_CAP } from "./hos-schedule";
 import {
   DEMO_BANNER,
   isLocalhost,
+  LOOPBACK,
   loadBundle,
   renderBanner,
   SERVICE_PORTS,
@@ -43,6 +44,7 @@ import { renderSleighPanel } from "./sleigh-panel";
 import { renderReconstructPanel } from "./reconstruct-panel";
 import { renderSpanTree } from "./span-tree";
 import { renderCheckpoints } from "./checkpoint";
+import { fetchState, renderState } from "./state-inspector";
 import { renderInterrupt } from "./interrupt";
 
 const HOLD_MS = 4800;
@@ -334,12 +336,53 @@ function mountBundlePanels(bundle: Record<string, unknown>, banner: string | nul
   if (b.sem) add("SLEIGH", renderSleighPanel(b.sem, undefined));
   if (b.t?.spans) add("span tree", renderSpanTree(b.t.spans));
   if (b.checkpoints) {
+    // Selecting a checkpoint reads its state. The callback used to be empty, so
+    // scrubbing the timeline changed the label and nothing else.
+    const inspector = document.createElement("div");
+    inspector.className = "state-host";
+    const checkpointList = b.checkpoints as Array<{
+      id: string;
+      label?: string;
+      state?: Record<string, unknown>;
+    }>;
     add(
       "checkpoints",
-      renderCheckpoints(b.checkpoints, () => {
-        /* state inspector reads /state/{run_id} in live mode */
+      renderCheckpoints(b.checkpoints, (cp) => {
+        // In live mode the server is the source of truth for state, so it is
+        // asked first. The bundle embeds `state` inline, and reading that first
+        // meant the `/state/{run_id}` call never happened in the one mode where
+        // it matters — the inspector "worked" while the endpoint went untested.
+        if (isLocalhost()) {
+          inspector.replaceChildren(renderState(null, "reading…"));
+          void fetchState(LOOPBACK, cp.id)
+            .then((st) => inspector.replaceChildren(renderState(st)))
+            .catch((err: unknown) => {
+              // The server refused: fall back to the bundle's copy rather than
+              // showing an error for a checkpoint the page already has.
+              const local = checkpointList.find((c) => c.id === cp.id);
+              if (local?.state) {
+                inspector.replaceChildren(
+                  renderState({ run_id: cp.id, state: local.state }),
+                );
+                return;
+              }
+              inspector.replaceChildren(renderState(null, String(err)));
+            });
+          return;
+        }
+        const local = checkpointList.find((c) => c.id === cp.id);
+        if (local?.state) {
+          inspector.replaceChildren(
+            renderState({ run_id: cp.id, state: local.state }),
+          );
+          return;
+        }
+        inspector.replaceChildren(
+          renderState(null, "state not in the demo bundle; live mode reads it from the service"),
+        );
       }),
     );
+    add("state", inspector);
   }
   if (b.interrupts?.[0]) {
     add(

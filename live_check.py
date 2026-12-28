@@ -159,10 +159,51 @@ def main() -> int:
             post(f"/session/{session}/execute/sync", {"script": probe, "args": []})["value"]
         )
 
+        # Selecting a checkpoint must read `/state/{run_id}` and show it. The
+        # callback was an empty stub for a while: the endpoint worked, nothing
+        # called it, and scrubbing the timeline changed only the label.
+        #
+        # In live mode the page asks the server first, so a rendered inspector is
+        # evidence the `/state/{run_id}` call happened. It used to read the
+        # bundle's inline copy first, which meant the endpoint was never exercised
+        # in the one mode that needs it.
+        move = """const s=document.querySelector('.checkpoints__slider');
+          if(!s) return 'no slider';
+          s.value='0'; s.dispatchEvent(new Event('input'));
+          return 'moved';"""
+        slider = post(f"/session/{session}/execute/sync", {"script": move, "args": []})[
+            "value"
+        ]
+        time.sleep(3)
+        inspector = post(
+            f"/session/{session}/execute/sync",
+            {
+                "script": "return (document.querySelector('.state-inspector')||{}).textContent||''",
+                "args": [],
+            },
+        )["value"]
+
+        # The server answers `/state/{id}` for real ids. A 404 for a checkpoint
+        # the bundle lists would mean the two disagree, which is worth failing on
+        # rather than showing as an empty inspector.
+        try:
+            body = urllib.request.urlopen(
+                "http://127.0.0.1:2024/state/1", timeout=5
+            ).read()
+            server_state = json.loads(body)
+            endpoint_ok = "state" in server_state
+        except Exception:
+            endpoint_ok = False
+
         ok = (
             state.get("mode") == "live"
             and state.get("load") == "ok"
             and state.get("panels", 0) > 0
+            and slider == "moved"
+            and endpoint_ok
+            and "state · run" in inspector
+            and "no state recorded" not in inspector
+            and "files_seen" in inspector
         )
         print("LIVE MODE")
         print("-" * 68)
@@ -170,6 +211,10 @@ def main() -> int:
             f"  {'PASS' if ok else 'FAIL':<5} mode={state.get('mode')} "
             f"load={state.get('load')} panels={state.get('panels')}"
         )
+        print(f"  {'PASS' if endpoint_ok else 'FAIL':<5} /state/1 answered")
+        has_value = "files_seen" in inspector and "no state recorded" not in inspector
+        print(f"  {'PASS' if has_value else 'FAIL':<5} "
+              f"inspector={inspector[:60] or 'empty'}")
         print("-" * 68)
         print("live mode reached" if ok else "live mode NOT reached")
         return 0 if ok else 1

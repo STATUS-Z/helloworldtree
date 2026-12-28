@@ -810,6 +810,17 @@ add("endpoint", id="CB3.status", value="/status", section="CB3")
 add("endpoint", id="CB3.bundle", value="/bundle", section="CB3")
 add("string", id="CB3.cors", path="hwt_api/server.py", value="allow_origin_regex",
     section="CB3")
+
+# --- CB4. the state inspector ---------------------------------------------
+#
+# `renderCheckpoints` fired `onSelect` into an empty callback, so scrubbing the
+# timeline changed the label and nothing else while `/state/{run_id}` sat unused.
+add("file", id="CB4.inspector", path="src/state-inspector.ts", section="CB4")
+add("string", id="CB4.fetch", path="src/state-inspector.ts",
+    value="export async function fetchState", section="CB4")
+add("string", id="CB4.wire", path="src/main.ts", value="fetchState(LOOPBACK",
+    section="CB4")
+add("string", id="CB4.check", path="live_check.py", value="files_seen", section="CB4")
 add("string", id="CA.demo", path="public/assets/demo-bundle.json",
     value='"twin"', section="CA")
 
@@ -969,7 +980,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.10\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.11\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 

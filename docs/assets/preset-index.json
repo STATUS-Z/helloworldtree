@@ -80,6 +80,7 @@
       "hwt_trace/span.py",
       "langs/java/Hwt.java",
       "langs/rust/src/support/mod.rs",
+      "live_check.py",
       "bundle.schema.json",
       "langs/rust/vessel.rs",
       "langs/rust/src/detect.rs",
@@ -98,15 +99,15 @@
       "verify_full.py",
       "langs/rust/src/poc.rs",
       "browser_check.py",
-      "src/main.ts",
       "public/assets/demo-bundle.json",
+      "src/main.ts",
       "package-lock.json",
       "support.json",
       "public/assets/preset-index.json",
       "gen_manifest.py",
       "MANIFEST.json"
     ],
-    "total": 103
+    "total": 104
   },
   "STATUS-Z/omarchy-fit": {
     "branch": "main",
