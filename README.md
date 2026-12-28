@@ -1,8 +1,10 @@
 # Hello World Tree
 
-**Stable 1.0.0.** The vessel is complete and operational: every claim is a gate
+**Stable 1.0.1.** The vessel is complete and operational: every claim is a gate
 row in `gates/status.json`, every artifact is an item in `MANIFEST.json`, and
 both are re-runnable.
+
+**Artifact in, proof out.**
 
 ## The twin channel
 
@@ -24,16 +26,40 @@ refuses rather than reading past the end. `libsla` remains available for
 instructions outside the minimal spec, and its results are labelled as coming
 from elsewhere.
 
+**The browser runs the same channel.** `src/twin.ts` is that module ported form
+for form, and `twin-panel.ts` executes it on load, so each row on the hosted page
+is an inverse check performed in the visitor's own browser rather than a hex
+string describing one. `twin_parity.py` compares the two implementations by
+behaviour — 14/14 agree on six forms, seven malformed inputs, and the declared
+domain — because two implementations of one grammar drift unless something
+checks them.
+
 ## Browser support
 
-The build targets `es2019`, so the page parses on engines without class fields
-or top-level await. `browser_check.py` loads the built page in headless Chromium
-and asserts nine properties, including that the panels mount and the console is
-clean:
+The build targets `es2020`, and that number is enforced rather than hoped for.
+Vite emits `import.meta` and dynamic `import()` for Babylon's lazy chunks; both
+are ES2020 grammar and both have shipped since 2018. `scripts/parse_gate.mjs`
+parses every reachable chunk with acorn at that floor and separately bans the
+constructs that do break older engines (`??=`, `||=`, `&&=`, class fields, static
+blocks, `Object.hasOwn`).
+
+`browser_check.py` loads the built page and asserts thirteen properties across
+**two engines** — Chromium via DOM dump, Gecko via geckodriver:
 
 ```
-python3 browser_check.py   → 9/9 pass
+python3 browser_check.py                      → 13/13 pass
+python3 browser_check.py --url <deployed-url> → 13/13 pass
 ```
+
+It checks that the panels mount, that the twin ran in both directions, that the
+console is clean, and that the run counter increments across two loads in one
+profile — a throwaway profile cannot tell a working counter from a hard-coded
+one.
+
+The renderer is **optional**. A machine without WebGL — a VM, a kiosk, a browser
+with it disabled — still gets every panel; the status line says
+`no WebGL · panels only`. The panels are the artifact and the vessel is a view of
+it, so a missing GPU must not take the page down.
 
 The harness serves the build under Vite's `base` prefix. Serving `docs/` at a
 server root makes every asset 404 — the asset URLs are absolute — and the page
@@ -56,15 +82,6 @@ The preset buttons feed the repositories this work is tested against:
 `STATUS-Z/helloworldtree`, `STATUS-Z/omarchy-fit-delta`, `STATUS-Z/darkfiniyn`,
 and `morluto/rea`. The buttons in `index.html` name the same URLs the preset list
 feeds.
-
-
-# Hello World Tree
-
-**Artifact in, proof out.**
-
-*A vessel, not yet filled.*
-
-</div>
 
 ## License
 
@@ -275,14 +292,20 @@ tool that reads source code must not be reachable from the network.
 
 ```
 stage one   structure, no flow
-stage two   remote live instrument     ← here (Pages fetches remotes; no baked vessel JSON)
-stage three SLEIGH decode, p-code, hierarchical states
+stage two   remote live instrument
+stage three SLEIGH decode, p-code, hierarchical states   ← here (twin channel, both engines)
 stage four  live flow, supersense grouping
 ```
 
-The Pages build does **not** ship precomputed vessel JSON. On load it remotely feeds the three
-preset repos (`STATUS-Z/helloworldtree`, `archetypal`, `STATUS-Z`) over the network, then morphs
-skeleton → each feed. The intake field accepts a GitHub/GitLab URL, any URL, or a local file.
+Stage three is claimed for the **twin's own grammar**, not for all of x86: the
+decoder and encoder are exact inverses over three forms, in Rust and in the
+browser, and anything outside that grammar is refused by name rather than
+guessed. `libsla` remains available for the wider instruction set and its
+results are labelled as coming from elsewhere.
+
+The Pages build does **not** ship precomputed vessel JSON. On load it remotely feeds the four
+preset repos (`STATUS-Z/helloworldtree`, `STATUS-Z/omarchy-fit-delta`, `STATUS-Z/darkfiniyn`,
+`morluto/rea`) over the network, then morphs skeleton → each feed. The intake field accepts a GitHub/GitLab URL, any URL, or a local file.
 Forge URLs ask whether to parse the repository tree, **watch growth** (sample
 commits from first → last and morph the vessel through each tree snapshot), or
 consume the webpage HTML.

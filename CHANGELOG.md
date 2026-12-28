@@ -1,5 +1,65 @@
 # Changelog
 
+## 1.0.1 — the twin runs in the browser
+
+Two claims were asserted in 1.0.0 and neither was true of the running page.
+
+### The twin now executes in the page
+
+1.0.0 shipped a twin panel that printed three hex constants. The channel itself
+lived in Rust, so the hosted build described a decoder it did not have.
+
+`src/twin.ts` is `langs/rust/src/sleigh/twin.rs` ported form for form — same
+grammar, same `REGISTERS` table, same refusals — and `twin-panel.ts` runs it on
+load. Each row is an `encode(decode(b)) == b` and a `decode(encode(i)) == i`
+performed in the visitor's own browser.
+
+`twin_parity.py` compares the two implementations by behaviour rather than
+source: 14/14 agree on six forms, seven malformed inputs, and the declared
+domain. Two implementations of one grammar drift unless something checks them.
+
+### The page no longer dies without WebGL
+
+`createVesselRenderer` ran before the bundle load, so on a machine with no WebGL
+the renderer threw and the catch at the end of `main()` took the panels down with
+it. On a VMware VM with no GPU, 5 of 13 browser checks passed.
+
+The renderer is now optional. The panels mount, the feed still measures, and the
+status line reports `no WebGL · panels only`. A GPU is not a prerequisite for
+reading a bundle.
+
+### The ES2019 target was false
+
+Vite emits `import.meta` and dynamic `import()` for Babylon's lazy chunks.
+Retargeting to `es2019` did not remove them — it only made the config wrong. An
+AST walk confirms those two are the complete set of ES2020 constructs in the
+reachable bundle, and both have shipped since 2018.
+
+The target is now `es2020`, and `scripts/parse_gate.mjs` parses every reachable
+chunk with acorn at that floor, then bans the constructs that do break older
+engines: `??=`, `||=`, `&&=`, class fields, static blocks, and `Object.hasOwn`.
+
+### Verification
+
+`browser_check.py` grew from nine checks to thirteen, and they are stronger:
+
+- `--url` checks a deployed build instead of a local copy of it.
+- A two-load persistence probe distinguishes a working run counter from a
+  hard-coded one; a throwaway profile cannot.
+- A real Gecko check through geckodriver counts panels, twin rows, and both
+  channel directions. The earlier screenshot check passed on a Firefox render
+  with zero panels mounted.
+
+`verify_full.py` now runs the twin parity, parse gate, and browser gates as part
+of the release verdict rather than leaving them as scripts a reader might skip.
+
+### Housekeeping
+
+385 tracked chunks were stale builds accumulated by `emptyOutDir: false`, and 56
+reachable ones were untracked. Pruned to the 57 the entry actually reaches.
+
+Manifest is 673/673.
+
 ## 1.0.0 — stable
 
 The vessel is complete and operational. Every claim in this release is either a
