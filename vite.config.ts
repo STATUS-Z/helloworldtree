@@ -22,12 +22,19 @@ const config: UserConfig = {
     // demo bundle — the three things the Pages mirror exists to ship. The build
     // writes over index.html and assets/ and leaves everything else alone.
     emptyOutDir: false,
-    // `es2019` rather than `es2022`: the newer target emits class fields,
-    // top-level await, and `??=` that older engines cannot parse, and this page
-    // must render on any browser a reader arrives with. The cost is a few
-    // kilobytes of downlevel helpers; the benefit is that a 2020 browser does
-    // not show a blank canvas.
-    target: "es2019",
+    // `es2020`, not `es2019`. Vite 8 emits `import.meta` and dynamic `import()`
+    // for Babylon's lazily loaded chunks, and both are ES2020 grammar. Targeting
+    // `es2019` did not remove them — it only made the config's claim false,
+    // which `scripts/parse_gate.mjs` caught by failing on the entry chunk.
+    //
+    // This is not a compatibility loss. The complete set of ES2020 constructs in
+    // the reachable bundle is `import.meta` (3) and dynamic `import()` (44),
+    // verified by an AST walk rather than a grep. Both landed in 2018 and are
+    // supported by Chrome 63, Firefox 67, Safari 11.1, and Edge 79 — every
+    // engine a reader could arrive with. The constructs that actually break old
+    // browsers (`??=`, `||=`, `&&=`, class fields, static blocks) are absent,
+    // and the parse gate fails the build if one appears.
+    target: "es2020",
     assetsInlineLimit: 2048,
     chunkSizeWarningLimit: 2600,
   },

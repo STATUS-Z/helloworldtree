@@ -799,8 +799,13 @@ add("string", id="CA.demo", path="public/assets/demo-bundle.json",
 #
 # The page must render on any browser. These items pin the build target, the
 # harness that proves it, and the marker it reads.
+#
+# The target is `es2020`, not `es2019`: Vite emits `import.meta` and dynamic
+# `import()` for Babylon's lazy chunks, and both are ES2020 grammar. The earlier
+# `es2019` value did not remove them; it only made the config's claim false, and
+# `scripts/parse_gate.mjs` caught that by failing on the entry chunk.
 add("file", id="CB.harness", path="browser_check.py", section="CB")
-add("string", id="CB.target", path="vite.config.ts", value='target: "es2019"',
+add("string", id="CB.target", path="vite.config.ts", value='target: "es2020"',
     section="CB")
 add("string", id="CB.base", path="browser_check.py", value="BASE_NAME", section="CB")
 add("string", id="CB.symlink", path="browser_check.py", value="symlink_to",
@@ -814,6 +819,69 @@ for needle in ("panels mounted", "bundle loaded", "run counter rendered",
                "demo banner rendered", "no console errors"):
     add("string", id=f"CB.check.{needle.replace(' ', '_')}", path="browser_check.py",
         value=needle, section="CB")
+
+# The parse gate: a real parser proving the shipped chunks load on old engines.
+add("file", id="CB.parse_gate", path="scripts/parse_gate.mjs", section="CB")
+add("string", id="CB.parse_floor", path="scripts/parse_gate.mjs", value="const ECMA = 2020",
+    section="CB")
+for c in ("??=", "||=", "&&="):
+    add("string", id=f"CB.ban.{c.replace('?', 'q').replace('|', 'p').replace('&', 'a')}",
+        path="scripts/parse_gate.mjs", value=f'["{c}"', section="CB")
+
+# A second engine, measured through its own driver rather than inferred.
+add("string", id="CB.gecko", path="browser_check.py", value="geckodriver",
+    section="CB")
+add("string", id="CB.gecko_check", path="browser_check.py", value="second engine (gecko)",
+    section="CB")
+add("string", id="CB.persist", path="browser_check.py", value="run counter persists",
+    section="CB")
+
+# The vessel is optional. A machine without WebGL — a VM, a kiosk, a browser with
+# it disabled — must still get the panels, because the panels are the artifact
+# and the vessel is a view of it. Creating the renderer unguarded took the whole
+# page down on this VM, which is exactly the "renders on any browser" failure
+# this section exists to prevent.
+add("string", id="CB.webgl_guard", path="src/main.ts", value="dataset.vessel = \"unavailable\"",
+    section="CB")
+add("string", id="CB.webgl_optional", path="src/main.ts", value="let renderer: VesselRenderer | null",
+    section="CB")
+add("string", id="CB.webgl_loop", path="src/main.ts", value="if (renderer) {",
+    section="CB")
+
+# --- CB2. the twin runs in the page --------------------------------------
+#
+# "The decoder is a twin channel to the encoder, built into helloworldtree"
+# means the *browser* has the channel, not a table describing it. These items
+# pin the TS twin, its parity harness, and the proof that the page executes it.
+add("file", id="CB2.twin_ts", path="src/twin.ts", section="CB2")
+add("file", id="CB2.parity", path="twin_parity.py", section="CB2")
+add("file", id="CB2.probe", path="scripts/twin_probe.mjs", section="CB2")
+for sym in ("export function decode", "export function encode",
+            "export function roundTrip", "export function roundTripReverse",
+            "export function proveForms", "export const REGISTERS"):
+    add("string", id=f"CB2.sym.{sym.split()[-1]}", path="src/twin.ts", value=sym,
+        section="CB2")
+for s in ("TWIN_NO_PARSE", "TWIN_NO_ENCODE"):
+    add("string", id=f"CB2.mark.{s.lower()}", path="src/twin.ts", value=s,
+        section="CB2")
+for s in ("dataset.forward", "dataset.reverse"):
+    add("string", id=f"CB2.attr.{s.split('.')[1]}", path="src/twin-panel.ts",
+        value=s, section="CB2")
+add("string", id="CB2.panel_runs", path="src/twin-panel.ts", value="proveForms()",
+    section="CB2")
+add("string", id="CB2.check_ran", path="browser_check.py", value="twin ran in the page",
+    section="CB2")
+add("string", id="CB2.check_closure", path="browser_check.py", value="twin reported closure",
+    section="CB2")
+# The parity harness must prove both directions, not just one. `roundTripReverse`
+# is the reverse channel, and pinning it here keeps a future edit from quietly
+# checking only the forward direction.
+add("string", id="CB2.parity_reverse", path="src/twin.ts",
+    value="export function roundTripReverse", section="CB2")
+add("string", id="CB2.parity_compare", path="twin_parity.py", value="def rust_side",
+    section="CB2")
+add("string", id="CB2.parity_ts", path="twin_parity.py", value="def ts_side",
+    section="CB2")
 
 # --- CC. live presets ----------------------------------------------------
 for repo in ("STATUS-Z/helloworldtree", "STATUS-Z/omarchy-fit-delta",

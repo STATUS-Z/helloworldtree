@@ -463,9 +463,62 @@ def run() -> int:
         print(r)
 
     failed = [r for r in demo_results if not r.ok]
-    # The live bundle is optional in a bare checkout; the demo bundle is not.
-    print(f"\ndemo: {len(demo_results) - len(failed)}/{len(demo_results)} pass")
+
+    # The web surface is a separate claim from the bundle's contents, so it is
+    # checked by separate tools. They are wired in here rather than left as
+    # scripts a reader might not run, because "the hosted build has every
+    # capability of the portable build" is exactly the kind of claim that rots
+    # silently when nothing enforces it.
+    print("\nweb surface:")
+    web = _run_web_checks()
+    failed += [r for r in web if not r.ok]
+
+    print(f"\ndemo: {len(demo_results) - len([r for r in demo_results if not r.ok])}/{len(demo_results)} pass")
+    print(f"web:  {len(web) - len([r for r in web if not r.ok])}/{len(web)} pass")
     return 1 if failed else 0
+
+
+def _run_web_checks() -> list[Result]:
+    """Run the browser-facing gates and collect their verdicts.
+
+    Each gate is a subprocess so one failing tool cannot take down the report,
+    and each is reported individually — a single aggregated "web: ok" would hide
+    which capability broke.
+    """
+    import subprocess
+
+    checks = [
+        ("web.twin_parity", [sys.executable, "twin_parity.py"]),
+        ("web.parse_gate", ["node", "scripts/parse_gate.mjs"]),
+        ("web.browser_render", [sys.executable, "browser_check.py"]),
+    ]
+    out: list[Result] = []
+    for name, cmd in checks:
+        try:
+            proc = subprocess.run(
+                cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=900
+            )
+            ok = proc.returncode == 0
+            tail = (proc.stdout or proc.stderr).strip().splitlines()
+            detail = tail[-1] if tail else f"exit {proc.returncode}"
+            if not ok:
+                # Name the failing sub-check. "12/13 pass" alone sends the reader
+                # to rerun the tool by hand to find out what broke.
+                bad = [
+                    ln.strip()
+                    for ln in tail
+                    if "FAIL" in ln and "pass" not in ln
+                ]
+                if bad:
+                    detail = f"{detail} [{'; '.join(bad[:2])}]"
+            out.append(Result(name, ok, detail))
+        except FileNotFoundError:
+            out.append(Result(name, False, f"{cmd[0]} not available"))
+        except subprocess.TimeoutExpired:
+            out.append(Result(name, False, "timed out"))
+    for r in out:
+        print(r)
+    return out
 
 
 if __name__ == "__main__":

@@ -362,13 +362,37 @@ async function main(): Promise<void> {
   const canvas = document.getElementById("vessel") as HTMLCanvasElement | null;
   if (!canvas) return;
 
-  const renderer = createVesselRenderer(canvas);
+  // The renderer is optional. A machine without WebGL — a VM with no GPU, a
+  // browser with it disabled, a locked-down kiosk — must still get the panels,
+  // because the panels are the artifact and the vessel is a view of it. Creating
+  // the renderer first and letting it throw took the whole page down with it,
+  // which is the opposite of "renders on any browser".
+  let renderer: VesselRenderer | null = null;
+  try {
+    renderer = createVesselRenderer(canvas);
+  } catch (err) {
+    // Record the refusal so the page can say why the view is flat rather than
+    // leaving a silent black rectangle.
+    document.documentElement.dataset.vessel = "unavailable";
+    document.documentElement.dataset.vesselError = String(err).slice(0, 200);
+    console.warn("[vessel] no WebGL; panels still render:", err);
+  }
+
   const skeleton = staticVessel();
-  renderer.setVessel(skeleton);
-  setStatus(
-    `${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · no flow`,
-    "a vessel, not yet filled",
-  );
+  if (renderer) {
+    renderer.setVessel(skeleton);
+    setStatus(
+      `${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · skeleton · no flow`,
+      "a vessel, not yet filled",
+    );
+  } else {
+    // Without a renderer the counts still come from the same skeleton, so the
+    // status line stays truthful; only the drawing is missing.
+    setStatus(
+      `${skeleton.nodes.length} nodes · ${skeleton.edges.length} edges · no WebGL · panels only`,
+      "renderer unavailable · data surface intact",
+    );
+  }
 
   // The bundle is the artifact. On localhost we try the live server first and
   // fall back to the committed demo bundle; anywhere else we load the demo
@@ -381,7 +405,7 @@ async function main(): Promise<void> {
 
     document.documentElement.dataset.bundleLoad = "ok";
     const fromBundle = vesselFromBundle(loaded.bundle);
-    if (fromBundle) renderer.setVessel(fromBundle);
+    if (fromBundle && renderer) renderer.setVessel(fromBundle);
 
     mountBundlePanels(loaded.bundle, loaded.banner);
 
@@ -400,23 +424,40 @@ async function main(): Promise<void> {
 
   document.documentElement.dataset.service = (await findService()) ?? "offline";
 
+  // Every renderer call goes through these. On a GPU-less machine the feed still
+  // fetches, still measures, and still updates the status line; only the
+  // animation is absent. Skipping the whole interaction because the drawing is
+  // unavailable would hide working code behind a missing video card.
+  const showVessel = (v: Vessel): void => {
+    if (renderer) renderer.setVessel(v);
+  };
+  const morphTo = async (v: Vessel): Promise<void> => {
+    if (renderer) await renderer.morphTo(v, { durationMs: MORPH_MS, via: skeleton });
+  };
+
   setStatus("loading remote presets…", "HOS job-cap · network feed");
   const presets = await loadPresetVessels((msg) => setStatus(msg, "remote · no local bake"));
 
   let cycleSignal = { stopped: false };
-  let cycleTask = presets.length
-    ? runCycle(renderer, skeleton, presets, cycleSignal)
-    : Promise.resolve();
+  let cycleTask =
+    presets.length && renderer
+      ? runCycle(renderer, skeleton, presets, cycleSignal)
+      : Promise.resolve();
 
   const restartCycle = (feeds: RemoteVessel[]): void => {
+    if (!renderer) return;
+    const r = renderer;
     cycleSignal.stopped = true;
     window.setTimeout(() => {
       cycleSignal = { stopped: false };
-      cycleTask = runCycle(renderer, skeleton, feeds, cycleSignal);
+      cycleTask = runCycle(r, skeleton, feeds, cycleSignal);
     }, 40);
   };
 
-  canvas.addEventListener("dblclick", () => renderer.reset());
+  if (renderer) {
+    const r = renderer;
+    canvas.addEventListener("dblclick", () => r.reset());
+  }
 
   document.getElementById("replay")?.addEventListener("click", (e) => {
     e.preventDefault();
@@ -436,7 +477,7 @@ async function main(): Promise<void> {
         setStatus(`reading ${file.name}`, "local file");
         const vessel = await feedFile(file, DEFAULT_JOB_CAP, (p) => setStatus(p.phase, "file"));
         setStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
-        await renderer.morphTo(vessel, { durationMs: MORPH_MS, via: skeleton });
+        await morphTo(vessel);
         setStatus(
           `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
           `${vessel.meta.mode} · ${vessel.meta.fed}`,
@@ -467,7 +508,7 @@ async function main(): Promise<void> {
             setStatus(`${p.phase}${frac}`, "growth");
           });
           const growthSignal = { stopped: false };
-          await playGrowth(renderer, skeleton, sequence, growthSignal);
+          if (renderer) await playGrowth(renderer, skeleton, sequence, growthSignal);
           const last = sequence.vessels[sequence.vessels.length - 1];
           setStatus(
             `growth complete · ${sequence.label} · ${sequence.commits.length} samples`,
@@ -480,7 +521,7 @@ async function main(): Promise<void> {
             setStatus(`${p.phase}${frac}`, mode);
           });
           setStatus(`suppress → skeleton → grow · ${vessel.meta.label}`, `feeding ${vessel.meta.fed}`);
-          await renderer.morphTo(vessel, { durationMs: MORPH_MS, via: skeleton });
+          await morphTo(vessel);
           setStatus(
             `live · ${vessel.meta.label} · ${vessel.meta.files} files · ${vessel.nodes.length} nodes`,
             `${vessel.meta.mode} · ${vessel.meta.fed}`,
@@ -530,17 +571,23 @@ async function main(): Promise<void> {
     });
   });
 
-  let last = performance.now();
-  let elapsed = 0;
-  renderer.engine.runRenderLoop(() => {
-    const now = performance.now();
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    elapsed += dt;
-    renderer.update(elapsed);
-    renderer.scene.render();
-  });
-  window.addEventListener("resize", () => renderer.engine.resize());
+  // The render loop only exists when a renderer does. Guarding here keeps the
+  // rest of the page — intake, presets, panels — working on a GPU-less machine,
+  // which is the common case for a headless check and for some real visitors.
+  if (renderer) {
+    const r = renderer;
+    let last = performance.now();
+    let elapsed = 0;
+    r.engine.runRenderLoop(() => {
+      const now = performance.now();
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      elapsed += dt;
+      r.update(elapsed);
+      r.scene.render();
+    });
+    window.addEventListener("resize", () => r.engine.resize());
+  }
   void cycleTask;
 }
 

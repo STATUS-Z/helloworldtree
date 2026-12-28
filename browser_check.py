@@ -23,6 +23,8 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -30,6 +32,12 @@ DOCS = ROOT / "docs"
 
 # The browser binary to drive. Chromium and Chrome both accept these flags.
 CANDIDATES = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
+
+#: Firefox accepts a different flag set, so it gets its own runner. Checking a
+#: second engine is what turns "renders on any browser" from an assertion into a
+#: measurement: Chromium and Gecko disagree about enough that one passing says
+#: little about the other.
+FIREFOX = ("firefox",)
 
 #: Must match `base` in vite.config.ts.
 BASE_NAME = "helloworldtree"
@@ -43,6 +51,208 @@ def find_browser() -> str | None:
         if p:
             return p
     return None
+
+
+def find_firefox() -> str | None:
+    from shutil import which
+
+    for name in FIREFOX:
+        p = which(name)
+        if p:
+            return p
+    return None
+
+
+def run_firefox_dom(url: str, port: int, timeout: int = 180) -> tuple[bool, str]:
+    """Load *url* in Gecko via geckodriver and measure the rendered DOM.
+
+    A screenshot only proves the engine painted *something*. When this check was
+    written it passed on a Firefox render that had painted the page shell but
+    mounted none of the panels — the async bundle had not finished. Paint is
+    therefore not evidence; counting the panels, the twin rows, and the closed
+    channel directions is.
+
+    Returns (ok, detail). A missing geckodriver reports a skip-shaped failure
+    rather than a pass, because an unmeasured engine is not a verified engine.
+    """
+    from shutil import which
+
+    if which("geckodriver") is None:
+        return False, "geckodriver not installed — gecko NOT verified"
+
+    prof = Path(tempfile.mkdtemp(prefix="hwt-gecko-"))
+    gd = subprocess.Popen(
+        ["geckodriver", "--port", str(port), "--log", "fatal"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    base = f"http://127.0.0.1:{port}"
+    session = None
+    try:
+        # geckodriver needs a moment to bind; polling is more reliable than a
+        # fixed sleep on a loaded machine.
+        for _ in range(40):
+            try:
+                urllib.request.urlopen(base + "/status", timeout=2)
+                break
+            except Exception:
+                time.sleep(0.25)
+        else:
+            return False, "geckodriver did not start"
+
+        def post(path: str, body: dict) -> dict:
+            req = urllib.request.Request(
+                base + path,
+                data=json.dumps(body).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+            try:
+                return json.load(urllib.request.urlopen(req, timeout=90))
+            except urllib.error.HTTPError as e:
+                # Geckodriver puts the real reason in the response body. Letting
+                # the bare "HTTP Error 500" escape would make an intermittent
+                # failure look like a page bug instead of a driver one.
+                raise RuntimeError(e.read().decode()[:300]) from None
+
+        caps = {
+            "capabilities": {
+                "alwaysMatch": {
+                    "browserName": "firefox",
+                    # No `profile` here: geckodriver treats that option as a
+                    # *zipped* profile and fails with "Failed to unzip profile"
+                    # when handed a directory. Letting it create a fresh profile
+                    # is both simpler and what this check actually wants — a cold
+                    # visit, not a warm one.
+                    "moz:firefoxOptions": {"args": ["-headless"]},
+                }
+            }
+        }
+        session = post("/session", caps)["value"]["sessionId"]
+        # `pageLoadStrategy: none` would return before the document exists, and
+        # `eager` returns before the async bundle mounts. Waiting for the
+        # document to be interactive is the cheapest point where polling for the
+        # panels is meaningful; polling from a not-yet-navigated page just counts
+        # the same zero 30 times.
+        post(
+            f"/session/{session}/url",
+            {"url": url, "pageLoadStrategy": "normal"},
+        )
+        time.sleep(1.0)
+
+        # The bundle mounts asynchronously; poll until the panels appear rather
+        # than guessing a sleep, so a slow machine does not read as a failure.
+        probe = """return JSON.stringify({
+          panels: document.querySelectorAll('#panels .panel').length,
+          twin: document.querySelectorAll('.twin__row').length,
+          fwd: document.querySelectorAll('[data-forward="true"]').length,
+          rev: document.querySelectorAll('[data-reverse="true"]').length,
+          runs: document.querySelectorAll('.runs__row').length,
+          load: (document.querySelector('[data-bundle-load]')||{}).dataset?.bundleLoad || null,
+          href: location.href,
+          ready: document.readyState
+        })"""
+        data = {}
+        for attempt in range(45):
+            try:
+                r = post(f"/session/{session}/execute/sync", {"script": probe, "args": []})
+                data = json.loads(r["value"])
+            except Exception:
+                # A probe issued mid-navigation can fail; that is not a verdict.
+                data = {}
+            if data.get("panels", 0) > 0 and data.get("twin", 0) > 0:
+                break
+            time.sleep(1.0)
+
+        # Tell a harness race apart from a page that genuinely failed. If the
+        # document never navigated to the requested URL, the driver lost the
+        # session and nothing about the page was measured — retrying is correct.
+        # If it *did* navigate and still mounted nothing, that is a real Gecko
+        # failure and must be reported, not retried into a green.
+        href = data.get("href") or ""
+        if url.rstrip("/") not in href:
+            return False, f"retry: never navigated (href={href or 'none'})"
+
+        ok = (
+            data.get("load") == "ok"
+            and data.get("panels", 0) >= 5
+            and data.get("twin", 0) >= 3
+            and data.get("fwd", 0) >= 3
+            and data.get("rev", 0) >= 3
+            and data.get("runs", 0) >= 1
+        )
+        return ok, (
+            f"panels={data.get('panels')} twin={data.get('twin')} "
+            f"fwd={data.get('fwd')} rev={data.get('rev')} runs={data.get('runs')} "
+            f"load={data.get('load')}"
+        )
+    except Exception as exc:
+        msg = str(exc)
+        # "Failed to decode response from marionette" is the driver's session
+        # handshake racing its own startup. It says nothing about the page, so it
+        # is marked retryable rather than reported as a rendering failure.
+        if "marionette" in msg.lower() or "did not start" in msg or "Failed to" in msg:
+            return False, f"retry: driver handshake ({msg[:80]})"
+        return False, f"gecko probe failed: {msg[:120]}"
+    finally:
+        if session:
+            try:
+                req = urllib.request.Request(
+                    f"{base}/session/{session}", method="DELETE"
+                )
+                urllib.request.urlopen(req, timeout=10)
+            except Exception:
+                pass
+        gd.terminate()
+        try:
+            gd.wait(timeout=10)
+        except Exception:
+            gd.kill()
+        import shutil as _sh
+
+        _sh.rmtree(prof, ignore_errors=True)
+
+
+def _free_port() -> int:
+    """Pick a port geckodriver can bind.
+
+    Binding and closing hands back the number but not the port: another process
+    can take it in the gap. Retrying geckodriver startup on a fresh port is the
+    only reliable fix, so this returns a candidate and the caller retries.
+    """
+    import socket
+
+    s = socket.socket()
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    s.bind(("127.0.0.1", 0))
+    p = s.getsockname()[1]
+    s.close()
+    return p
+
+
+def check_second_engine(url: str) -> tuple[bool, str]:
+    """Confirm a second engine parses, mounts, and runs the channel.
+
+    Chromium passing says the bundle is valid for V8. Gecko disagreeing is a
+    real failure a visitor with Firefox would hit, so this is a gate, not a
+    courtesy. Startup is retried on a fresh port because a lost port race is a
+    harness problem, not a page problem.
+    """
+    if find_firefox() is None:
+        return False, "firefox not installed — second engine NOT verified"
+
+    last = "gecko never started"
+    for _ in range(4):
+        ok, detail = run_firefox_dom(url, _free_port())
+        if ok:
+            return True, detail
+        last = detail
+        # Only a harness-level failure is worth retrying. "retry:" marks the
+        # cases where the driver lost the session before the page was measured;
+        # a page that navigated and mounted nothing is a real verdict.
+        if not detail.startswith("retry:"):
+            return False, detail
+        time.sleep(1.0)
+    return False, last
 
 
 def serve(directory: Path) -> tuple[socketserver.TCPServer, int]:
@@ -93,9 +303,18 @@ def run_browser(binary: str, url: str, headful: bool, timeout: int = 120) -> tup
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--headful", action="store_true")
+    ap.add_argument(
+        "--url",
+        default=None,
+        help=(
+            "check an already-deployed build instead of local docs/. "
+            "The local server exists to reproduce Pages; pointing at the real "
+            "deployment is the only way to prove the release is what shipped."
+        ),
+    )
     args = ap.parse_args(argv)
 
-    if not DOCS.is_dir():
+    if args.url is None and not DOCS.is_dir():
         print("missing docs/; run npm run build first", file=sys.stderr)
         return 1
 
@@ -106,6 +325,9 @@ def main(argv: list[str]) -> int:
             file=sys.stderr,
         )
         return 1
+
+    if args.url is not None:
+        return _check(binary, args.url, None, args.headful)
 
     # Vite bakes `base: "/helloworldtree/"` into every asset URL, so the server
     # must expose the build at that prefix. A temp root holding a symlink named
@@ -126,15 +348,84 @@ def main(argv: list[str]) -> int:
         _sh.rmtree(root, ignore_errors=True)
 
 
+def run_browser_persist(
+    binary: str, url: str, headful: bool, loads: int = 2, timeout: int = 180
+) -> tuple[int, list[str], str]:
+    """Load *url* *loads* times in ONE profile and return the DOM of each load.
+
+    The single-load check uses a throwaway profile, which is the right way to
+    test a cold visit but makes persistence unobservable: `localStorage` is empty
+    at the start of every run, so a counter that never persists and a counter
+    that persists perfectly produce identical output. Reusing a profile is the
+    only way to tell them apart.
+    """
+    doms: list[str] = []
+    stderr_all = ""
+    with tempfile.TemporaryDirectory() as td:
+        user_data = Path(td) / "profile"
+        for _ in range(loads):
+            args = [
+                binary,
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--enable-logging=stderr",
+                "--v=0",
+                f"--user-data-dir={user_data}",
+                "--virtual-time-budget=30000",
+                "--dump-dom",
+                url,
+            ]
+            if headful:
+                args = [a for a in args if a not in ("--headless=new",)]
+            try:
+                proc = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+            except subprocess.TimeoutExpired:
+                return 124, doms, stderr_all + "\nbrowser timed out"
+            doms.append(proc.stdout)
+            stderr_all += proc.stderr
+            # Chromium writes the profile asynchronously; a hard kill between
+            # loads would drop the localStorage write and make persistence look
+            # broken when it is not.
+            time.sleep(1.0)
+    return 0, doms, stderr_all
+
+
+def read_local_counter(dom: str) -> int | None:
+    """Extract the `runs (this browser)` value from a dumped DOM."""
+    marker = 'data-claim="runs.local"'
+    idx = dom.find(marker)
+    if idx == -1:
+        return None
+    close = dom.find("</div>", idx)
+    if close == -1:
+        return None
+    seg = dom[idx:close]
+    cls = seg.find("runs__value")
+    if cls == -1:
+        return None
+    gt = seg.find(">", cls)
+    if gt == -1:
+        return None
+    end = seg.find("<", gt)
+    if end == -1:
+        return None
+    try:
+        return int(seg[gt + 1 : end].strip())
+    except ValueError:
+        return None
+
+
 def _check(binary: str, url: str, httpd, headful: bool) -> int:
     print(f"url: {url}")
-    print(f"serving {DOCS} at {url}")
+    print(f"serving {DOCS} at {url}" if httpd else "serving: remote (deployed build)")
     print(f"browser: {binary}")
 
-    try:
-        rc, dom, stderr = run_browser(binary, url, headful)
-    finally:
-        httpd.shutdown()
+    # The server must outlive the persistence probe below, so shutdown moves to
+    # the end of this function. Shutting down here would make the probe's second
+    # load hit a dead port and report a broken counter that is actually fine.
+    rc, dom, stderr = run_browser(binary, url, headful)
 
     print(f"exit code: {rc}")
 
@@ -206,6 +497,29 @@ def _check(binary: str, url: str, httpd, headful: bool) -> int:
     ):
         checks.append((label, needle in dom, needle if needle in dom else "absent"))
 
+    # The twin must *run* in the page, not print constants about itself. A
+    # measured row with both directions closed is the only DOM evidence that the
+    # channel executed here; without it the panel could regress to a table of
+    # hex strings and every other check would still pass.
+    closed = dom.count('data-forward="true"') + dom.count("data-forward='true'")
+    rev = dom.count('data-reverse="true"') + dom.count("data-reverse='true'")
+    checks.append(
+        (
+            "twin ran in the page",
+            closed >= 3 and rev >= 3,
+            f"{closed} forward, {rev} reverse closed",
+        )
+    )
+    checks.append(
+        (
+            "twin reported closure",
+            "forms close both directions" in dom,
+            "closure summary present"
+            if "forms close both directions" in dom
+            else "summary absent",
+        )
+    )
+
     checks.append(
         (
             "no console errors",
@@ -213,6 +527,35 @@ def _check(binary: str, url: str, httpd, headful: bool) -> int:
             f"{len(errors)} error(s)" if errors else "clean",
         )
     )
+
+    # A counter that resets to 1 on every visit is not a counter. This is the
+    # only check that distinguishes persistence from a hard-coded constant, so
+    # it runs a second profile-sharing load rather than trusting the first.
+    try:
+        rc2, doms, _ = run_browser_persist(binary, url, headful)
+        first = read_local_counter(doms[0]) if len(doms) > 0 else None
+        second = read_local_counter(doms[1]) if len(doms) > 1 else None
+        if first is None or second is None:
+            checks.append(
+                ("run counter persists", False, f"unreadable (first={first}, second={second})")
+            )
+        else:
+            checks.append(
+                (
+                    "run counter persists",
+                    second > first,
+                    f"load 1 = {first}, load 2 = {second}",
+                )
+            )
+    except Exception as exc:  # a persistence probe must not hide the main verdict
+        checks.append(("run counter persists", False, f"probe failed: {exc}"))
+
+    # A second engine, because one engine passing says little about the other.
+    try:
+        ok2, detail2 = check_second_engine(url)
+        checks.append(("second engine (gecko)", ok2, detail2))
+    except Exception as exc:
+        checks.append(("second engine (gecko)", False, f"probe failed: {exc}"))
 
     print("\nBROWSER CHECKS")
     print("-" * 68)
@@ -230,6 +573,11 @@ def _check(binary: str, url: str, httpd, headful: bool) -> int:
 
     print("-" * 68)
     print(f"{len(checks) - failed}/{len(checks)} pass")
+
+    # Only now is the server safe to stop: both browser runs are finished.
+    if httpd is not None:
+        httpd.shutdown()
+
     return 1 if failed else 0
 
 

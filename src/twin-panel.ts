@@ -1,11 +1,17 @@
 /**
  * The twin channel panel.
  *
- * The decoder and encoder are one object with two directions. This panel shows
- * that: each form, its bytes, and the proof that `encode(decode(b)) == b` for
- * it. A demo row is labelled as a demo; the channel itself is a property of the
- * code, not a measurement of this machine.
+ * The decoder and encoder are one object with two directions, and this panel
+ * runs that object in the page rather than printing constants that describe it.
+ * Every row is the result of an actual `encode(decode(b)) == b` and
+ * `decode(encode(i)) == i` on this visitor's machine, which is what makes the
+ * hosted build's claim the same claim the portable build makes.
+ *
+ * A row that fails either direction still renders, marked as a refusal. A
+ * channel that silently drops its failures is not evidence of a channel.
  */
+
+import { proveForms, type TwinFormProof } from "./twin";
 
 export interface TwinForm {
   name: string;
@@ -27,14 +33,50 @@ export function renderTwinPanel(q: TwinQuarter): HTMLElement {
   title.textContent = "twin channel";
   wrap.append(title);
 
+  const proofs: TwinFormProof[] = proveForms();
+  const closed = proofs.filter((p) => p.forward && p.reverse).length;
+
   const note = document.createElement("div");
   note.className = "twin__note";
-  note.textContent = "decode and encode are inverses on these forms";
+  note.textContent = `${closed}/${proofs.length} forms close both directions in this browser`;
   wrap.append(note);
 
-  for (const f of q.forms ?? []) {
+  for (const p of proofs) {
+    const ok = p.forward && p.reverse;
     const row = document.createElement("div");
-    row.className = f.evidence === "demo" ? "twin__row twin__row--demo" : "twin__row";
+    row.className = ok ? "twin__row twin__row--measured" : "twin__row twin__row--refusal";
+    row.dataset.form = p.name;
+    row.dataset.forward = String(p.forward);
+    row.dataset.reverse = String(p.reverse);
+
+    const name = document.createElement("span");
+    name.className = "twin__name";
+    name.textContent = p.name;
+
+    const bytes = document.createElement("code");
+    bytes.className = "twin__bytes";
+    bytes.textContent = p.bytes;
+
+    const mark = document.createElement("span");
+    mark.className = "twin__mark";
+    mark.textContent = ok ? "⟷" : "✕";
+    if (p.reason) mark.title = p.reason;
+
+    const text = document.createElement("code");
+    text.className = "twin__text";
+    text.textContent = p.disassembly;
+
+    row.append(name, bytes, mark, text);
+    wrap.append(row);
+  }
+
+  // The bundle may carry forms this module does not admit. Showing them as
+  // demo rows keeps the target shape visible without claiming they ran.
+  const known = new Set(proofs.map((p) => p.name));
+  for (const f of q.forms ?? []) {
+    if (known.has(f.name)) continue;
+    const row = document.createElement("div");
+    row.className = "twin__row twin__row--demo";
     row.dataset.form = f.name;
 
     const name = document.createElement("span");
@@ -47,7 +89,7 @@ export function renderTwinPanel(q: TwinQuarter): HTMLElement {
 
     const mark = document.createElement("span");
     mark.className = "twin__mark";
-    mark.textContent = "⟷";
+    mark.textContent = "demo";
 
     row.append(name, bytes, mark);
     wrap.append(row);
