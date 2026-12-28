@@ -113,6 +113,13 @@ def main() -> int:
             except Exception:
                 time.sleep(0.5)
         if not api_ready:
+            # The API is the thing under test, so this is a real failure — but
+            # only when the host had the memory to start it. Below the floor the
+            # honest answer is "could not run", not "live mode is broken".
+            now = available_mb()
+            if now is not None and now < 150:
+                print(f"host memory exhausted ({now} MB) — NOT verified", file=sys.stderr)
+                return 2
             print("hwt dev did not answer /status on 127.0.0.1:2024", file=sys.stderr)
             return 1
 

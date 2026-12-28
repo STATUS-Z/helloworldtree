@@ -391,8 +391,16 @@ for sym in ("loadBundle", "isLocalhost", "renderBanner"):
 add("symbol", id="AU.vessel.weightSource", path="src/vessel.ts",
     value="weightSource", section="AU")
 
-add("string", id="AU.detect_no_exec", path="src/darkfini-detect.ts",
-    value="detectFromBundle", section="AU")
+# Detection is read from the bundle, never executed. The original item pinned
+# `detectFromBundle` in `darkfini-detect.ts`, which was dead code — tree-shaken
+# out of every build — so the claim rested on a file no visitor ever loaded.
+# `detect-panel.ts` is the real reader, and this pins the property there.
+add("string", id="AU.detect_no_exec", path="src/detect-panel.ts",
+    value="export interface DetectQuarter", section="AU")
+add("absent", id="AU.detect_no_shell", path="src/detect-panel.ts",
+    pattern="child_process", section="AU")
+add("absent", id="AU.detect_no_exec_call", path="src/detect-panel.ts",
+    pattern="exec(", section="AU")
 
 # --- AV/AW. main behaviours and treatments --------------------------------
 
@@ -1001,7 +1009,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.13\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.14\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 

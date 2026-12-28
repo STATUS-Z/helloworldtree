@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "total": 761,
-  "auditable": 746,
+  "total": 763,
+  "auditable": 748,
   "untouched": 15,
   "sections": 75,
   "items": [
@@ -2661,12 +2661,28 @@
       "n": 345,
       "kind": "string",
       "id": "AU.detect_no_exec",
-      "path": "src/darkfini-detect.ts",
-      "value": "detectFromBundle",
+      "path": "src/detect-panel.ts",
+      "value": "export interface DetectQuarter",
       "section": "AU"
     },
     {
       "n": 346,
+      "kind": "absent",
+      "id": "AU.detect_no_shell",
+      "path": "src/detect-panel.ts",
+      "pattern": "child_process",
+      "section": "AU"
+    },
+    {
+      "n": 347,
+      "kind": "absent",
+      "id": "AU.detect_no_exec_call",
+      "path": "src/detect-panel.ts",
+      "pattern": "exec(",
+      "section": "AU"
+    },
+    {
+      "n": 348,
       "kind": "symbol",
       "id": "AV.isLocalhost",
       "path": "src/mode.ts",
@@ -2674,7 +2690,7 @@
       "section": "AV"
     },
     {
-      "n": 347,
+      "n": 349,
       "kind": "symbol",
       "id": "AV.loadBundle",
       "path": "src/mode.ts",
@@ -2682,7 +2698,7 @@
       "section": "AV"
     },
     {
-      "n": 348,
+      "n": 350,
       "kind": "symbol",
       "id": "AV.DEMO_BANNER",
       "path": "src/mode.ts",
@@ -2690,7 +2706,7 @@
       "section": "AV"
     },
     {
-      "n": 349,
+      "n": 351,
       "kind": "string",
       "id": "AW.row--measured",
       "path": "src/gate.ts",
@@ -2698,7 +2714,7 @@
       "section": "AW"
     },
     {
-      "n": 350,
+      "n": 352,
       "kind": "string",
       "id": "AW.row--refusal",
       "path": "src/gate.ts",
@@ -2706,7 +2722,7 @@
       "section": "AW"
     },
     {
-      "n": 351,
+      "n": 353,
       "kind": "string",
       "id": "AW.row--demo",
       "path": "src/gate.ts",
@@ -2714,259 +2730,259 @@
       "section": "AW"
     },
     {
-      "n": 352,
+      "n": 354,
       "kind": "row",
       "id": "AX.mode_isolation",
       "value": "demo.mode_isolation",
       "section": "AX"
     },
     {
-      "n": 353,
+      "n": 355,
       "kind": "row",
       "id": "AX.no_fake",
       "value": "demo.no_fake_measurements",
       "section": "AX"
     },
     {
-      "n": 354,
+      "n": 356,
       "kind": "row",
       "id": "AX.banner",
       "value": "demo.banner_present",
       "section": "AX"
     },
     {
-      "n": 355,
+      "n": 357,
       "kind": "formula",
       "id": "AY.gate_E",
       "value": "E(c) = 4 \\;\\Longleftrightarrow\\; R(\\pi_c)",
       "section": "AY"
     },
     {
-      "n": 356,
+      "n": 358,
       "kind": "formula",
       "id": "AY.gate_rumor",
       "value": "\\mathrm{rumor}(c)=1 \\Rightarrow \\mathrm{adm}(c)=0",
       "section": "AY"
     },
     {
-      "n": 357,
+      "n": 359,
       "kind": "formula",
       "id": "AY.gate_adm",
       "value": "\\mathrm{adm}(c)=\\mathbf{1}",
       "section": "AY"
     },
     {
-      "n": 358,
+      "n": 360,
       "kind": "formula",
       "id": "AY.H",
       "value": "H=\\{(n_k,v_k,e_k)\\}_{k=1}^{m}",
       "section": "AY"
     },
     {
-      "n": 359,
+      "n": 361,
       "kind": "formula",
       "id": "AY.bundle",
       "value": "\\mathcal{B}_t=(G_t,C_t,P_t,F_t)",
       "section": "AY"
     },
     {
-      "n": 360,
+      "n": 362,
       "kind": "formula",
       "id": "AY.bundle_star",
       "value": "\\mathcal{B}^{\\star}_t",
       "section": "AY"
     },
     {
-      "n": 361,
+      "n": 363,
       "kind": "formula",
       "id": "AY.npc_tuple",
       "value": "n_i=(\\mathrm{id}_i,\\mu_i,\\pi_i,\\omega_i,\\tau_i)",
       "section": "AY"
     },
     {
-      "n": 362,
+      "n": 364,
       "kind": "formula",
       "id": "AY.npc_persist",
       "value": "n\\in\\mathcal{N}_{t-1}\\lor\\mathrm{spawn}(n)",
       "section": "AY"
     },
     {
-      "n": 363,
+      "n": 365,
       "kind": "formula",
       "id": "AY.deadline",
       "value": "L(a)\\le\\tau_2",
       "section": "AY"
     },
     {
-      "n": 364,
+      "n": 366,
       "kind": "formula",
       "id": "AY.loss",
       "value": "\\mathrm{Loss}(x)=",
       "section": "AY"
     },
     {
-      "n": 365,
+      "n": 367,
       "kind": "formula",
       "id": "AY.retry",
       "value": "\\mathrm{Retry}(x)=0",
       "section": "AY"
     },
     {
-      "n": 366,
+      "n": 368,
       "kind": "formula",
       "id": "AY.hard_soft",
       "value": "\\mathrm{hard}(\\kappa)",
       "section": "AY"
     },
     {
-      "n": 367,
+      "n": 369,
       "kind": "formula",
       "id": "AY.fitness",
       "value": "F(a)=(1-E_{\\mathrm{log}}(a))",
       "section": "AY"
     },
     {
-      "n": 368,
+      "n": 370,
       "kind": "formula",
       "id": "AY.nas_argmax",
       "value": "a^{\\star}=\\arg\\max_{a\\in\\mathcal{A}}F(a)",
       "section": "AY"
     },
     {
-      "n": 369,
+      "n": 371,
       "kind": "formula",
       "id": "AY.reach",
       "value": "\\mathrm{reach}_t=\\mathbf{1}",
       "section": "AY"
     },
     {
-      "n": 370,
+      "n": 372,
       "kind": "formula",
       "id": "AY.chain_rule",
       "value": "\\frac{\\partial F}{\\partial t_g}",
       "section": "AY"
     },
     {
-      "n": 371,
+      "n": 373,
       "kind": "formula",
       "id": "AY.coherence",
       "value": "\\mathcal{L}=(\\mathcal{L}_{\\mathrm{coh}},\\mathcal{L}_{\\mathrm{class}})",
       "section": "AY"
     },
     {
-      "n": 372,
+      "n": 374,
       "kind": "formula",
       "id": "AY.obs_payload",
       "value": "\\mathrm{Obs}(\\mathcal{L}_{\\mathrm{class}})\\cap",
       "section": "AY"
     },
     {
-      "n": 373,
+      "n": 375,
       "kind": "formula",
       "id": "AY.align",
       "value": "\\mathrm{Align}_{I}(\\Gamma)",
       "section": "AY"
     },
     {
-      "n": 374,
+      "n": 376,
       "kind": "formula",
       "id": "AY.score",
       "value": "\\mathrm{score}(S)=\\sum_i w_i p_i",
       "section": "AY"
     },
     {
-      "n": 375,
+      "n": 377,
       "kind": "formula",
       "id": "AY.edge_union",
       "value": "E_t=E_t^{\\mathrm{obs}}\\cup E_t^{\\mathrm{gen}}",
       "section": "AY"
     },
     {
-      "n": 376,
+      "n": 378,
       "kind": "formula",
       "id": "AY.superstate",
       "value": "\\mathrm{Superstate}(G)=",
       "section": "AY"
     },
     {
-      "n": 377,
+      "n": 379,
       "kind": "formula",
       "id": "AY.attractor",
       "value": "\\mathrm{Attr}(\\mathcal{B})=\\lim_{n\\to\\infty}I^n(\\mathcal{B})",
       "section": "AY"
     },
     {
-      "n": 378,
+      "n": 380,
       "kind": "formula",
       "id": "AY.dead",
       "value": "\\mathrm{dead}(\\mathcal{B})\\Leftrightarrow",
       "section": "AY"
     },
     {
-      "n": 379,
+      "n": 381,
       "kind": "formula",
       "id": "AY.fail_modes",
       "value": "\\mathrm{FailModes}=",
       "section": "AY"
     },
     {
-      "n": 380,
+      "n": 382,
       "kind": "formula",
       "id": "AY.monoid_C",
       "value": "\\mathsf{C}:\\quad",
       "section": "AY"
     },
     {
-      "n": 381,
+      "n": 383,
       "kind": "formula",
       "id": "AY.monoid_O",
       "value": "\\mathsf{O}:\\quad",
       "section": "AY"
     },
     {
-      "n": 382,
+      "n": 384,
       "kind": "formula",
       "id": "AY.closure_assoc",
       "value": "x,y\\in\\mathsf{Darkfini}\\Rightarrow x\\circ y\\in\\mathsf{Darkfini}",
       "section": "AY"
     },
     {
-      "n": 383,
+      "n": 385,
       "kind": "command",
       "id": "AZ.verb.dev",
       "value": "dev",
       "section": "AZ"
     },
     {
-      "n": 384,
+      "n": 386,
       "kind": "command",
       "id": "AZ.verb.build",
       "value": "build",
       "section": "AZ"
     },
     {
-      "n": 385,
+      "n": 387,
       "kind": "command",
       "id": "AZ.verb.run",
       "value": "run",
       "section": "AZ"
     },
     {
-      "n": 386,
+      "n": 388,
       "kind": "file",
       "id": "BA.span_tree",
       "path": "src/span-tree.ts",
       "section": "BA"
     },
     {
-      "n": 387,
+      "n": 389,
       "kind": "row",
       "id": "BA.tree_endpoint",
       "value": "bundle.schema_valid",
       "section": "BA"
     },
     {
-      "n": 388,
+      "n": 390,
       "kind": "symbol",
       "id": "BB.wrap_pyo3",
       "path": "hwt_trace/span.py",
@@ -2974,7 +2990,7 @@
       "section": "BB"
     },
     {
-      "n": 389,
+      "n": 391,
       "kind": "symbol",
       "id": "BB.run_type",
       "path": "hwt_trace/span.py",
@@ -2982,7 +2998,7 @@
       "section": "BB"
     },
     {
-      "n": 390,
+      "n": 392,
       "kind": "symbol",
       "id": "BB.async",
       "path": "hwt_trace/span.py",
@@ -2990,7 +3006,7 @@
       "section": "BB"
     },
     {
-      "n": 391,
+      "n": 393,
       "kind": "string",
       "id": "BC.no_tests",
       "path": "README.md",
@@ -2998,7 +3014,7 @@
       "section": "BC"
     },
     {
-      "n": 392,
+      "n": 394,
       "kind": "string",
       "id": "BC.vpower_check",
       "path": "README.md",
@@ -3006,7 +3022,7 @@
       "section": "BC"
     },
     {
-      "n": 393,
+      "n": 395,
       "kind": "string",
       "id": "BC.no_draw",
       "path": "README.md",
@@ -3014,112 +3030,112 @@
       "section": "BC"
     },
     {
-      "n": 394,
+      "n": 396,
       "kind": "untouched",
       "id": "BE.sql",
       "path": "langs/sql/vessel.sql",
       "section": "BE"
     },
     {
-      "n": 395,
+      "n": 397,
       "kind": "untouched",
       "id": "BE.tex",
       "path": "langs/tex/vessel.tex",
       "section": "BE"
     },
     {
-      "n": 396,
+      "n": 398,
       "kind": "untouched",
       "id": "BE.bash",
       "path": "langs/bash/vessel.sh",
       "section": "BE"
     },
     {
-      "n": 397,
+      "n": 399,
       "kind": "untouched",
       "id": "BE.lua",
       "path": "langs/lua/vessel.lua",
       "section": "BE"
     },
     {
-      "n": 398,
+      "n": 400,
       "kind": "untouched",
       "id": "BE.qml",
       "path": "langs/qml/Vessel.qml",
       "section": "BE"
     },
     {
-      "n": 399,
+      "n": 401,
       "kind": "untouched",
       "id": "BE.haskell",
       "path": "langs/haskell/Vessel.hs",
       "section": "BE"
     },
     {
-      "n": 400,
+      "n": 402,
       "kind": "untouched",
       "id": "BE.go",
       "path": "langs/go/vessel.go",
       "section": "BE"
     },
     {
-      "n": 401,
+      "n": 403,
       "kind": "untouched",
       "id": "BE.java",
       "path": "langs/java/Hwt.java",
       "section": "BE"
     },
     {
-      "n": 402,
+      "n": 404,
       "kind": "untouched",
       "id": "BE.csharp",
       "path": "langs/csharp/Vessel.cs",
       "section": "BE"
     },
     {
-      "n": 403,
+      "n": 405,
       "kind": "untouched",
       "id": "BE.cpp",
       "path": "langs/cpp/vessel.cpp",
       "section": "BE"
     },
     {
-      "n": 404,
+      "n": 406,
       "kind": "untouched",
       "id": "BE.c",
       "path": "langs/c/vessel.c",
       "section": "BE"
     },
     {
-      "n": 405,
+      "n": 407,
       "kind": "untouched",
       "id": "BE.perl",
       "path": "langs/perl/vessel.pl",
       "section": "BE"
     },
     {
-      "n": 406,
+      "n": 408,
       "kind": "untouched",
       "id": "BE.ruby",
       "path": "langs/ruby/vessel.rb",
       "section": "BE"
     },
     {
-      "n": 407,
+      "n": 409,
       "kind": "untouched",
       "id": "BE.vim",
       "path": "langs/vimscript/vessel.vim",
       "section": "BE"
     },
     {
-      "n": 408,
+      "n": 410,
       "kind": "untouched",
       "id": "BE.asm",
       "path": "langs/assembly/vessel.asm",
       "section": "BE"
     },
     {
-      "n": 409,
+      "n": 411,
       "kind": "string_any",
       "id": "BF.no_decoder",
       "paths": [
@@ -3131,7 +3147,7 @@
       "section": "BF"
     },
     {
-      "n": 410,
+      "n": 412,
       "kind": "string_any",
       "id": "BF.unavailable",
       "paths": [
@@ -3143,7 +3159,7 @@
       "section": "BF"
     },
     {
-      "n": 411,
+      "n": 413,
       "kind": "string_any",
       "id": "BF.inverse",
       "paths": [
@@ -3155,7 +3171,7 @@
       "section": "BF"
     },
     {
-      "n": 412,
+      "n": 414,
       "kind": "string_any",
       "id": "BF.align",
       "paths": [
@@ -3167,7 +3183,7 @@
       "section": "BF"
     },
     {
-      "n": 413,
+      "n": 415,
       "kind": "string_any",
       "id": "BF.draw",
       "paths": [
@@ -3179,7 +3195,7 @@
       "section": "BF"
     },
     {
-      "n": 414,
+      "n": 416,
       "kind": "string_any",
       "id": "BF.perf",
       "paths": [
@@ -3191,7 +3207,7 @@
       "section": "BF"
     },
     {
-      "n": 415,
+      "n": 417,
       "kind": "string_any",
       "id": "BF.genome",
       "paths": [
@@ -3203,7 +3219,7 @@
       "section": "BF"
     },
     {
-      "n": 416,
+      "n": 418,
       "kind": "string_any",
       "id": "BF.converge",
       "paths": [
@@ -3215,7 +3231,7 @@
       "section": "BF"
     },
     {
-      "n": 417,
+      "n": 419,
       "kind": "string_any",
       "id": "BF.deadline",
       "paths": [
@@ -3227,7 +3243,7 @@
       "section": "BF"
     },
     {
-      "n": 418,
+      "n": 420,
       "kind": "count",
       "id": "BG.rust_modules",
       "paths": "langs/rust/src/*.rs",
@@ -3235,7 +3251,7 @@
       "section": "BG"
     },
     {
-      "n": 419,
+      "n": 421,
       "kind": "count",
       "id": "BG.py_modules",
       "paths": "hwt_*/**/*.py",
@@ -3243,7 +3259,7 @@
       "section": "BG"
     },
     {
-      "n": 420,
+      "n": 422,
       "kind": "count",
       "id": "BG.ts_files",
       "paths": "src/*.ts",
@@ -3251,7 +3267,7 @@
       "section": "BG"
     },
     {
-      "n": 421,
+      "n": 423,
       "kind": "count",
       "id": "BG.endpoints",
       "path": "hwt_api/server.py",
@@ -3260,7 +3276,7 @@
       "section": "BG"
     },
     {
-      "n": 422,
+      "n": 424,
       "kind": "count",
       "id": "BG.verify_rows",
       "path": "verify_full.py",
@@ -3269,7 +3285,7 @@
       "section": "BG"
     },
     {
-      "n": 423,
+      "n": 425,
       "kind": "count",
       "id": "BG.formulas",
       "path": "docs/delta.tex",
@@ -3278,7 +3294,7 @@
       "section": "BG"
     },
     {
-      "n": 424,
+      "n": 426,
       "kind": "count",
       "id": "BG.bundle_keys",
       "path": "bundle.schema.json",
@@ -3287,7 +3303,7 @@
       "section": "BG"
     },
     {
-      "n": 425,
+      "n": 427,
       "kind": "string",
       "id": "BH.studio",
       "path": "hwt_cli/cli.py",
@@ -3295,7 +3311,7 @@
       "section": "BH"
     },
     {
-      "n": 426,
+      "n": 428,
       "kind": "string",
       "id": "BH.copy_demo",
       "path": "package.json",
@@ -3303,7 +3319,7 @@
       "section": "BH"
     },
     {
-      "n": 427,
+      "n": 429,
       "kind": "string",
       "id": "BH.runs_local",
       "path": "hwt_analysis/runs.py",
@@ -3311,7 +3327,7 @@
       "section": "BH"
     },
     {
-      "n": 428,
+      "n": 430,
       "kind": "string",
       "id": "BH.runs_global",
       "path": "hwt_analysis/runs.py",
@@ -3319,7 +3335,7 @@
       "section": "BH"
     },
     {
-      "n": 429,
+      "n": 431,
       "kind": "string",
       "id": "BH.store",
       "path": "hwt_analysis/runs.py",
@@ -3327,21 +3343,21 @@
       "section": "BH"
     },
     {
-      "n": 430,
+      "n": 432,
       "kind": "endpoint",
       "id": "BH.count_endpoint",
       "value": "/runs/count",
       "section": "BH"
     },
     {
-      "n": 431,
+      "n": 433,
       "kind": "endpoint",
       "id": "BH.record_endpoint",
       "value": "/runs/record",
       "section": "BH"
     },
     {
-      "n": 432,
+      "n": 434,
       "kind": "symbol",
       "id": "BH.hostname_both",
       "path": "src/mode.ts",
@@ -3349,7 +3365,7 @@
       "section": "BH"
     },
     {
-      "n": 433,
+      "n": 435,
       "kind": "symbol",
       "id": "BH.localhost",
       "path": "src/mode.ts",
@@ -3357,7 +3373,7 @@
       "section": "BH"
     },
     {
-      "n": 434,
+      "n": 436,
       "kind": "string",
       "id": "BH.banner_persist",
       "path": "src/mode.ts",
@@ -3365,14 +3381,14 @@
       "section": "BH"
     },
     {
-      "n": 435,
+      "n": 437,
       "kind": "row",
       "id": "BH.demo_rows",
       "value": "demo.no_fake_measurements",
       "section": "BH"
     },
     {
-      "n": 436,
+      "n": 438,
       "kind": "signature",
       "id": "BI.gate.adm",
       "path": "langs/rust/src/gate.rs",
@@ -3380,7 +3396,7 @@
       "section": "D"
     },
     {
-      "n": 437,
+      "n": 439,
       "kind": "signature",
       "id": "BI.gate.evidence_level",
       "path": "langs/rust/src/gate.rs",
@@ -3388,7 +3404,7 @@
       "section": "D"
     },
     {
-      "n": 438,
+      "n": 440,
       "kind": "signature",
       "id": "BI.gate.rumor",
       "path": "langs/rust/src/gate.rs",
@@ -3396,7 +3412,7 @@
       "section": "D"
     },
     {
-      "n": 439,
+      "n": 441,
       "kind": "signature",
       "id": "BI.gate.check_rows",
       "path": "langs/rust/src/gate.rs",
@@ -3404,7 +3420,7 @@
       "section": "D"
     },
     {
-      "n": 440,
+      "n": 442,
       "kind": "signature",
       "id": "BI.gate.table_admissible",
       "path": "langs/rust/src/gate.rs",
@@ -3412,7 +3428,7 @@
       "section": "D"
     },
     {
-      "n": 441,
+      "n": 443,
       "kind": "signature",
       "id": "BI.npc.check_monotonic",
       "path": "langs/rust/src/npc.rs",
@@ -3420,7 +3436,7 @@
       "section": "E"
     },
     {
-      "n": 442,
+      "n": 444,
       "kind": "signature",
       "id": "BI.npc.check_spawn",
       "path": "langs/rust/src/npc.rs",
@@ -3428,7 +3444,7 @@
       "section": "E"
     },
     {
-      "n": 443,
+      "n": 445,
       "kind": "signature",
       "id": "BI.npc.check_retire",
       "path": "langs/rust/src/npc.rs",
@@ -3436,7 +3452,7 @@
       "section": "E"
     },
     {
-      "n": 444,
+      "n": 446,
       "kind": "signature",
       "id": "BI.deadline.miss",
       "path": "langs/rust/src/deadline.rs",
@@ -3444,7 +3460,7 @@
       "section": "F"
     },
     {
-      "n": 445,
+      "n": 447,
       "kind": "signature",
       "id": "BI.deadline.retry",
       "path": "langs/rust/src/deadline.rs",
@@ -3452,7 +3468,7 @@
       "section": "F"
     },
     {
-      "n": 446,
+      "n": 448,
       "kind": "signature",
       "id": "BI.deadline.loss",
       "path": "langs/rust/src/deadline.rs",
@@ -3460,7 +3476,7 @@
       "section": "F"
     },
     {
-      "n": 447,
+      "n": 449,
       "kind": "signature",
       "id": "BI.align.align_i",
       "path": "langs/rust/src/align.rs",
@@ -3468,7 +3484,7 @@
       "section": "G"
     },
     {
-      "n": 448,
+      "n": 450,
       "kind": "signature",
       "id": "BI.align.align_reason",
       "path": "langs/rust/src/align.rs",
@@ -3476,7 +3492,7 @@
       "section": "G"
     },
     {
-      "n": 449,
+      "n": 451,
       "kind": "signature",
       "id": "BI.nas.fitness",
       "path": "langs/rust/src/nas.rs",
@@ -3484,7 +3500,7 @@
       "section": "H"
     },
     {
-      "n": 450,
+      "n": 452,
       "kind": "signature",
       "id": "BI.nas.admissible",
       "path": "langs/rust/src/nas.rs",
@@ -3492,7 +3508,7 @@
       "section": "H"
     },
     {
-      "n": 451,
+      "n": 453,
       "kind": "signature",
       "id": "BI.reconstruct.union_edges",
       "path": "langs/rust/src/reconstruct.rs",
@@ -3500,7 +3516,7 @@
       "section": "L"
     },
     {
-      "n": 452,
+      "n": 454,
       "kind": "signature",
       "id": "BI.reconstruct.e_gen_from_choice",
       "path": "langs/rust/src/reconstruct.rs",
@@ -3508,7 +3524,7 @@
       "section": "L"
     },
     {
-      "n": 453,
+      "n": 455,
       "kind": "signature",
       "id": "BI.reconstruct.superstate",
       "path": "langs/rust/src/reconstruct.rs",
@@ -3516,7 +3532,7 @@
       "section": "L"
     },
     {
-      "n": 454,
+      "n": 456,
       "kind": "signature",
       "id": "BI.attractor.iterate_I",
       "path": "langs/rust/src/attractor.rs",
@@ -3524,7 +3540,7 @@
       "section": "M"
     },
     {
-      "n": 455,
+      "n": 457,
       "kind": "signature",
       "id": "BI.attractor.is_dead",
       "path": "langs/rust/src/attractor.rs",
@@ -3532,7 +3548,7 @@
       "section": "M"
     },
     {
-      "n": 456,
+      "n": 458,
       "kind": "signature",
       "id": "BI.monoid.closure_check",
       "path": "langs/rust/src/monoid.rs",
@@ -3540,7 +3556,7 @@
       "section": "N"
     },
     {
-      "n": 457,
+      "n": 459,
       "kind": "signature",
       "id": "BI.monoid.compose_assoc",
       "path": "langs/rust/src/monoid.rs",
@@ -3548,7 +3564,7 @@
       "section": "N"
     },
     {
-      "n": 458,
+      "n": 460,
       "kind": "signature",
       "id": "BI.monoid.aggregate_C",
       "path": "langs/rust/src/monoid.rs",
@@ -3556,7 +3572,7 @@
       "section": "N"
     },
     {
-      "n": 459,
+      "n": 461,
       "kind": "signature",
       "id": "BI.monoid.opacity_O",
       "path": "langs/rust/src/monoid.rs",
@@ -3564,7 +3580,7 @@
       "section": "N"
     },
     {
-      "n": 460,
+      "n": 462,
       "kind": "signature",
       "id": "BI.refuse.unbound",
       "path": "langs/rust/src/refuse.rs",
@@ -3572,7 +3588,7 @@
       "section": "O"
     },
     {
-      "n": 461,
+      "n": 463,
       "kind": "signature",
       "id": "BI.refuse.adopt",
       "path": "langs/rust/src/refuse.rs",
@@ -3580,7 +3596,7 @@
       "section": "O"
     },
     {
-      "n": 462,
+      "n": 464,
       "kind": "signature",
       "id": "BI.vpower.honest",
       "path": "langs/rust/src/vpower.rs",
@@ -3588,7 +3604,7 @@
       "section": "J"
     },
     {
-      "n": 463,
+      "n": 465,
       "kind": "signature",
       "id": "BJ.py_adm",
       "path": "langs/rust/src/poc.rs",
@@ -3596,7 +3612,7 @@
       "section": "P"
     },
     {
-      "n": 464,
+      "n": 466,
       "kind": "string",
       "id": "BJ.reg.py_adm",
       "path": "langs/rust/src/poc.rs",
@@ -3604,7 +3620,7 @@
       "section": "P"
     },
     {
-      "n": 465,
+      "n": 467,
       "kind": "signature",
       "id": "BJ.py_E",
       "path": "langs/rust/src/poc.rs",
@@ -3612,7 +3628,7 @@
       "section": "P"
     },
     {
-      "n": 466,
+      "n": 468,
       "kind": "string",
       "id": "BJ.reg.py_E",
       "path": "langs/rust/src/poc.rs",
@@ -3620,7 +3636,7 @@
       "section": "P"
     },
     {
-      "n": 467,
+      "n": 469,
       "kind": "signature",
       "id": "BJ.py_rumor",
       "path": "langs/rust/src/poc.rs",
@@ -3628,7 +3644,7 @@
       "section": "P"
     },
     {
-      "n": 468,
+      "n": 470,
       "kind": "string",
       "id": "BJ.reg.py_rumor",
       "path": "langs/rust/src/poc.rs",
@@ -3636,7 +3652,7 @@
       "section": "P"
     },
     {
-      "n": 469,
+      "n": 471,
       "kind": "signature",
       "id": "BJ.py_fitness",
       "path": "langs/rust/src/poc.rs",
@@ -3644,7 +3660,7 @@
       "section": "P"
     },
     {
-      "n": 470,
+      "n": 472,
       "kind": "string",
       "id": "BJ.reg.py_fitness",
       "path": "langs/rust/src/poc.rs",
@@ -3652,7 +3668,7 @@
       "section": "P"
     },
     {
-      "n": 471,
+      "n": 473,
       "kind": "signature",
       "id": "BJ.py_admissible",
       "path": "langs/rust/src/poc.rs",
@@ -3660,7 +3676,7 @@
       "section": "P"
     },
     {
-      "n": 472,
+      "n": 474,
       "kind": "string",
       "id": "BJ.reg.py_admissible",
       "path": "langs/rust/src/poc.rs",
@@ -3668,7 +3684,7 @@
       "section": "P"
     },
     {
-      "n": 473,
+      "n": 475,
       "kind": "signature",
       "id": "BJ.py_run_with_deadline",
       "path": "langs/rust/src/poc.rs",
@@ -3676,7 +3692,7 @@
       "section": "P"
     },
     {
-      "n": 474,
+      "n": 476,
       "kind": "string",
       "id": "BJ.reg.py_run_with_deadline",
       "path": "langs/rust/src/poc.rs",
@@ -3684,7 +3700,7 @@
       "section": "P"
     },
     {
-      "n": 475,
+      "n": 477,
       "kind": "signature",
       "id": "BJ.py_bundle_serialize",
       "path": "langs/rust/src/poc.rs",
@@ -3692,7 +3708,7 @@
       "section": "P"
     },
     {
-      "n": 476,
+      "n": 478,
       "kind": "string",
       "id": "BJ.reg.py_bundle_serialize",
       "path": "langs/rust/src/poc.rs",
@@ -3700,7 +3716,7 @@
       "section": "P"
     },
     {
-      "n": 477,
+      "n": 479,
       "kind": "signature",
       "id": "BJ.py_vpower_run",
       "path": "langs/rust/src/poc.rs",
@@ -3708,7 +3724,7 @@
       "section": "P"
     },
     {
-      "n": 478,
+      "n": 480,
       "kind": "string",
       "id": "BJ.reg.py_vpower_run",
       "path": "langs/rust/src/poc.rs",
@@ -3716,7 +3732,7 @@
       "section": "P"
     },
     {
-      "n": 479,
+      "n": 481,
       "kind": "signature",
       "id": "BJ.py_sleigh_decode",
       "path": "langs/rust/src/poc.rs",
@@ -3724,7 +3740,7 @@
       "section": "P"
     },
     {
-      "n": 480,
+      "n": 482,
       "kind": "string",
       "id": "BJ.reg.py_sleigh_decode",
       "path": "langs/rust/src/poc.rs",
@@ -3732,7 +3748,7 @@
       "section": "P"
     },
     {
-      "n": 481,
+      "n": 483,
       "kind": "signature",
       "id": "BJ.py_sleigh_lift",
       "path": "langs/rust/src/poc.rs",
@@ -3740,7 +3756,7 @@
       "section": "P"
     },
     {
-      "n": 482,
+      "n": 484,
       "kind": "string",
       "id": "BJ.reg.py_sleigh_lift",
       "path": "langs/rust/src/poc.rs",
@@ -3748,7 +3764,7 @@
       "section": "P"
     },
     {
-      "n": 483,
+      "n": 485,
       "kind": "signature",
       "id": "BJ.py_sleigh_encode",
       "path": "langs/rust/src/poc.rs",
@@ -3756,7 +3772,7 @@
       "section": "P"
     },
     {
-      "n": 484,
+      "n": 486,
       "kind": "string",
       "id": "BJ.reg.py_sleigh_encode",
       "path": "langs/rust/src/poc.rs",
@@ -3764,7 +3780,7 @@
       "section": "P"
     },
     {
-      "n": 485,
+      "n": 487,
       "kind": "signature",
       "id": "BJ.py_run_detect",
       "path": "langs/rust/src/poc.rs",
@@ -3772,7 +3788,7 @@
       "section": "P"
     },
     {
-      "n": 486,
+      "n": 488,
       "kind": "string",
       "id": "BJ.reg.py_run_detect",
       "path": "langs/rust/src/poc.rs",
@@ -3780,7 +3796,7 @@
       "section": "P"
     },
     {
-      "n": 487,
+      "n": 489,
       "kind": "signature",
       "id": "BJ.py_union_edges",
       "path": "langs/rust/src/poc.rs",
@@ -3788,7 +3804,7 @@
       "section": "P"
     },
     {
-      "n": 488,
+      "n": 490,
       "kind": "string",
       "id": "BJ.reg.py_union_edges",
       "path": "langs/rust/src/poc.rs",
@@ -3796,7 +3812,7 @@
       "section": "P"
     },
     {
-      "n": 489,
+      "n": 491,
       "kind": "signature",
       "id": "BJ.py_superstate",
       "path": "langs/rust/src/poc.rs",
@@ -3804,7 +3820,7 @@
       "section": "P"
     },
     {
-      "n": 490,
+      "n": 492,
       "kind": "string",
       "id": "BJ.reg.py_superstate",
       "path": "langs/rust/src/poc.rs",
@@ -3812,7 +3828,7 @@
       "section": "P"
     },
     {
-      "n": 491,
+      "n": 493,
       "kind": "signature",
       "id": "BJ.py_attractor",
       "path": "langs/rust/src/poc.rs",
@@ -3820,7 +3836,7 @@
       "section": "P"
     },
     {
-      "n": 492,
+      "n": 494,
       "kind": "string",
       "id": "BJ.reg.py_attractor",
       "path": "langs/rust/src/poc.rs",
@@ -3828,7 +3844,7 @@
       "section": "P"
     },
     {
-      "n": 493,
+      "n": 495,
       "kind": "signature",
       "id": "BJ.py_closure_check",
       "path": "langs/rust/src/poc.rs",
@@ -3836,7 +3852,7 @@
       "section": "P"
     },
     {
-      "n": 494,
+      "n": 496,
       "kind": "string",
       "id": "BJ.reg.py_closure_check",
       "path": "langs/rust/src/poc.rs",
@@ -3844,7 +3860,7 @@
       "section": "P"
     },
     {
-      "n": 495,
+      "n": 497,
       "kind": "signature",
       "id": "BJ.py_compose_assoc",
       "path": "langs/rust/src/poc.rs",
@@ -3852,7 +3868,7 @@
       "section": "P"
     },
     {
-      "n": 496,
+      "n": 498,
       "kind": "string",
       "id": "BJ.reg.py_compose_assoc",
       "path": "langs/rust/src/poc.rs",
@@ -3860,7 +3876,7 @@
       "section": "P"
     },
     {
-      "n": 497,
+      "n": 499,
       "kind": "signature",
       "id": "BJ.py_adopt",
       "path": "langs/rust/src/poc.rs",
@@ -3868,7 +3884,7 @@
       "section": "P"
     },
     {
-      "n": 498,
+      "n": 500,
       "kind": "string",
       "id": "BJ.reg.py_adopt",
       "path": "langs/rust/src/poc.rs",
@@ -3876,7 +3892,7 @@
       "section": "P"
     },
     {
-      "n": 499,
+      "n": 501,
       "kind": "signature",
       "id": "BJ.py_unbound",
       "path": "langs/rust/src/poc.rs",
@@ -3884,7 +3900,7 @@
       "section": "P"
     },
     {
-      "n": 500,
+      "n": 502,
       "kind": "string",
       "id": "BJ.reg.py_unbound",
       "path": "langs/rust/src/poc.rs",
@@ -3892,7 +3908,7 @@
       "section": "P"
     },
     {
-      "n": 501,
+      "n": 503,
       "kind": "signature",
       "id": "BK.decode_ops",
       "path": "langs/rust/src/sleigh/decode.rs",
@@ -3900,7 +3916,7 @@
       "section": "Q"
     },
     {
-      "n": 502,
+      "n": 504,
       "kind": "signature",
       "id": "BK.decode",
       "path": "langs/rust/src/sleigh/decode.rs",
@@ -3908,7 +3924,7 @@
       "section": "Q"
     },
     {
-      "n": 503,
+      "n": 505,
       "kind": "signature",
       "id": "BK.probe",
       "path": "langs/rust/src/sleigh/decode.rs",
@@ -3916,7 +3932,7 @@
       "section": "Q"
     },
     {
-      "n": 504,
+      "n": 506,
       "kind": "signature",
       "id": "BK.lift",
       "path": "langs/rust/src/sleigh/lift.rs",
@@ -3924,7 +3940,7 @@
       "section": "Q"
     },
     {
-      "n": 505,
+      "n": 507,
       "kind": "signature",
       "id": "BK.translates_edge",
       "path": "langs/rust/src/sleigh/lift.rs",
@@ -3932,7 +3948,7 @@
       "section": "Q"
     },
     {
-      "n": 506,
+      "n": 508,
       "kind": "signature",
       "id": "BK.encode_instruction",
       "path": "langs/rust/src/sleigh/encode.rs",
@@ -3940,7 +3956,7 @@
       "section": "Q"
     },
     {
-      "n": 507,
+      "n": 509,
       "kind": "signature",
       "id": "BK.round_trips",
       "path": "langs/rust/src/sleigh/encode.rs",
@@ -3948,7 +3964,7 @@
       "section": "Q"
     },
     {
-      "n": 508,
+      "n": 510,
       "kind": "signature",
       "id": "BK.encode",
       "path": "langs/rust/src/sleigh/encode.rs",
@@ -3956,7 +3972,7 @@
       "section": "Q"
     },
     {
-      "n": 509,
+      "n": 511,
       "kind": "signature",
       "id": "BL.gate_rows",
       "path": "langs/rust/src/vessel.rs",
@@ -3964,7 +3980,7 @@
       "section": "S"
     },
     {
-      "n": 510,
+      "n": 512,
       "kind": "signature",
       "id": "BL.push_gate_row",
       "path": "langs/rust/src/vessel.rs",
@@ -3972,7 +3988,7 @@
       "section": "S"
     },
     {
-      "n": 511,
+      "n": 513,
       "kind": "signature",
       "id": "BL.run_with_deadline",
       "path": "langs/rust/src/vessel.rs",
@@ -3980,7 +3996,7 @@
       "section": "S"
     },
     {
-      "n": 512,
+      "n": 514,
       "kind": "signature",
       "id": "BM.graph",
       "path": "hwt_api/server.py",
@@ -3988,7 +4004,7 @@
       "section": "W"
     },
     {
-      "n": 513,
+      "n": 515,
       "kind": "signature",
       "id": "BM.runs",
       "path": "hwt_api/server.py",
@@ -3996,7 +4012,7 @@
       "section": "W"
     },
     {
-      "n": 514,
+      "n": 516,
       "kind": "signature",
       "id": "BM.run_detail",
       "path": "hwt_api/server.py",
@@ -4004,7 +4020,7 @@
       "section": "W"
     },
     {
-      "n": 515,
+      "n": 517,
       "kind": "signature",
       "id": "BM.run_tree",
       "path": "hwt_api/server.py",
@@ -4012,7 +4028,7 @@
       "section": "W"
     },
     {
-      "n": 516,
+      "n": 518,
       "kind": "signature",
       "id": "BM.state",
       "path": "hwt_api/server.py",
@@ -4020,7 +4036,7 @@
       "section": "W"
     },
     {
-      "n": 517,
+      "n": 519,
       "kind": "signature",
       "id": "BM.resume",
       "path": "hwt_api/server.py",
@@ -4028,7 +4044,7 @@
       "section": "W"
     },
     {
-      "n": 518,
+      "n": 520,
       "kind": "signature",
       "id": "BM.runs_count",
       "path": "hwt_api/server.py",
@@ -4036,7 +4052,7 @@
       "section": "W"
     },
     {
-      "n": 519,
+      "n": 521,
       "kind": "signature",
       "id": "BM.record_run",
       "path": "hwt_api/server.py",
@@ -4044,7 +4060,7 @@
       "section": "W"
     },
     {
-      "n": 520,
+      "n": 522,
       "kind": "signature",
       "id": "BN.wrap_pyo3_call",
       "path": "hwt_trace/span.py",
@@ -4052,7 +4068,7 @@
       "section": "X"
     },
     {
-      "n": 521,
+      "n": 523,
       "kind": "signature",
       "id": "BN.collected",
       "path": "hwt_trace/span.py",
@@ -4060,7 +4076,7 @@
       "section": "X"
     },
     {
-      "n": 522,
+      "n": 524,
       "kind": "signature",
       "id": "BN.get_current_parent",
       "path": "hwt_trace/span.py",
@@ -4068,7 +4084,7 @@
       "section": "X"
     },
     {
-      "n": 523,
+      "n": 525,
       "kind": "symbol",
       "id": "BO.row_gate_all",
       "path": "verify_full.py",
@@ -4076,7 +4092,7 @@
       "section": "AC"
     },
     {
-      "n": 524,
+      "n": 526,
       "kind": "symbol",
       "id": "BO.row_no_rumor",
       "path": "verify_full.py",
@@ -4084,7 +4100,7 @@
       "section": "AC"
     },
     {
-      "n": 525,
+      "n": 527,
       "kind": "symbol",
       "id": "BO.row_no_retry",
       "path": "verify_full.py",
@@ -4092,7 +4108,7 @@
       "section": "AC"
     },
     {
-      "n": 526,
+      "n": 528,
       "kind": "symbol",
       "id": "BO.row_miss_excluded",
       "path": "verify_full.py",
@@ -4100,7 +4116,7 @@
       "section": "AC"
     },
     {
-      "n": 527,
+      "n": 529,
       "kind": "symbol",
       "id": "BO.row_npc_monotonic",
       "path": "verify_full.py",
@@ -4108,7 +4124,7 @@
       "section": "AC"
     },
     {
-      "n": 528,
+      "n": 530,
       "kind": "symbol",
       "id": "BO.row_npc_retire",
       "path": "verify_full.py",
@@ -4116,7 +4132,7 @@
       "section": "AC"
     },
     {
-      "n": 529,
+      "n": 531,
       "kind": "symbol",
       "id": "BO.row_nas",
       "path": "verify_full.py",
@@ -4124,7 +4140,7 @@
       "section": "AC"
     },
     {
-      "n": 530,
+      "n": 532,
       "kind": "symbol",
       "id": "BO.row_align",
       "path": "verify_full.py",
@@ -4132,7 +4148,7 @@
       "section": "AC"
     },
     {
-      "n": 531,
+      "n": 533,
       "kind": "symbol",
       "id": "BO.row_coherence",
       "path": "verify_full.py",
@@ -4140,7 +4156,7 @@
       "section": "AC"
     },
     {
-      "n": 532,
+      "n": 534,
       "kind": "symbol",
       "id": "BO.row_schema",
       "path": "verify_full.py",
@@ -4148,7 +4164,7 @@
       "section": "AC"
     },
     {
-      "n": 533,
+      "n": 535,
       "kind": "symbol",
       "id": "BO.row_vpower_honest",
       "path": "verify_full.py",
@@ -4156,7 +4172,7 @@
       "section": "AC"
     },
     {
-      "n": 534,
+      "n": 536,
       "kind": "symbol",
       "id": "BO.row_draw_not_claimed",
       "path": "verify_full.py",
@@ -4164,7 +4180,7 @@
       "section": "AC"
     },
     {
-      "n": 535,
+      "n": 537,
       "kind": "symbol",
       "id": "BO.row_demo_no_fake",
       "path": "verify_full.py",
@@ -4172,7 +4188,7 @@
       "section": "AC"
     },
     {
-      "n": 536,
+      "n": 538,
       "kind": "symbol",
       "id": "BO.row_demo_refusals",
       "path": "verify_full.py",
@@ -4180,7 +4196,7 @@
       "section": "AC"
     },
     {
-      "n": 537,
+      "n": 539,
       "kind": "symbol",
       "id": "BO.row_demo_banner",
       "path": "verify_full.py",
@@ -4188,7 +4204,7 @@
       "section": "AC"
     },
     {
-      "n": 538,
+      "n": 540,
       "kind": "symbol",
       "id": "BO.row_demo_isolation",
       "path": "verify_full.py",
@@ -4196,7 +4212,7 @@
       "section": "AC"
     },
     {
-      "n": 539,
+      "n": 541,
       "kind": "symbol",
       "id": "BO.row_loopback",
       "path": "verify_full.py",
@@ -4204,7 +4220,7 @@
       "section": "AC"
     },
     {
-      "n": 540,
+      "n": 542,
       "kind": "symbol",
       "id": "BO.row_detect_score",
       "path": "verify_full.py",
@@ -4212,7 +4228,7 @@
       "section": "AC"
     },
     {
-      "n": 541,
+      "n": 543,
       "kind": "symbol",
       "id": "BO.row_detect_class",
       "path": "verify_full.py",
@@ -4220,7 +4236,7 @@
       "section": "AC"
     },
     {
-      "n": 542,
+      "n": 544,
       "kind": "symbol",
       "id": "BO.row_detect_refusal",
       "path": "verify_full.py",
@@ -4228,7 +4244,7 @@
       "section": "AC"
     },
     {
-      "n": 543,
+      "n": 545,
       "kind": "symbol",
       "id": "BO.row_reconstruct_gen",
       "path": "verify_full.py",
@@ -4236,7 +4252,7 @@
       "section": "AC"
     },
     {
-      "n": 544,
+      "n": 546,
       "kind": "symbol",
       "id": "BO.row_reconstruct_super",
       "path": "verify_full.py",
@@ -4244,7 +4260,7 @@
       "section": "AC"
     },
     {
-      "n": 545,
+      "n": 547,
       "kind": "symbol",
       "id": "BO.row_attractor",
       "path": "verify_full.py",
@@ -4252,7 +4268,7 @@
       "section": "AC"
     },
     {
-      "n": 546,
+      "n": 548,
       "kind": "symbol",
       "id": "BO.row_attractor_dead",
       "path": "verify_full.py",
@@ -4260,7 +4276,7 @@
       "section": "AC"
     },
     {
-      "n": 547,
+      "n": 549,
       "kind": "symbol",
       "id": "BO.row_no_zero_weight",
       "path": "verify_full.py",
@@ -4268,7 +4284,7 @@
       "section": "AC"
     },
     {
-      "n": 548,
+      "n": 550,
       "kind": "symbol",
       "id": "BO.row_refusal_unbound",
       "path": "verify_full.py",
@@ -4276,7 +4292,7 @@
       "section": "AC"
     },
     {
-      "n": 549,
+      "n": 551,
       "kind": "symbol",
       "id": "BO.row_monoid_assoc",
       "path": "verify_full.py",
@@ -4284,7 +4300,7 @@
       "section": "AC"
     },
     {
-      "n": 550,
+      "n": 552,
       "kind": "symbol",
       "id": "BO.row_monoid_closure",
       "path": "verify_full.py",
@@ -4292,7 +4308,7 @@
       "section": "AC"
     },
     {
-      "n": 551,
+      "n": 553,
       "kind": "symbol",
       "id": "BO.row_sleigh_decode",
       "path": "verify_full.py",
@@ -4300,7 +4316,7 @@
       "section": "AC"
     },
     {
-      "n": 552,
+      "n": 554,
       "kind": "symbol",
       "id": "BO.row_sleigh_encode",
       "path": "verify_full.py",
@@ -4308,7 +4324,7 @@
       "section": "AC"
     },
     {
-      "n": 553,
+      "n": 555,
       "kind": "symbol",
       "id": "BO.row_deploy_bundle",
       "path": "verify_full.py",
@@ -4316,7 +4332,7 @@
       "section": "AC"
     },
     {
-      "n": 554,
+      "n": 556,
       "kind": "symbol",
       "id": "BO.row_deploy_loopback",
       "path": "verify_full.py",
@@ -4324,7 +4340,7 @@
       "section": "AC"
     },
     {
-      "n": 555,
+      "n": 557,
       "kind": "signature",
       "id": "BP.runs_dir",
       "path": "hwt_analysis/runs.py",
@@ -4332,7 +4348,7 @@
       "section": "BH"
     },
     {
-      "n": 556,
+      "n": 558,
       "kind": "signature",
       "id": "BP.record",
       "path": "hwt_analysis/runs.py",
@@ -4340,7 +4356,7 @@
       "section": "BH"
     },
     {
-      "n": 557,
+      "n": 559,
       "kind": "signature",
       "id": "BP.load_all",
       "path": "hwt_analysis/runs.py",
@@ -4348,7 +4364,7 @@
       "section": "BH"
     },
     {
-      "n": 558,
+      "n": 560,
       "kind": "signature",
       "id": "BP.new_id",
       "path": "hwt_analysis/runs.py",
@@ -4356,7 +4372,7 @@
       "section": "BH"
     },
     {
-      "n": 559,
+      "n": 561,
       "kind": "signature",
       "id": "BP.rows",
       "path": "hwt_analysis/runs.py",
@@ -4364,7 +4380,7 @@
       "section": "BH"
     },
     {
-      "n": 560,
+      "n": 562,
       "kind": "signature",
       "id": "BP.summary",
       "path": "hwt_analysis/runs.py",
@@ -4372,7 +4388,7 @@
       "section": "BH"
     },
     {
-      "n": 561,
+      "n": 563,
       "kind": "signature",
       "id": "BQ.gate",
       "path": "src/gate.ts",
@@ -4380,7 +4396,7 @@
       "section": "AT"
     },
     {
-      "n": 562,
+      "n": 564,
       "kind": "signature",
       "id": "BQ.span-tree",
       "path": "src/span-tree.ts",
@@ -4388,7 +4404,7 @@
       "section": "AT"
     },
     {
-      "n": 563,
+      "n": 565,
       "kind": "signature",
       "id": "BQ.checkpoint",
       "path": "src/checkpoint.ts",
@@ -4396,7 +4412,7 @@
       "section": "AT"
     },
     {
-      "n": 564,
+      "n": 566,
       "kind": "signature",
       "id": "BQ.interrupt",
       "path": "src/interrupt.ts",
@@ -4404,7 +4420,7 @@
       "section": "AT"
     },
     {
-      "n": 565,
+      "n": 567,
       "kind": "signature",
       "id": "BQ.npc-panel",
       "path": "src/npc-panel.ts",
@@ -4412,7 +4428,7 @@
       "section": "AT"
     },
     {
-      "n": 566,
+      "n": 568,
       "kind": "signature",
       "id": "BQ.vpower-panel",
       "path": "src/vpower-panel.ts",
@@ -4420,7 +4436,7 @@
       "section": "AT"
     },
     {
-      "n": 567,
+      "n": 569,
       "kind": "signature",
       "id": "BQ.sleigh-panel",
       "path": "src/sleigh-panel.ts",
@@ -4428,7 +4444,7 @@
       "section": "AT"
     },
     {
-      "n": 568,
+      "n": 570,
       "kind": "signature",
       "id": "BQ.detect-panel",
       "path": "src/detect-panel.ts",
@@ -4436,7 +4452,7 @@
       "section": "AT"
     },
     {
-      "n": 569,
+      "n": 571,
       "kind": "signature",
       "id": "BQ.reconstruct-panel",
       "path": "src/reconstruct-panel.ts",
@@ -4444,7 +4460,7 @@
       "section": "AT"
     },
     {
-      "n": 570,
+      "n": 572,
       "kind": "signature",
       "id": "BQ.attractor-panel",
       "path": "src/attractor-panel.ts",
@@ -4452,7 +4468,7 @@
       "section": "AT"
     },
     {
-      "n": 571,
+      "n": 573,
       "kind": "signature",
       "id": "BQ.refusal-panel",
       "path": "src/refusal-panel.ts",
@@ -4460,7 +4476,7 @@
       "section": "AT"
     },
     {
-      "n": 572,
+      "n": 574,
       "kind": "signature",
       "id": "BQ.monoid-panel",
       "path": "src/monoid-panel.ts",
@@ -4468,7 +4484,7 @@
       "section": "AT"
     },
     {
-      "n": 573,
+      "n": 575,
       "kind": "signature",
       "id": "BQ.runs-panel",
       "path": "src/runs-panel.ts",
@@ -4476,7 +4492,7 @@
       "section": "AT"
     },
     {
-      "n": 574,
+      "n": 576,
       "kind": "string",
       "id": "BR.local_claim",
       "path": "hwt_analysis/runs.py",
@@ -4484,7 +4500,7 @@
       "section": "BH"
     },
     {
-      "n": 575,
+      "n": 577,
       "kind": "string",
       "id": "BR.global_claim",
       "path": "hwt_analysis/runs.py",
@@ -4492,7 +4508,7 @@
       "section": "BH"
     },
     {
-      "n": 576,
+      "n": 578,
       "kind": "string",
       "id": "BR.static_refusal",
       "path": "hwt_analysis/runs.py",
@@ -4500,7 +4516,7 @@
       "section": "BH"
     },
     {
-      "n": 577,
+      "n": 579,
       "kind": "string",
       "id": "BR.export",
       "path": "src/runs-panel.ts",
@@ -4508,7 +4524,7 @@
       "section": "BH"
     },
     {
-      "n": 578,
+      "n": 580,
       "kind": "string",
       "id": "BR.storage_key",
       "path": "src/runs-panel.ts",
@@ -4516,7 +4532,7 @@
       "section": "BH"
     },
     {
-      "n": 579,
+      "n": 581,
       "kind": "string",
       "id": "BS.demo_local",
       "path": "docs/assets/demo-bundle.json",
@@ -4524,7 +4540,7 @@
       "section": "AX"
     },
     {
-      "n": 580,
+      "n": 582,
       "kind": "string",
       "id": "BS.demo_global",
       "path": "docs/assets/demo-bundle.json",
@@ -4532,28 +4548,28 @@
       "section": "AX"
     },
     {
-      "n": 581,
+      "n": 583,
       "kind": "file",
       "id": "BT.manifest",
       "path": "MANIFEST.json",
       "section": "BC"
     },
     {
-      "n": 582,
+      "n": 584,
       "kind": "file",
       "id": "BT.gen",
       "path": "gen_manifest.py",
       "section": "BC"
     },
     {
-      "n": 583,
+      "n": 585,
       "kind": "file",
       "id": "BT.verify",
       "path": "verify_manifest.py",
       "section": "BC"
     },
     {
-      "n": 584,
+      "n": 586,
       "kind": "symbol",
       "id": "BT.check_signature",
       "path": "verify_manifest.py",
@@ -4561,7 +4577,7 @@
       "section": "BC"
     },
     {
-      "n": 585,
+      "n": 587,
       "kind": "string",
       "id": "BT.untouched",
       "path": "verify_manifest.py",
@@ -4569,14 +4585,14 @@
       "section": "BC"
     },
     {
-      "n": 586,
+      "n": 588,
       "kind": "file",
       "id": "CA.twin",
       "path": "langs/rust/src/sleigh/twin.rs",
       "section": "CA"
     },
     {
-      "n": 587,
+      "n": 589,
       "kind": "symbol",
       "id": "CA.decode",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4584,7 +4600,7 @@
       "section": "CA"
     },
     {
-      "n": 588,
+      "n": 590,
       "kind": "symbol",
       "id": "CA.encode",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4592,7 +4608,7 @@
       "section": "CA"
     },
     {
-      "n": 589,
+      "n": 591,
       "kind": "symbol",
       "id": "CA.round_trip",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4600,7 +4616,7 @@
       "section": "CA"
     },
     {
-      "n": 590,
+      "n": 592,
       "kind": "symbol",
       "id": "CA.round_trip_reverse",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4608,7 +4624,7 @@
       "section": "CA"
     },
     {
-      "n": 591,
+      "n": 593,
       "kind": "symbol",
       "id": "CA.forms",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4616,7 +4632,7 @@
       "section": "CA"
     },
     {
-      "n": 592,
+      "n": 594,
       "kind": "symbol",
       "id": "CA.Instruction",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4624,7 +4640,7 @@
       "section": "CA"
     },
     {
-      "n": 593,
+      "n": 595,
       "kind": "symbol",
       "id": "CA.Form",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4632,7 +4648,7 @@
       "section": "CA"
     },
     {
-      "n": 594,
+      "n": 596,
       "kind": "symbol",
       "id": "CA.REGISTERS",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4640,7 +4656,7 @@
       "section": "CA"
     },
     {
-      "n": 595,
+      "n": 597,
       "kind": "symbol",
       "id": "CA.TWIN_NO_PARSE",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4648,7 +4664,7 @@
       "section": "CA"
     },
     {
-      "n": 596,
+      "n": 598,
       "kind": "symbol",
       "id": "CA.TWIN_NO_ENCODE",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4656,7 +4672,7 @@
       "section": "CA"
     },
     {
-      "n": 597,
+      "n": 599,
       "kind": "signature",
       "id": "CA.sig.decode",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4664,7 +4680,7 @@
       "section": "CA"
     },
     {
-      "n": 598,
+      "n": 600,
       "kind": "signature",
       "id": "CA.sig.encode",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4672,7 +4688,7 @@
       "section": "CA"
     },
     {
-      "n": 599,
+      "n": 601,
       "kind": "signature",
       "id": "CA.sig.round_trip",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4680,7 +4696,7 @@
       "section": "CA"
     },
     {
-      "n": 600,
+      "n": 602,
       "kind": "signature",
       "id": "CA.sig.round_trip_reverse",
       "path": "langs/rust/src/sleigh/twin.rs",
@@ -4688,7 +4704,7 @@
       "section": "CA"
     },
     {
-      "n": 601,
+      "n": 603,
       "kind": "string",
       "id": "CA.registered",
       "path": "langs/rust/src/sleigh/mod.rs",
@@ -4696,7 +4712,7 @@
       "section": "CA"
     },
     {
-      "n": 602,
+      "n": 604,
       "kind": "symbol",
       "id": "CA.py_twin_decode",
       "path": "langs/rust/src/poc.rs",
@@ -4704,7 +4720,7 @@
       "section": "CA"
     },
     {
-      "n": 603,
+      "n": 605,
       "kind": "string",
       "id": "CA.reg.py_twin_decode",
       "path": "langs/rust/src/poc.rs",
@@ -4712,7 +4728,7 @@
       "section": "CA"
     },
     {
-      "n": 604,
+      "n": 606,
       "kind": "symbol",
       "id": "CA.py_twin_encode",
       "path": "langs/rust/src/poc.rs",
@@ -4720,7 +4736,7 @@
       "section": "CA"
     },
     {
-      "n": 605,
+      "n": 607,
       "kind": "string",
       "id": "CA.reg.py_twin_encode",
       "path": "langs/rust/src/poc.rs",
@@ -4728,7 +4744,7 @@
       "section": "CA"
     },
     {
-      "n": 606,
+      "n": 608,
       "kind": "symbol",
       "id": "CA.py_twin_round_trip",
       "path": "langs/rust/src/poc.rs",
@@ -4736,7 +4752,7 @@
       "section": "CA"
     },
     {
-      "n": 607,
+      "n": 609,
       "kind": "string",
       "id": "CA.reg.py_twin_round_trip",
       "path": "langs/rust/src/poc.rs",
@@ -4744,7 +4760,7 @@
       "section": "CA"
     },
     {
-      "n": 608,
+      "n": 610,
       "kind": "symbol",
       "id": "CA.py_twin_forms",
       "path": "langs/rust/src/poc.rs",
@@ -4752,7 +4768,7 @@
       "section": "CA"
     },
     {
-      "n": 609,
+      "n": 611,
       "kind": "string",
       "id": "CA.reg.py_twin_forms",
       "path": "langs/rust/src/poc.rs",
@@ -4760,14 +4776,14 @@
       "section": "CA"
     },
     {
-      "n": 610,
+      "n": 612,
       "kind": "file",
       "id": "CA.panel",
       "path": "src/twin-panel.ts",
       "section": "CA"
     },
     {
-      "n": 611,
+      "n": 613,
       "kind": "signature",
       "id": "CA.render",
       "path": "src/twin-panel.ts",
@@ -4775,7 +4791,7 @@
       "section": "CA"
     },
     {
-      "n": 612,
+      "n": 614,
       "kind": "symbol",
       "id": "CA.wired",
       "path": "src/main.ts",
@@ -4783,7 +4799,7 @@
       "section": "CA"
     },
     {
-      "n": 613,
+      "n": 615,
       "kind": "string",
       "id": "CA.port_cli",
       "path": "hwt_cli/cli.py",
@@ -4791,7 +4807,7 @@
       "section": "CA"
     },
     {
-      "n": 614,
+      "n": 616,
       "kind": "string",
       "id": "CB3.ports",
       "path": "src/mode.ts",
@@ -4799,7 +4815,7 @@
       "section": "CB3"
     },
     {
-      "n": 615,
+      "n": 617,
       "kind": "string",
       "id": "CB3.loopback",
       "path": "src/mode.ts",
@@ -4807,14 +4823,14 @@
       "section": "CB3"
     },
     {
-      "n": 616,
+      "n": 618,
       "kind": "file",
       "id": "CB3.live_check",
       "path": "live_check.py",
       "section": "CB3"
     },
     {
-      "n": 617,
+      "n": 619,
       "kind": "string",
       "id": "CB3.live_gate",
       "path": "verify_full.py",
@@ -4822,21 +4838,21 @@
       "section": "CB3"
     },
     {
-      "n": 618,
+      "n": 620,
       "kind": "endpoint",
       "id": "CB3.status",
       "value": "/status",
       "section": "CB3"
     },
     {
-      "n": 619,
+      "n": 621,
       "kind": "endpoint",
       "id": "CB3.bundle",
       "value": "/bundle",
       "section": "CB3"
     },
     {
-      "n": 620,
+      "n": 622,
       "kind": "string",
       "id": "CB3.cors",
       "path": "hwt_api/server.py",
@@ -4844,14 +4860,14 @@
       "section": "CB3"
     },
     {
-      "n": 621,
+      "n": 623,
       "kind": "file",
       "id": "CB4.inspector",
       "path": "src/state-inspector.ts",
       "section": "CB4"
     },
     {
-      "n": 622,
+      "n": 624,
       "kind": "string",
       "id": "CB4.fetch",
       "path": "src/state-inspector.ts",
@@ -4859,7 +4875,7 @@
       "section": "CB4"
     },
     {
-      "n": 623,
+      "n": 625,
       "kind": "string",
       "id": "CB4.wire",
       "path": "src/main.ts",
@@ -4867,7 +4883,7 @@
       "section": "CB4"
     },
     {
-      "n": 624,
+      "n": 626,
       "kind": "string",
       "id": "CB4.check",
       "path": "live_check.py",
@@ -4875,7 +4891,7 @@
       "section": "CB4"
     },
     {
-      "n": 625,
+      "n": 627,
       "kind": "string",
       "id": "CB5.status",
       "path": "src/main.ts",
@@ -4883,7 +4899,7 @@
       "section": "CB5"
     },
     {
-      "n": 626,
+      "n": 628,
       "kind": "string",
       "id": "CB5.result",
       "path": "src/main.ts",
@@ -4891,7 +4907,7 @@
       "section": "CB5"
     },
     {
-      "n": 627,
+      "n": 629,
       "kind": "string",
       "id": "CB5.check",
       "path": "browser_check.py",
@@ -4899,7 +4915,7 @@
       "section": "CB5"
     },
     {
-      "n": 628,
+      "n": 630,
       "kind": "string",
       "id": "CB6.constructors",
       "path": "src/twin.ts",
@@ -4907,7 +4923,7 @@
       "section": "CB6"
     },
     {
-      "n": 629,
+      "n": 631,
       "kind": "string",
       "id": "CB6.count",
       "path": "browser_check.py",
@@ -4915,7 +4931,7 @@
       "section": "CB6"
     },
     {
-      "n": 630,
+      "n": 632,
       "kind": "string",
       "id": "CA.demo",
       "path": "public/assets/demo-bundle.json",
@@ -4923,14 +4939,14 @@
       "section": "CA"
     },
     {
-      "n": 631,
+      "n": 633,
       "kind": "file",
       "id": "CB.harness",
       "path": "browser_check.py",
       "section": "CB"
     },
     {
-      "n": 632,
+      "n": 634,
       "kind": "string",
       "id": "CB.target",
       "path": "vite.config.ts",
@@ -4938,7 +4954,7 @@
       "section": "CB"
     },
     {
-      "n": 633,
+      "n": 635,
       "kind": "string",
       "id": "CB.base",
       "path": "browser_check.py",
@@ -4946,7 +4962,7 @@
       "section": "CB"
     },
     {
-      "n": 634,
+      "n": 636,
       "kind": "string",
       "id": "CB.symlink",
       "path": "browser_check.py",
@@ -4954,7 +4970,7 @@
       "section": "CB"
     },
     {
-      "n": 635,
+      "n": 637,
       "kind": "string",
       "id": "CB.marker_load",
       "path": "src/main.ts",
@@ -4962,7 +4978,7 @@
       "section": "CB"
     },
     {
-      "n": 636,
+      "n": 638,
       "kind": "string",
       "id": "CB.marker_panels",
       "path": "src/main.ts",
@@ -4970,7 +4986,7 @@
       "section": "CB"
     },
     {
-      "n": 637,
+      "n": 639,
       "kind": "string",
       "id": "CB.base_url",
       "path": "src/mode.ts",
@@ -4978,7 +4994,7 @@
       "section": "CB"
     },
     {
-      "n": 638,
+      "n": 640,
       "kind": "string",
       "id": "CB.check.panels_mounted",
       "path": "browser_check.py",
@@ -4986,7 +5002,7 @@
       "section": "CB"
     },
     {
-      "n": 639,
+      "n": 641,
       "kind": "string",
       "id": "CB.check.bundle_loaded",
       "path": "browser_check.py",
@@ -4994,7 +5010,7 @@
       "section": "CB"
     },
     {
-      "n": 640,
+      "n": 642,
       "kind": "string",
       "id": "CB.check.run_counter_rendered",
       "path": "browser_check.py",
@@ -5002,7 +5018,7 @@
       "section": "CB"
     },
     {
-      "n": 641,
+      "n": 643,
       "kind": "string",
       "id": "CB.check.demo_banner_rendered",
       "path": "browser_check.py",
@@ -5010,7 +5026,7 @@
       "section": "CB"
     },
     {
-      "n": 642,
+      "n": 644,
       "kind": "string",
       "id": "CB.check.no_console_errors",
       "path": "browser_check.py",
@@ -5018,14 +5034,14 @@
       "section": "CB"
     },
     {
-      "n": 643,
+      "n": 645,
       "kind": "file",
       "id": "CB.parse_gate",
       "path": "scripts/parse_gate.mjs",
       "section": "CB"
     },
     {
-      "n": 644,
+      "n": 646,
       "kind": "string",
       "id": "CB.parse_floor",
       "path": "scripts/parse_gate.mjs",
@@ -5033,7 +5049,7 @@
       "section": "CB"
     },
     {
-      "n": 645,
+      "n": 647,
       "kind": "string",
       "id": "CB.ban.qq=",
       "path": "scripts/parse_gate.mjs",
@@ -5041,7 +5057,7 @@
       "section": "CB"
     },
     {
-      "n": 646,
+      "n": 648,
       "kind": "string",
       "id": "CB.ban.pp=",
       "path": "scripts/parse_gate.mjs",
@@ -5049,7 +5065,7 @@
       "section": "CB"
     },
     {
-      "n": 647,
+      "n": 649,
       "kind": "string",
       "id": "CB.ban.aa=",
       "path": "scripts/parse_gate.mjs",
@@ -5057,7 +5073,7 @@
       "section": "CB"
     },
     {
-      "n": 648,
+      "n": 650,
       "kind": "string",
       "id": "CB.gecko",
       "path": "browser_check.py",
@@ -5065,7 +5081,7 @@
       "section": "CB"
     },
     {
-      "n": 649,
+      "n": 651,
       "kind": "string",
       "id": "CB.gecko_check",
       "path": "browser_check.py",
@@ -5073,7 +5089,7 @@
       "section": "CB"
     },
     {
-      "n": 650,
+      "n": 652,
       "kind": "string",
       "id": "CB.persist",
       "path": "browser_check.py",
@@ -5081,7 +5097,7 @@
       "section": "CB"
     },
     {
-      "n": 651,
+      "n": 653,
       "kind": "string",
       "id": "CB.webgl_guard",
       "path": "src/main.ts",
@@ -5089,7 +5105,7 @@
       "section": "CB"
     },
     {
-      "n": 652,
+      "n": 654,
       "kind": "string",
       "id": "CB.webgl_optional",
       "path": "src/main.ts",
@@ -5097,7 +5113,7 @@
       "section": "CB"
     },
     {
-      "n": 653,
+      "n": 655,
       "kind": "string",
       "id": "CB.webgl_loop",
       "path": "src/main.ts",
@@ -5105,7 +5121,7 @@
       "section": "CB"
     },
     {
-      "n": 654,
+      "n": 656,
       "kind": "string",
       "id": "CB.swiftshader",
       "path": "browser_check.py",
@@ -5113,7 +5129,7 @@
       "section": "CB"
     },
     {
-      "n": 655,
+      "n": 657,
       "kind": "string",
       "id": "CB.vessel_started",
       "path": "browser_check.py",
@@ -5121,28 +5137,28 @@
       "section": "CB"
     },
     {
-      "n": 656,
+      "n": 658,
       "kind": "file",
       "id": "CB2.twin_ts",
       "path": "src/twin.ts",
       "section": "CB2"
     },
     {
-      "n": 657,
+      "n": 659,
       "kind": "file",
       "id": "CB2.parity",
       "path": "twin_parity.py",
       "section": "CB2"
     },
     {
-      "n": 658,
+      "n": 660,
       "kind": "file",
       "id": "CB2.probe",
       "path": "scripts/twin_probe.mjs",
       "section": "CB2"
     },
     {
-      "n": 659,
+      "n": 661,
       "kind": "string",
       "id": "CB2.sym.decode",
       "path": "src/twin.ts",
@@ -5150,7 +5166,7 @@
       "section": "CB2"
     },
     {
-      "n": 660,
+      "n": 662,
       "kind": "string",
       "id": "CB2.sym.encode",
       "path": "src/twin.ts",
@@ -5158,7 +5174,7 @@
       "section": "CB2"
     },
     {
-      "n": 661,
+      "n": 663,
       "kind": "string",
       "id": "CB2.sym.roundTrip",
       "path": "src/twin.ts",
@@ -5166,7 +5182,7 @@
       "section": "CB2"
     },
     {
-      "n": 662,
+      "n": 664,
       "kind": "string",
       "id": "CB2.sym.roundTripReverse",
       "path": "src/twin.ts",
@@ -5174,7 +5190,7 @@
       "section": "CB2"
     },
     {
-      "n": 663,
+      "n": 665,
       "kind": "string",
       "id": "CB2.sym.proveForms",
       "path": "src/twin.ts",
@@ -5182,7 +5198,7 @@
       "section": "CB2"
     },
     {
-      "n": 664,
+      "n": 666,
       "kind": "string",
       "id": "CB2.sym.REGISTERS",
       "path": "src/twin.ts",
@@ -5190,7 +5206,7 @@
       "section": "CB2"
     },
     {
-      "n": 665,
+      "n": 667,
       "kind": "string",
       "id": "CB2.mark.twin_no_parse",
       "path": "src/twin.ts",
@@ -5198,7 +5214,7 @@
       "section": "CB2"
     },
     {
-      "n": 666,
+      "n": 668,
       "kind": "string",
       "id": "CB2.mark.twin_no_encode",
       "path": "src/twin.ts",
@@ -5206,7 +5222,7 @@
       "section": "CB2"
     },
     {
-      "n": 667,
+      "n": 669,
       "kind": "string",
       "id": "CB2.attr.forward",
       "path": "src/twin-panel.ts",
@@ -5214,7 +5230,7 @@
       "section": "CB2"
     },
     {
-      "n": 668,
+      "n": 670,
       "kind": "string",
       "id": "CB2.attr.reverse",
       "path": "src/twin-panel.ts",
@@ -5222,7 +5238,7 @@
       "section": "CB2"
     },
     {
-      "n": 669,
+      "n": 671,
       "kind": "string",
       "id": "CB2.panel_runs",
       "path": "src/twin-panel.ts",
@@ -5230,7 +5246,7 @@
       "section": "CB2"
     },
     {
-      "n": 670,
+      "n": 672,
       "kind": "string",
       "id": "CB2.check_ran",
       "path": "browser_check.py",
@@ -5238,7 +5254,7 @@
       "section": "CB2"
     },
     {
-      "n": 671,
+      "n": 673,
       "kind": "string",
       "id": "CB2.check_closure",
       "path": "browser_check.py",
@@ -5246,7 +5262,7 @@
       "section": "CB2"
     },
     {
-      "n": 672,
+      "n": 674,
       "kind": "string",
       "id": "CB2.parity_reverse",
       "path": "src/twin.ts",
@@ -5254,7 +5270,7 @@
       "section": "CB2"
     },
     {
-      "n": 673,
+      "n": 675,
       "kind": "string",
       "id": "CB2.parity_compare",
       "path": "twin_parity.py",
@@ -5262,7 +5278,7 @@
       "section": "CB2"
     },
     {
-      "n": 674,
+      "n": 676,
       "kind": "string",
       "id": "CB2.parity_ts",
       "path": "twin_parity.py",
@@ -5270,7 +5286,7 @@
       "section": "CB2"
     },
     {
-      "n": 675,
+      "n": 677,
       "kind": "string",
       "id": "CC.STATUS-Z.helloworldtree",
       "path": "src/remote-feed.ts",
@@ -5278,7 +5294,7 @@
       "section": "CC"
     },
     {
-      "n": 676,
+      "n": 678,
       "kind": "string",
       "id": "CC.btn.STATUS-Z.helloworldtree",
       "path": "index.html",
@@ -5286,7 +5302,7 @@
       "section": "CC"
     },
     {
-      "n": 677,
+      "n": 679,
       "kind": "string",
       "id": "CC.STATUS-Z.omarchy-fit",
       "path": "src/remote-feed.ts",
@@ -5294,7 +5310,7 @@
       "section": "CC"
     },
     {
-      "n": 678,
+      "n": 680,
       "kind": "string",
       "id": "CC.btn.STATUS-Z.omarchy-fit",
       "path": "index.html",
@@ -5302,7 +5318,7 @@
       "section": "CC"
     },
     {
-      "n": 679,
+      "n": 681,
       "kind": "string",
       "id": "CC.STATUS-Z.darkfiniyn",
       "path": "src/remote-feed.ts",
@@ -5310,7 +5326,7 @@
       "section": "CC"
     },
     {
-      "n": 680,
+      "n": 682,
       "kind": "string",
       "id": "CC.btn.STATUS-Z.darkfiniyn",
       "path": "index.html",
@@ -5318,7 +5334,7 @@
       "section": "CC"
     },
     {
-      "n": 681,
+      "n": 683,
       "kind": "string",
       "id": "CC.morluto.rea",
       "path": "src/remote-feed.ts",
@@ -5326,7 +5342,7 @@
       "section": "CC"
     },
     {
-      "n": 682,
+      "n": 684,
       "kind": "string",
       "id": "CC.btn.morluto.rea",
       "path": "index.html",
@@ -5334,14 +5350,14 @@
       "section": "CC"
     },
     {
-      "n": 683,
+      "n": 685,
       "kind": "file",
       "id": "CC.bake",
       "path": "bake_presets.py",
       "section": "CC"
     },
     {
-      "n": 684,
+      "n": 686,
       "kind": "string",
       "id": "CC.bake_out",
       "path": "bake_presets.py",
@@ -5349,7 +5365,7 @@
       "section": "CC"
     },
     {
-      "n": 685,
+      "n": 687,
       "kind": "string",
       "id": "CC.index_load",
       "path": "src/remote-feed.ts",
@@ -5357,7 +5373,7 @@
       "section": "CC"
     },
     {
-      "n": 686,
+      "n": 688,
       "kind": "string",
       "id": "CC.index_use",
       "path": "src/remote-feed.ts",
@@ -5365,14 +5381,14 @@
       "section": "CC"
     },
     {
-      "n": 687,
+      "n": 689,
       "kind": "file",
       "id": "CC.tarball",
       "path": "src/tarball.ts",
       "section": "CC"
     },
     {
-      "n": 688,
+      "n": 690,
       "kind": "string",
       "id": "CC.tar_gz",
       "path": "src/tarball.ts",
@@ -5380,7 +5396,7 @@
       "section": "CC"
     },
     {
-      "n": 689,
+      "n": 691,
       "kind": "string",
       "id": "CC.tar_ceil",
       "path": "src/remote-feed.ts",
@@ -5388,7 +5404,7 @@
       "section": "CC"
     },
     {
-      "n": 690,
+      "n": 692,
       "kind": "string",
       "id": "CC.on_demand",
       "path": "src/main.ts",
@@ -5396,7 +5412,7 @@
       "section": "CC"
     },
     {
-      "n": 691,
+      "n": 693,
       "kind": "string",
       "id": "CC.feed_preset",
       "path": "src/main.ts",
@@ -5404,7 +5420,7 @@
       "section": "CC"
     },
     {
-      "n": 692,
+      "n": 694,
       "kind": "string",
       "id": "CC.status_owner",
       "path": "src/main.ts",
@@ -5412,7 +5428,7 @@
       "section": "CC"
     },
     {
-      "n": 693,
+      "n": 695,
       "kind": "string",
       "id": "CD.export",
       "path": "hwt_analysis/runs.py",
@@ -5420,7 +5436,7 @@
       "section": "CD"
     },
     {
-      "n": 694,
+      "n": 696,
       "kind": "string",
       "id": "CD.hosted",
       "path": "hwt_analysis/runs.py",
@@ -5428,7 +5444,7 @@
       "section": "CD"
     },
     {
-      "n": 695,
+      "n": 697,
       "kind": "string",
       "id": "CD.merged",
       "path": "hwt_analysis/runs.py",
@@ -5436,7 +5452,7 @@
       "section": "CD"
     },
     {
-      "n": 696,
+      "n": 698,
       "kind": "string",
       "id": "CD.manual",
       "path": "hwt_analysis/runs.py",
@@ -5444,7 +5460,7 @@
       "section": "CD"
     },
     {
-      "n": 697,
+      "n": 699,
       "kind": "string",
       "id": "CD.panel_export",
       "path": "src/runs-panel.ts",
@@ -5452,7 +5468,7 @@
       "section": "CD"
     },
     {
-      "n": 698,
+      "n": 700,
       "kind": "symbol",
       "id": "CD.summary",
       "path": "hwt_analysis/runs.py",
@@ -5460,36 +5476,36 @@
       "section": "CD"
     },
     {
-      "n": 699,
+      "n": 701,
       "kind": "endpoint",
       "id": "CD.count",
       "value": "/runs/count",
       "section": "CD"
     },
     {
-      "n": 700,
+      "n": 702,
       "kind": "endpoint",
       "id": "CD.record",
       "value": "/runs/record",
       "section": "CD"
     },
     {
-      "n": 701,
+      "n": 703,
       "kind": "file",
       "id": "CE.changelog",
       "path": "CHANGELOG.md",
       "section": "CE"
     },
     {
-      "n": 702,
+      "n": 704,
       "kind": "string",
       "id": "CE.version",
       "path": "pyproject.toml",
-      "value": "version = \"1.0.13\"",
+      "value": "version = \"1.0.14\"",
       "section": "CE"
     },
     {
-      "n": 703,
+      "n": 705,
       "kind": "string",
       "id": "CE.stable",
       "path": "README.md",
@@ -5497,42 +5513,42 @@
       "section": "CE"
     },
     {
-      "n": 704,
+      "n": 706,
       "kind": "file",
       "id": "BU.support_schema",
       "path": "support.schema.json",
       "section": "BU"
     },
     {
-      "n": 705,
+      "n": 707,
       "kind": "file",
       "id": "BU.support_json",
       "path": "support.json",
       "section": "BU"
     },
     {
-      "n": 706,
+      "n": 708,
       "kind": "file",
       "id": "BU.support_mod",
       "path": "langs/rust/src/support/mod.rs",
       "section": "BU"
     },
     {
-      "n": 707,
+      "n": 709,
       "kind": "file",
       "id": "BU.support_row",
       "path": "langs/rust/src/support/row.rs",
       "section": "BU"
     },
     {
-      "n": 708,
+      "n": 710,
       "kind": "file",
       "id": "BU.support_providers",
       "path": "langs/rust/src/support/providers.rs",
       "section": "BU"
     },
     {
-      "n": 709,
+      "n": 711,
       "kind": "symbol",
       "id": "BU.support_quarter",
       "path": "langs/rust/src/support/mod.rs",
@@ -5540,7 +5556,7 @@
       "section": "BU"
     },
     {
-      "n": 710,
+      "n": 712,
       "kind": "symbol",
       "id": "BU.support_adm",
       "path": "langs/rust/src/support/row.rs",
@@ -5548,7 +5564,7 @@
       "section": "BU"
     },
     {
-      "n": 711,
+      "n": 713,
       "kind": "signature",
       "id": "BU.py_support_quarter",
       "path": "langs/rust/src/poc.rs",
@@ -5556,7 +5572,7 @@
       "section": "BU"
     },
     {
-      "n": 712,
+      "n": 714,
       "kind": "signature",
       "id": "BU.bundle_support",
       "path": "langs/rust/src/bundle.rs",
@@ -5564,7 +5580,7 @@
       "section": "BU"
     },
     {
-      "n": 713,
+      "n": 715,
       "kind": "string",
       "id": "BU.schema_ref",
       "path": "bundle.schema.json",
@@ -5572,7 +5588,7 @@
       "section": "BU"
     },
     {
-      "n": 714,
+      "n": 716,
       "kind": "string",
       "id": "BU.bundle_key",
       "path": "hwt_analysis/bundle_build.py",
@@ -5580,7 +5596,7 @@
       "section": "BU"
     },
     {
-      "n": 715,
+      "n": 717,
       "kind": "string",
       "id": "BU.sym.Provider",
       "path": "langs/rust/src/support/providers.rs",
@@ -5588,7 +5604,7 @@
       "section": "BU"
     },
     {
-      "n": 716,
+      "n": 718,
       "kind": "string",
       "id": "BU.sym.resolve",
       "path": "langs/rust/src/support/providers.rs",
@@ -5596,7 +5612,7 @@
       "section": "BU"
     },
     {
-      "n": 717,
+      "n": 719,
       "kind": "string",
       "id": "BU.sym.support_provider_not_compiled",
       "path": "langs/rust/src/support/providers.rs",
@@ -5604,7 +5620,7 @@
       "section": "BU"
     },
     {
-      "n": 718,
+      "n": 720,
       "kind": "string",
       "id": "BU.sym.support_provider_unavailable",
       "path": "langs/rust/src/support/providers.rs",
@@ -5612,7 +5628,7 @@
       "section": "BU"
     },
     {
-      "n": 719,
+      "n": 721,
       "kind": "string",
       "id": "BU.sym.support_selection_required",
       "path": "langs/rust/src/support/providers.rs",
@@ -5620,7 +5636,7 @@
       "section": "BU"
     },
     {
-      "n": 720,
+      "n": 722,
       "kind": "string",
       "id": "BU.sym.support_parse_refused",
       "path": "langs/rust/src/support/providers.rs",
@@ -5628,7 +5644,7 @@
       "section": "BU"
     },
     {
-      "n": 721,
+      "n": 723,
       "kind": "string",
       "id": "BU.math.admit",
       "path": "support.schema.json",
@@ -5636,7 +5652,7 @@
       "section": "BU"
     },
     {
-      "n": 722,
+      "n": 724,
       "kind": "string",
       "id": "BU.math.coverage",
       "path": "support.schema.json",
@@ -5644,7 +5660,7 @@
       "section": "BU"
     },
     {
-      "n": 723,
+      "n": 725,
       "kind": "absent",
       "id": "BU.no_http",
       "path": "langs/rust/src/support/providers.rs",
@@ -5652,7 +5668,7 @@
       "section": "BU"
     },
     {
-      "n": 724,
+      "n": 726,
       "kind": "absent",
       "id": "BU.no_subprocess",
       "path": "langs/rust/src/support/providers.rs",
@@ -5660,7 +5676,7 @@
       "section": "BU"
     },
     {
-      "n": 725,
+      "n": 727,
       "kind": "absent",
       "id": "BU.no_socket",
       "path": "langs/rust/src/support/providers.rs",
@@ -5668,7 +5684,7 @@
       "section": "BU"
     },
     {
-      "n": 726,
+      "n": 728,
       "kind": "string",
       "id": "BU.registry.families",
       "path": "support.json",
@@ -5676,7 +5692,7 @@
       "section": "BU"
     },
     {
-      "n": 727,
+      "n": 729,
       "kind": "string",
       "id": "BU.registry.providers",
       "path": "support.json",
@@ -5684,7 +5700,7 @@
       "section": "BU"
     },
     {
-      "n": 728,
+      "n": 730,
       "kind": "string",
       "id": "BU.registry.targets",
       "path": "support.json",
@@ -5692,7 +5708,7 @@
       "section": "BU"
     },
     {
-      "n": 729,
+      "n": 731,
       "kind": "string",
       "id": "BU.registry.arch",
       "path": "support.json",
@@ -5700,7 +5716,7 @@
       "section": "BU"
     },
     {
-      "n": 730,
+      "n": 732,
       "kind": "string",
       "id": "BV.attest_field",
       "path": "support.json",
@@ -5708,7 +5724,7 @@
       "section": "BV"
     },
     {
-      "n": 731,
+      "n": 733,
       "kind": "string",
       "id": "BV.attest_fn",
       "path": "langs/rust/src/support/mod.rs",
@@ -5716,7 +5732,7 @@
       "section": "BV"
     },
     {
-      "n": 732,
+      "n": 734,
       "kind": "string",
       "id": "BV.attest_row",
       "path": "langs/rust/src/support/mod.rs",
@@ -5724,7 +5740,7 @@
       "section": "BV"
     },
     {
-      "n": 733,
+      "n": 735,
       "kind": "string",
       "id": "BV.attest_math",
       "path": "support.schema.json",
@@ -5732,7 +5748,7 @@
       "section": "BV"
     },
     {
-      "n": 734,
+      "n": 736,
       "kind": "string",
       "id": "BV.catalogue",
       "path": "support.json",
@@ -5740,7 +5756,7 @@
       "section": "BV"
     },
     {
-      "n": 735,
+      "n": 737,
       "kind": "string",
       "id": "BV.catalogue_panel",
       "path": "src/support-panel.ts",
@@ -5748,7 +5764,7 @@
       "section": "BV"
     },
     {
-      "n": 736,
+      "n": 738,
       "kind": "string",
       "id": "BV.equality",
       "path": "langs/rust/src/support/mod.rs",
@@ -5756,14 +5772,14 @@
       "section": "BV"
     },
     {
-      "n": 737,
+      "n": 739,
       "kind": "file",
       "id": "BW.preset_check",
       "path": "preset_check.py",
       "section": "BW"
     },
     {
-      "n": 738,
+      "n": 740,
       "kind": "string",
       "id": "BW.preset_gate",
       "path": "verify_full.py",
@@ -5771,7 +5787,7 @@
       "section": "BW"
     },
     {
-      "n": 739,
+      "n": 741,
       "kind": "string",
       "id": "BW.linux_preset",
       "path": "src/remote-feed.ts",
@@ -5779,7 +5795,7 @@
       "section": "BW"
     },
     {
-      "n": 740,
+      "n": 742,
       "kind": "string",
       "id": "BW.api_bake",
       "path": "bake_presets.py",
@@ -5787,14 +5803,14 @@
       "section": "BW"
     },
     {
-      "n": 741,
+      "n": 743,
       "kind": "file",
       "id": "BX.prune",
       "path": "scripts/prune_chunks.mjs",
       "section": "BX"
     },
     {
-      "n": 742,
+      "n": 744,
       "kind": "string",
       "id": "BX.prune_build",
       "path": "package.json",
@@ -5802,14 +5818,14 @@
       "section": "BX"
     },
     {
-      "n": 743,
+      "n": 745,
       "kind": "file",
       "id": "BY.support_panel",
       "path": "src/support-panel.ts",
       "section": "BY"
     },
     {
-      "n": 744,
+      "n": 746,
       "kind": "string",
       "id": "BY.panel_mount",
       "path": "src/main.ts",
@@ -5817,7 +5833,7 @@
       "section": "BY"
     },
     {
-      "n": 745,
+      "n": 747,
       "kind": "string",
       "id": "BY.panel_check",
       "path": "browser_check.py",
@@ -5825,7 +5841,7 @@
       "section": "BY"
     },
     {
-      "n": 746,
+      "n": 748,
       "kind": "string",
       "id": "BY.demo_quarter",
       "path": "docs/assets/demo-bundle.json",
@@ -5833,14 +5849,14 @@
       "section": "BY"
     },
     {
-      "n": 747,
+      "n": 749,
       "kind": "file",
       "id": "BZ.sync",
       "path": "sync_demo_support.py",
       "section": "BZ"
     },
     {
-      "n": 748,
+      "n": 750,
       "kind": "string",
       "id": "BZ.sync_build",
       "path": "package.json",
@@ -5848,7 +5864,7 @@
       "section": "BZ"
     },
     {
-      "n": 749,
+      "n": 751,
       "kind": "string",
       "id": "BZ.twin_sync",
       "path": "sync_demo_support.py",
@@ -5856,7 +5872,7 @@
       "section": "BZ"
     },
     {
-      "n": 750,
+      "n": 752,
       "kind": "string",
       "id": "BZ.limits_math",
       "path": "support.schema.json",
@@ -5864,7 +5880,7 @@
       "section": "BZ"
     },
     {
-      "n": 751,
+      "n": 753,
       "kind": "string",
       "id": "A.dep.object",
       "path": "langs/rust/Cargo.toml",
@@ -5872,7 +5888,7 @@
       "section": "A"
     },
     {
-      "n": 752,
+      "n": 754,
       "kind": "string",
       "id": "A.dep.zip",
       "path": "langs/rust/Cargo.toml",
@@ -5880,7 +5896,7 @@
       "section": "A"
     },
     {
-      "n": 753,
+      "n": 755,
       "kind": "string",
       "id": "A.dep.tar",
       "path": "langs/rust/Cargo.toml",
@@ -5888,7 +5904,7 @@
       "section": "A"
     },
     {
-      "n": 754,
+      "n": 756,
       "kind": "string",
       "id": "A.dep.flate2",
       "path": "langs/rust/Cargo.toml",
@@ -5896,7 +5912,7 @@
       "section": "A"
     },
     {
-      "n": 755,
+      "n": 757,
       "kind": "string",
       "id": "A.dep.gimli",
       "path": "langs/rust/Cargo.toml",
@@ -5904,7 +5920,7 @@
       "section": "A"
     },
     {
-      "n": 756,
+      "n": 758,
       "kind": "string",
       "id": "A.dep.wasmparser",
       "path": "langs/rust/Cargo.toml",
@@ -5912,7 +5928,7 @@
       "section": "A"
     },
     {
-      "n": 757,
+      "n": 759,
       "kind": "string",
       "id": "A.feature.support-object",
       "path": "langs/rust/Cargo.toml",
@@ -5920,7 +5936,7 @@
       "section": "A"
     },
     {
-      "n": 758,
+      "n": 760,
       "kind": "string",
       "id": "A.feature.support-archive",
       "path": "langs/rust/Cargo.toml",
@@ -5928,7 +5944,7 @@
       "section": "A"
     },
     {
-      "n": 759,
+      "n": 761,
       "kind": "string",
       "id": "A.feature.support-gimli",
       "path": "langs/rust/Cargo.toml",
@@ -5936,7 +5952,7 @@
       "section": "A"
     },
     {
-      "n": 760,
+      "n": 762,
       "kind": "string",
       "id": "A.feature.support-wasm",
       "path": "langs/rust/Cargo.toml",
@@ -5944,7 +5960,7 @@
       "section": "A"
     },
     {
-      "n": 761,
+      "n": 763,
       "kind": "string",
       "id": "A.feature.support-sleigh",
       "path": "langs/rust/Cargo.toml",

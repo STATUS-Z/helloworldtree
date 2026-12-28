@@ -10,8 +10,6 @@
       "pyproject.toml",
       "tsconfig.json",
       "package.json",
-      "src/hos-bridge.ts",
-      "src/darkfini-detect.ts",
       "langs/rust/src/sleigh/pcode.rs",
       "src/reconstruct-panel.ts",
       "src/interrupt.ts",
@@ -108,7 +106,7 @@
       "gen_manifest.py",
       "MANIFEST.json"
     ],
-    "total": 105
+    "total": 103
   },
   "STATUS-Z/omarchy-fit": {
     "branch": "main",
