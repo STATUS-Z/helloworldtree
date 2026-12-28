@@ -1,6 +1,6 @@
 # Hello World Tree
 
-**Stable 1.0.1.** The vessel is complete and operational: every claim is a gate
+**Stable 1.0.2.** The vessel is complete and operational: every claim is a gate
 row in `gates/status.json`, every artifact is an item in `MANIFEST.json`, and
 both are re-runnable.
 
@@ -76,12 +76,45 @@ why the check exists.
   count can be merged by hand, and a merged count is labelled
   `runs.global.source` as a manual transfer rather than a live figure.
 
+## The support surface
+
+HWT routes a target to exactly one provider and one route depth, or refuses it
+by name. The provider boundary is copied from REA's, with the external tool
+removed: a provider is a Rust trait object compiled into the binary, so
+availability is a compile-time fact rather than an environment probe. There is
+no subprocess, socket, token, or network call in `support/providers.rs` — the
+manifest enforces that with an `absent` check rather than trusting a comment.
+
+`support.json` covers 89 targets across 10 families. `support.schema.json`
+carries the admission predicate under `x-hwt-math`, so the rule is data:
+
+> A support row is admissible only when it is measured with a nonnegative
+> value, or refused with a nonempty reason. A demo row is never admissible.
+
+Resolution mirrors REA's selection rule: filter by `supports`, sort by id, and
+refuse with `selection_required` when more than one candidate qualifies. A
+provider left out of the build refuses with `provider_not_compiled`; a target no
+compiled provider claims refuses with `provider_unavailable`; a provider that
+cannot parse the bytes refuses with `parse_refused` and the parser's own
+message. `hwt-wasm` is deliberately absent from `default` so that first refusal
+is exercised on every ordinary build.
+
+The quarter rides in the bundle as `support: {rows, coverage, registry}`.
+
 ## Live presets
 
 The preset buttons feed the repositories this work is tested against:
-`STATUS-Z/helloworldtree`, `STATUS-Z/omarchy-fit-delta`, `STATUS-Z/darkfiniyn`,
-and `morluto/rea`. The buttons in `index.html` name the same URLs the preset list
-feeds.
+`STATUS-Z/helloworldtree`, `STATUS-Z/omarchy-fit`, `STATUS-Z/darkfiniyn`,
+`morluto/rea`, and `torvalds/linux`. The buttons in `index.html` name the same
+URLs the preset list feeds.
+
+Presets are fetched **on demand**, one per click. Loading all five at startup
+either left the intake box without handlers for minutes or starved the main
+thread, depending on whether it was awaited. A baked path index
+(`bake_presets.py` → `preset-index.json`) lets the page fetch contents from
+`raw.githubusercontent.com`, which sends `access-control-allow-origin: *`, rather
+than discovering paths through `api.github.com`, which allows 60 requests an hour
+per IP and shares that budget with every other visitor behind the same address.
 
 ## License
 
