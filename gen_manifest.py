@@ -951,7 +951,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.5\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.6\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 
@@ -1077,6 +1077,10 @@ add("string", id="BY.demo_quarter", path="docs/assets/demo-bundle.json",
 add("file", id="BZ.sync", path="sync_demo_support.py", section="BZ")
 add("string", id="BZ.sync_build", path="package.json", value="sync_demo_support.py",
     section="BZ")
+# The twin quarter is derived too. A hand-maintained copy drifts the moment a
+# form is added, and nothing else compares the two.
+add("string", id="BZ.twin_sync", path="sync_demo_support.py",
+    value="def twin_quarter", section="BZ")
 add("string", id="BZ.limits_math", path="support.schema.json",
     value="limits_consistent", section="BZ")
 

@@ -99,23 +99,50 @@ def quarter() -> dict:
         }
 
 
+def twin_quarter() -> dict | None:
+    """The twin quarter, from the module's own form list.
+
+    `twin-panel.ts` proves the channel from the compiled grammar, so this section
+    is supplementary — but it is still *derived*, and a hand-maintained copy
+    drifts the moment a form is added. Returns None when the binding is absent,
+    so a bare clone leaves the existing quarter alone rather than emptying it.
+    """
+    try:
+        import hwt_hos  # type: ignore
+
+        forms = [
+            {"name": name, "bytes": " ".join(f"{b:02X}" for b in data), "evidence": "demo"}
+            for name, data in hwt_hos.py_twin_forms()
+        ]
+    except Exception:
+        return None
+    return {"forms": forms, "rows": []}
+
+
 def main() -> int:
     q = quarter()
+    twin = twin_quarter()
     changed = 0
     for path in BUNDLES:
         if not path.exists():
             print(f"skip {path.relative_to(ROOT)}: absent", file=sys.stderr)
             continue
         d = json.loads(path.read_text())
-        if d.get("support") == q:
+        dirty = False
+        if d.get("support") != q:
+            d["support"] = q
+            dirty = True
+        if twin is not None and d.get("twin") != twin:
+            d["twin"] = twin
+            dirty = True
+        if not dirty:
             continue
-        d["support"] = q
         path.write_text(json.dumps(d, indent=2) + "\n")
         changed += 1
         print(f"updated {path.relative_to(ROOT)}: "
               f"{len(q['rows'])} route rows, {len(q['catalogue'])} catalogue")
     if not changed:
-        print("support quarter already current")
+        print("derived quarters already current")
     return 0
 
 

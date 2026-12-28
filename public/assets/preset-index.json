@@ -57,6 +57,7 @@
       "hwt_api/server.py",
       "twin_parity.py",
       "langs/rust/src/vpower.rs",
+      "sync_demo_support.py",
       "hwt_analysis/reconstruct_driver.py",
       "langs/rust/src/gate.rs",
       "scripts/parse_gate.mjs",
@@ -105,7 +106,7 @@
       "gen_manifest.py",
       "MANIFEST.json"
     ],
-    "total": 102
+    "total": 103
   },
   "STATUS-Z/omarchy-fit": {
     "branch": "main",

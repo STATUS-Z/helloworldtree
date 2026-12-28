@@ -543,40 +543,21 @@
     "forms": [
       {
         "name": "mov r32, imm32",
-        "bytes": "B842000000",
+        "bytes": "B8 42 00 00 00",
         "evidence": "demo"
       },
       {
         "name": "mov r/m32, r32",
-        "bytes": "89D8",
+        "bytes": "89 D8",
         "evidence": "demo"
       },
       {
         "name": "add r/m32, imm8",
-        "bytes": "83C001",
+        "bytes": "83 C0 01",
         "evidence": "demo"
       }
     ],
-    "rows": [
-      {
-        "claim": "twin.channel",
-        "value": 1,
-        "evidence": "demo",
-        "reason": null
-      },
-      {
-        "claim": "twin.decode",
-        "value": 1,
-        "evidence": "demo",
-        "reason": null
-      },
-      {
-        "claim": "twin.encode",
-        "value": 1,
-        "evidence": "demo",
-        "reason": null
-      }
-    ]
+    "rows": []
   },
   "support": {
     "rows": [
