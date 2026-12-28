@@ -1,6 +1,6 @@
 # Hello World Tree
 
-**Stable 1.0.11.** The vessel is complete and operational: every claim is a gate
+**Stable 1.0.12.** The vessel is complete and operational: every claim is a gate
 row in `gates/status.json`, every artifact is an item in `MANIFEST.json`, and
 both are re-runnable.
 
@@ -43,12 +43,12 @@ parses every reachable chunk with acorn at that floor and separately bans the
 constructs that do break older engines (`??=`, `||=`, `&&=`, class fields, static
 blocks, `Object.hasOwn`).
 
-`browser_check.py` loads the built page and asserts fifteen properties across
+`browser_check.py` loads the built page and asserts sixteen properties across
 **two engines** — Chromium via DOM dump, Gecko via geckodriver:
 
 ```
-python3 browser_check.py                      → 15/15 pass
-python3 browser_check.py --url <deployed-url> → 15/15 pass
+python3 browser_check.py                      → 16/16 pass
+python3 browser_check.py --url <deployed-url> → 16/16 pass
 ```
 
 It checks that the panels mount, that the twin ran in both directions, that the

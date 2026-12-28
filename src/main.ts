@@ -385,15 +385,37 @@ function mountBundlePanels(bundle: Record<string, unknown>, banner: string | nul
     add("state", inspector);
   }
   if (b.interrupts?.[0]) {
+    // Resume reports `{resumed, note}`. The handler used to discard it with
+    // `.catch(() => {})`, so a refused resume looked identical to a successful
+    // one — the button appeared to work and nothing changed.
+    const resumeStatus = document.createElement("div");
+    resumeStatus.className = "resume-status";
     add(
       "interrupt",
       renderInterrupt(b.interrupts[0], async (runId) => {
-        if (isLocalhost()) {
+        if (!isLocalhost()) {
+          resumeStatus.textContent =
+            "resume needs the local service; the hosted page cannot restart a run";
+          return;
+        }
+        resumeStatus.textContent = "resuming…";
+        try {
           const { resume } = await import("./interrupt");
-          await resume("http://127.0.0.1:2024", runId).catch(() => {});
+          const result = await resume(LOOPBACK, runId);
+          resumeStatus.textContent = result.resumed
+            ? `resumed · ${result.note}`
+            : `not resumed · ${result.note}`;
+        } catch (err) {
+          // A bare `TypeError: NetworkError` tells a reader nothing. The common
+          // case is no service running, which is worth naming.
+          const msg = String(err);
+          resumeStatus.textContent = /NetworkError|Failed to fetch/i.test(msg)
+            ? "resume failed · no local service (start `hwt dev`)"
+            : `resume failed · ${msg.slice(0, 90)}`;
         }
       }),
     );
+    add("resume", resumeStatus);
   }
   if (b.g?.v) add("gate table", renderGateTable(b.g.v));
 

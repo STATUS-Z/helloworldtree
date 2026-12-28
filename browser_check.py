@@ -589,6 +589,17 @@ def _check(binary: str, url: str, httpd, headful: bool) -> int:
         )
     )
 
+    # Resume used to swallow its result with `.catch(() => {})`, so a refused
+    # resume looked identical to a successful one. The status element existing is
+    # what makes the outcome reportable at all.
+    checks.append(
+        (
+            "resume reports outcome",
+            "resume-status" in dom,
+            "status element present" if "resume-status" in dom else "absent",
+        )
+    )
+
     checks.append(
         (
             "no console errors",

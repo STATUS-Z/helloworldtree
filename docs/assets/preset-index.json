@@ -33,6 +33,7 @@
       "langs/rust/build.rs",
       "src/vpower-panel.ts",
       "langs/rust/src/lib.rs",
+      "src/state-inspector.ts",
       "langs/rust/src/hos.rs",
       "langs/rust/src/sleigh/mod.rs",
       "scripts/prune_chunks.mjs",
@@ -107,7 +108,7 @@
       "gen_manifest.py",
       "MANIFEST.json"
     ],
-    "total": 104
+    "total": 105
   },
   "STATUS-Z/omarchy-fit": {
     "branch": "main",

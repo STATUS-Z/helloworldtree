@@ -821,6 +821,17 @@ add("string", id="CB4.fetch", path="src/state-inspector.ts",
 add("string", id="CB4.wire", path="src/main.ts", value="fetchState(LOOPBACK",
     section="CB4")
 add("string", id="CB4.check", path="live_check.py", value="files_seen", section="CB4")
+
+# --- CB5. resume reports its outcome ---------------------------------------
+#
+# The handler discarded `{resumed, note}` with `.catch(() => {})`, so a refused
+# resume and a successful one looked the same to a reader.
+add("string", id="CB5.status", path="src/main.ts", value="resume-status",
+    section="CB5")
+add("string", id="CB5.result", path="src/main.ts", value="result.resumed",
+    section="CB5")
+add("string", id="CB5.check", path="browser_check.py",
+    value="resume reports outcome", section="CB5")
 add("string", id="CA.demo", path="public/assets/demo-bundle.json",
     value='"twin"', section="CA")
 
@@ -980,7 +991,7 @@ add("endpoint", id="CD.record", value="/runs/record", section="CD")
 
 # --- CE. release ---------------------------------------------------------
 add("file", id="CE.changelog", path="CHANGELOG.md", section="CE")
-add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.11\"",
+add("string", id="CE.version", path="pyproject.toml", value="version = \"1.0.12\"",
     section="CE")
 add("string", id="CE.stable", path="README.md", value="Stable", section="CE")
 
